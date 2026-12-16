@@ -15,10 +15,10 @@ const fixture = () => ({
 test("operations preserves queue units, missing counters and independent scope states", () => {
   const html = renderOperations(fixture(), 1000, false, 2000);
   assert.match(html, /链接扫描任务/); assert.match(html, /1,234/); assert.match(html, /9,999/);
-  assert.match(html, /<td>—<\/td>/); assert.match(html, /挑战处理中/); assert.match(html, /需要认证 \/ 介入/);
+  assert.match(html, /<td>—<\/td>/); assert.match(html, /挑战处理中/); assert.match(html, /需要人工认证/);
   assert.match(html, /本轮挑战尝试已耗尽/); assert.match(html, /不是 PC2 本地 solver 冷却/);
   assert.match(html, /包含可重试失败/);
-  assert.equal(reason("repeated_solver_failures"), "节点连续求解失败；等待退避或人工介入");
+  assert.equal(reason("repeated_solver_failures"), "节点连续求解失败");
 });
 test("empty overview never claims healthy or zero backlog", () => {
   const html = renderOperations(null, 0, false);
@@ -74,10 +74,24 @@ test("unknown restart receipts lock both overview and operations source control"
 
 test("node retry blockage is distinct from terminal manual authentication", () => {
   const data = fixture();
-  Object.assign(data.status.collection_scopes.detail, { node_solver_blocked: true, node_solver_blocked_reason: "repeated_solver_failures" });
+  Object.assign(data.status.collection_scopes.detail, { manual_required: false, node_solver_blocked: true, node_solver_blocked_reason: "repeated_solver_failures" });
   const html = renderOperations(data, 1000, false, 2000);
   assert.match(html, /求解连续失败/);
   assert.match(html, /等待节点退避或认证介入/);
   assert.match(html, /PC2 下次尝试时间尚未上报，不代表正在求解/);
-  assert.doesNotMatch(html, /需要认证 \/ 介入/);
+  assert.doesNotMatch(html, /需要人工认证/);
+});
+
+test("a previous controller outage is shown separately from the current manual stage", () => {
+  const data = fixture();
+  Object.assign(data.status.collection_scopes.detail, { last_status: "running", manual_required: false });
+  Object.assign(data.status.collection_scopes.seed, { last_status: "manual_required", node_solver_blocked: true,
+    node_solver_blocked_reason: "repeated_solver_failures" });
+  Object.assign(data.status, { auth_recovery: { last_result: { scope: "detail", reason: "collectors_unavailable",
+    status: "failed", finished_at_epoch: 1797073348, recovery_id: "PRIVATE", target_url: "PRIVATE" } } });
+  const html = renderOperations(data, 1000, false, 2000);
+  assert.match(html, /上次交接.*详情采集.*未能确认采集进程在线/);
+  assert.equal(html.match(/需要人工认证/g)?.length, 1);
+  assert.match(html, /挑战处理中/);
+  assert.doesNotMatch(html, /PRIVATE/);
 });

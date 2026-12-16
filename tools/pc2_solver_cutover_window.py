@@ -27,6 +27,41 @@ def _read(path: Path) -> bytes:
     return raw
 
 
+def control_quiescence(
+    state: object, status: object, auth_recovery: object
+) -> dict[str, bool]:
+    state = state if isinstance(state, dict) else {}
+    status = status if isinstance(status, dict) else {}
+    return {
+        "no_pending_control": (
+            all(
+                state.get(k) is False
+                for k in (
+                    "auth_complete_pending",
+                    "collection_resume_pending",
+                    "terminal_manual_pending",
+                )
+            )
+            and state.get("slider_attempt_started_at") is None
+        ),
+        "control_quiet": (
+            bool(status)
+            and not status.get("error")
+            and status.get("running") is False
+            and status.get("global_manual_pause_active") is False
+            and all(
+                status.get(k, False) is False
+                for k in ("queued", "nas_solver_active", "operator_paused")
+            )
+        ),
+        "no_active_auth_recovery": (
+            isinstance(auth_recovery, dict)
+            and "active" in auth_recovery
+            and auth_recovery["active"] is None
+        ),
+    }
+
+
 def manual_window_admission(
     expected: dict[str, object],
     request: object,
@@ -36,6 +71,7 @@ def manual_window_admission(
     status: object,
     solver_pids: list[int],
     *,
+    auth_recovery: object,
     child_busy: bool,
     now: float,
     minimum_remaining: float,
@@ -44,8 +80,6 @@ def manual_window_admission(
     request = request if isinstance(request, dict) else {}
     ack = ack if isinstance(ack, dict) else {}
     heartbeat = heartbeat if isinstance(heartbeat, dict) else {}
-    state = state if isinstance(state, dict) else {}
-    status = status if isinstance(status, dict) else {}
     start, end = expected.get("requested_at"), expected.get("expires_at")
     token = expected.get("request_id")
     bounded = (
@@ -80,34 +114,12 @@ def manual_window_admission(
         and start <= stamp <= now
         and now - stamp < 10
     )
-    no_pending = (
-        all(
-            state.get(k) is False
-            for k in (
-                "auth_complete_pending",
-                "collection_resume_pending",
-                "terminal_manual_pending",
-            )
-        )
-        and state.get("slider_attempt_started_at") is None
-    )
-    control_quiet = (
-        bool(status)
-        and not status.get("error")
-        and status.get("running") is False
-        and status.get("global_manual_pause_active") is False
-        and all(
-            status.get(k, False) is False
-            for k in ("queued", "nas_solver_active", "operator_paused")
-        )
-    )
     proof = {
         "request_owned_and_bounded": bool(owner),
         "acknowledged_by_live_solver": bool(acknowledged),
         "fresh_manual_window_heartbeat": bool(fresh),
         "no_input_child": child_busy is False,
-        "no_pending_control": no_pending,
-        "control_quiet": bool(control_quiet),
+        **control_quiescence(state, status, auth_recovery),
     }
     return {"eligible": all(proof.values()), **proof}
 

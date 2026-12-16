@@ -20,3 +20,11 @@ test("旧 API 或无效计数不显示伪造进度", () => {
     assert.deepEqual(regionProgress(region), { label: "", hint: "" });
   }
 });
+
+test("失效租约不算正在执行", () => {
+  const [region] = collectionRegions([{ counts: {
+    total_progress: 12, exhausted_progress: 9, in_progress_progress: 3, active_progress: 0,
+  } }]);
+  assert.match(regionProgress(region).hint, /有效执行中 0/);
+  assert.doesNotMatch(regionProgress(region).hint, /执行中 3/);
+});

@@ -5,7 +5,10 @@ from copy import deepcopy
 
 import pytest
 
-from tools.pc2_cooperative_detail_drain import CooperativeDetailDrain
+from tools.pc2_cooperative_detail_drain import (
+    CooperativeDetailDrain,
+    detail_worker_inventory,
+)
 from tools.test.cooperative_detail_drain_fixtures import FakeDetailDocker
 
 
@@ -20,6 +23,7 @@ def maintenance(docker, **kwargs):
         docker,
         docker.expected,
         persist,
+        inventory=docker.inventory,
         clock=docker.clock,
         sleep=docker.sleep,
         **kwargs,
@@ -39,20 +43,94 @@ def assert_restored(docker):
     )
 
 
-def test_drains_existing_items_before_body_then_restores_same_containers():
-    docker = FakeDetailDocker()
+@pytest.mark.parametrize("count", [1, 2, 3, 8])
+def test_drains_existing_items_before_body_then_restores_same_containers(count):
+    docker = FakeDetailDocker(count=count)
     drain, receipts = maintenance(docker)
     with drain:
         drain.require_drained()
         assert docker.now == 2
         assert all(not docker.inspect(name)["State"]["Running"] for name in docker.rows)
     assert_restored(docker)
-    assert len([call for call in docker.calls if call[1] == "kill?signal=SIGTERM"]) == 3
-    assert len([call for call in docker.calls if call[1] == "start"]) == 3
+    assert (
+        len([call for call in docker.calls if call[1] == "kill?signal=SIGTERM"])
+        == count
+    )
+    assert len([call for call in docker.calls if call[1] == "start"]) == count
     safe = json.dumps(
         {name: value for name, value in receipts.items() if ".safe." in name}
     )
     assert "PRIVATE_TEST_VALUE" not in safe
+
+
+def test_single_worker_plan_rejects_additional_worker_before_any_mutation():
+    docker = FakeDetailDocker()
+    docker.expected = {
+        "fapaifang-pc2-detail-1": docker.expected["fapaifang-pc2-detail-1"]
+    }
+    drain, _ = maintenance(docker)
+    with pytest.raises(RuntimeError, match="topology changed"), drain:
+        pytest.fail("An incomplete inventory must not authorize the cutover")
+    assert docker.calls == []
+
+
+def test_final_guard_rejects_additional_worker_without_touching_it():
+    docker = FakeDetailDocker(count=1)
+    extra = FakeDetailDocker().rows["fapaifang-pc2-detail-2"]
+    drain, _ = maintenance(docker)
+    with drain:
+        docker.rows["fapaifang-pc2-detail-2"] = extra
+        with pytest.raises(RuntimeError, match="topology changed"):
+            drain.require_drained()
+    assert {name for name, _, _ in docker.calls} == {"fapaifang-pc2-detail-1"}
+
+
+def plan_and_inventory():
+    docker = FakeDetailDocker(count=1)
+    name, worker = next(iter(docker.rows.items()))
+    worker["Config"].update(
+        Image=worker["Image"],
+        Labels={
+            "com.docker.compose.project": "fapaifang-pc2",
+            "com.docker.compose.service": "pc2-detail-1",
+        },
+    )
+    worker["State"]["Status"] = "running"
+    backup = deepcopy(worker)
+    backup.update(Id="b" * 64, Name=worker["Name"] + "-retained")
+    backup["State"].update(Running=False, Status="exited", Pid=0)
+    return (
+        {
+            "name": "fapaifang-pc2",
+            "services": {
+                "pc2-detail-1": {"container_name": name, "image": worker["Image"]}
+            },
+        },
+        [worker, backup],
+        docker.expected,
+    )
+
+
+def test_plan_inventory_uses_only_provisioned_worker_not_stopped_backup():
+    plan, rows, expected = plan_and_inventory()
+    assert detail_worker_inventory(plan, rows) == expected
+
+
+@pytest.mark.parametrize(
+    "drift", ["missing", "active_backup", "wrong_image", "plan_gap"]
+)
+def test_plan_inventory_rejects_incomplete_or_changed_topology(drift):
+    plan, rows, _ = plan_and_inventory()
+    if drift == "missing":
+        rows.pop(0)
+    elif drift == "active_backup":
+        rows[1]["State"].update(Running=True, Status="running")
+    elif drift == "wrong_image":
+        plan["services"]["pc2-detail-1"]["image"] = "wrong"
+    else:
+        plan["services"]["pc2-detail-2"] = plan["services"].pop("pc2-detail-1")
+    with pytest.raises((ValueError, RuntimeError)):
+        detail_worker_inventory(plan, rows)
 
 
 def test_body_failure_still_restores_workers_without_suppressing_original_error():

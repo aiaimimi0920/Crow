@@ -15,7 +15,7 @@ interface DesktopState {
   stage: CollectionStage;
   limit: number;
   offset: number;
-  total: number;
+  hasMore: boolean;
   itemsRequestId: number;
   overviewRequestId: number;
   regionsRequestId: number;
@@ -27,6 +27,7 @@ interface DesktopState {
   editingAnalysis: boolean;
   lastOverview: CollectionRecord | null;
   lastRefreshAt: Date | null;
+  lastItemsRefreshAt: Date | null;
   refreshInFlight: boolean;
   lastRegionRefreshAt: Date | null;
   regions: CollectionRegion[];
@@ -40,7 +41,7 @@ export const state: DesktopState = {
   stage: "links",
   limit: 10,
   offset: 0,
-  total: 0,
+  hasMore: false,
   itemsRequestId: 0,
   overviewRequestId: 0,
   regionsRequestId: 0,
@@ -52,6 +53,7 @@ export const state: DesktopState = {
   editingAnalysis: false,
   lastOverview: null,
   lastRefreshAt: null,
+  lastItemsRefreshAt: null,
   refreshInFlight: false,
   lastRegionRefreshAt: null,
   regions: [],

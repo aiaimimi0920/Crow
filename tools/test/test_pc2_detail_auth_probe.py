@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from tools import pc2_auth_recovery as pc2
+from tools import pc2_detail_auth_probe as detail
 from tools.pc2_detail_auth_probe import (
     detail_payload_authenticated,
     probe_detail_access,
@@ -30,20 +31,43 @@ def test_detail_proof_requires_same_item_and_real_unblocked_payload(
 
 
 @pytest.mark.parametrize(
-    "mode", ["healthy", "challenge", "http_error", "exception", "empty"]
+    "mode, diagnostic",
+    [
+        ("healthy", None),
+        ("challenge", "challenge_or_login"),
+        ("http_error", "http_server_error"),
+        ("client_error", "http_client_error"),
+        ("exception", None),
+        ("empty", "payload_missing"),
+        ("moved", "target_changed"),
+        ("no_context", "context_missing"),
+        ("no_response", "response_missing"),
+    ],
 )
-def test_probe_uses_fresh_owned_page_and_preserves_browser(monkeypatch, mode):
+def test_probe_uses_fresh_owned_page_and_preserves_browser(
+    monkeypatch, mode, diagnostic
+):
     import playwright.sync_api
 
     calls = []
+    events = []
+    monkeypatch.setattr(detail, "log_event", events.append)
 
     class Page:
-        url = DETAIL
+        url = (
+            "https://sf-item.taobao.com/sf_item/999999.htm"
+            if mode == "moved"
+            else DETAIL
+        )
 
         def goto(self, url, **kwargs):
             calls.append(("goto", url))
             if mode == "exception":
                 raise OSError("navigation failed")
+            if mode == "no_response":
+                return None
+            if mode == "client_error":
+                return SimpleNamespace(status=403)
             return SimpleNamespace(status=503 if mode == "http_error" else 200)
 
         def content(self):
@@ -60,9 +84,11 @@ def test_probe_uses_fresh_owned_page_and_preserves_browser(monkeypatch, mode):
             calls.append("close_owned_page")
 
     class Browser:
-        contexts = [
-            SimpleNamespace(new_page=lambda: calls.append("new_page") or Page())
-        ]
+        contexts = (
+            []
+            if mode == "no_context"
+            else [SimpleNamespace(new_page=lambda: calls.append("new_page") or Page())]
+        )
 
         def close(self):
             pytest.fail("must not close the external browser")
@@ -82,7 +108,15 @@ def test_probe_uses_fresh_owned_page_and_preserves_browser(monkeypatch, mode):
             probe_detail_access("http://fixture", DETAIL)
     else:
         assert probe_detail_access("http://fixture", DETAIL) is (mode == "healthy")
-    assert calls == ["new_page", ("goto", DETAIL), "close_owned_page"]
+    if mode == "no_context":
+        assert calls == []
+    else:
+        assert calls == ["new_page", ("goto", DETAIL), "close_owned_page"]
+    assert events == (
+        [{"kind": "detail_auth_probe_unverified", "reason": diagnostic}]
+        if diagnostic
+        else []
+    )
 
 
 @pytest.mark.parametrize("probe_result", ["healthy", "challenge", "unavailable"])
@@ -133,7 +167,7 @@ def test_detail_receipt_only_clears_challenge_after_actual_probe(
         cookie_file,
         tmp_path / "marker",
         token,
-        fetcher=lambda *a, **k: {"auth_recovery": manager.snapshot(now=7)},
+        fetcher=lambda *a, **k: {"ok": True, "auth_recovery": manager.snapshot(now=7)},
         poster=post,
     )
     assert probes == [DETAIL]
@@ -147,8 +181,70 @@ def test_detail_receipt_only_clears_challenge_after_actual_probe(
         assert manager.snapshot(now=11)["last_result"]["status"] == "succeeded"
     else:
         assert result["action"] == "recovery_failed"
+        assert result["reason"] == state["last_result"]["reason"]
         assert state["last_result"]["reason"] == (
             "stage_probe_failed"
             if probe_result == "challenge"
             else "stage_probe_unavailable"
         )
+
+
+@pytest.mark.parametrize(
+    "proof,receipt,expected",
+    [
+        (True, {}, "detail_result_unconfirmed"),
+        (True, {"status": "unexpected"}, "detail_result_unconfirmed"),
+        (True, {"status": "succeeded"}, "detail_result_unconfirmed"),
+        (True, {"status": "succeeded", "idempotent": 1}, "detail_result_unconfirmed"),
+        (True, {"status": "succeeded", "idempotent": True}, "recovery_confirmed"),
+        (True, {"status": "failed"}, "stage_receipt_rejected"),
+        (False, {"status": "verifying"}, "stage_result_conflict"),
+        (
+            "private",
+            {"status": "succeeded", "idempotent": True},
+            "stage_result_conflict",
+        ),
+    ],
+)
+def test_detail_requires_consistent_explicit_stage_ack(
+    tmp_path, monkeypatch, proof, receipt, expected
+):
+    active = {
+        "status": "restarting",
+        "recovery_id": "fixture",
+        "scope": "detail",
+        "target_url": DETAIL,
+        "snapshot": {"sha256": "a" * 64},
+    }
+    token = tmp_path / "token"
+    token.write_text("test-recovery-token", encoding="utf-8")
+    marker = tmp_path / "receipt"
+    marker.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(pc2, "ensure_cookie_snapshot", lambda *a, **k: None)
+    monkeypatch.setattr(pc2, "reusable_import", lambda *a: {"cookie_count": 1})
+    monkeypatch.setattr(pc2, "probe_detail_access", lambda *_: proof)
+    calls = []
+
+    def post(url, payload, **kwargs):
+        if url.endswith("/heartbeat"):
+            return {"ok": True}
+        assert url.endswith("/result")
+        calls.append(payload["success"])
+        return {"ok": True, **receipt}
+
+    result = pc2.process_nas_auth_recovery_once(
+        "http://fixture/api",
+        "http://fixture/cdp",
+        "pc2",
+        tmp_path / "snapshot",
+        marker,
+        token,
+        fetcher=lambda *a, **k: {"ok": True, "auth_recovery": {"active": active}},
+        poster=post,
+    )
+    assert calls == [proof is True]
+    assert result.get("reason", result["action"]) == expected
+    assert "private" not in repr(result)
+    assert marker.exists() is (expected != "recovery_confirmed")
+    if expected not in ("recovery_confirmed", "stage_receipt_rejected"):
+        assert result["action"] == "control_unavailable"

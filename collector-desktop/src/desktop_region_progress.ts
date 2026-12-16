@@ -10,7 +10,7 @@ export function regionProgress(region: CollectionRegion): { label: string; hint:
   const done = count("exhausted_progress");
   if (total === null || done === null || total === 0 || done > total) return { label: "", hint: "" };
   const parts = [`链接扫描子任务完成 ${done}/${total}（各分类、各排序分别扫描）`];
-  for (const [key, name] of [["pending_progress", "待处理"], ["in_progress_progress", "正在执行"], ["blocked_progress", "阻塞"]]) {
+  for (const [key, name] of [["pending_progress", "待处理"], ["active_progress", "有效执行中"], ["blocked_progress", "阻塞"]]) {
     const value = count(key);
     if (value !== null) parts.push(`${name} ${value}`);
   }

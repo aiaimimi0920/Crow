@@ -14,6 +14,7 @@ from .pc2_collection_watchdog import CollectionWatchdog
 from .pc2_container_inventory import BROWSER, PROJECT, canonical_containers
 from .pc2_settings_runtime import run
 from .pc2_worker_heartbeat import finite_number, read_heartbeat, stale_heartbeat
+from .pc2_seed_mount_alert import SeedMountAlerts
 
 
 class WorkerWatchdog(CollectionWatchdog):
@@ -41,6 +42,7 @@ class WorkerWatchdog(CollectionWatchdog):
         self.probe = probe or (lambda cid: read_heartbeat(cid, runner=runner))
         self.interval, self.next_poll = interval, 0
         self.observations = {}
+        self.mount_alerts = SeedMountAlerts()
 
     def _read_state(self):
         state = super()._read_state()
@@ -70,6 +72,7 @@ class WorkerWatchdog(CollectionWatchdog):
         rows = (
             canonical_containers(json.loads(self.run(["inspect", *ids]))) if ids else {}
         )
+        self.mount_alerts.observe(rows)
         result = "healthy_or_stopped"
         for name, row in sorted(rows.items()):
             if name == BROWSER:

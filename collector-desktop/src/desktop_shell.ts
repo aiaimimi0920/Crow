@@ -3,7 +3,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { mountShellIcons } from "./desktop_shell_icons.ts";
 import { element } from "./desktop_dom.ts";
 
-export function initializeShell(refresh: () => Promise<void>): void {
+export function initializeShell(refresh: () => Promise<void>, collectionOpened: () => void): void {
   mountShellIcons();
   const shell = element("appShell");
   const railToggle = element<HTMLButtonElement>("toggleSidebar");
@@ -43,6 +43,7 @@ export function initializeShell(refresh: () => Promise<void>): void {
     backButton.classList.toggle("hidden", page === "collection");
     if (page !== "collection") element(pages[page].title).focus();
     if (scrollArea) scrollArea.scrollTop = scrolls[page];
+    if (page === "collection") collectionOpened();
   };
   for (const page of Object.keys(pages) as Page[]) {
     element(pages[page].button).addEventListener("click", () => { if (currentPage !== page) showPage(page); });

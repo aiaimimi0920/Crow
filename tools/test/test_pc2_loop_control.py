@@ -53,6 +53,50 @@ def test_confirmation_returns_probe_reset_and_preserves_cleanup_order(
     )
 
 
+def test_unknown_recovery_state_blocks_control_and_keeps_probe_state(monkeypatch):
+    target = {"_target_id": "old-target"}
+    events = []
+    monkeypatch.setattr(control, "nas_auth_recovery_client_enabled", lambda: True)
+    monkeypatch.setattr(
+        control,
+        "process_nas_auth_recovery_once",
+        lambda *_a, **_kw: {
+            "action": "control_unavailable",
+            "reason": "status_invalid",
+        },
+    )
+    for name in (
+        "_retry_pending_auth_confirmation",
+        "_retry_pending_collection_resume",
+    ):
+        monkeypatch.setattr(
+            control, name, lambda *_a, **_kw: pytest.fail("recovery status unknown")
+        )
+    monkeypatch.setattr(control, "log_event", events.append)
+    monkeypatch.setattr(control.time, "sleep", lambda delay: events.append(delay))
+    assert control.process_pending_control_actions(
+        api_base_url="https://nas/api",
+        cdp_endpoint="http://cdp",
+        expected_node_id="pc2",
+        poll_seconds=5,
+        last_probe_target=target,
+        last_auth_confirmed_at=123.0,
+    ) == {
+        "handled": True,
+        "reset_probe_counter": False,
+        "last_probe_target": target,
+        "last_auth_confirmed_at": 123.0,
+    }
+    assert events == [
+        {
+            "kind": "nas_auth_recovery",
+            "action": "control_unavailable",
+            "reason": "status_invalid",
+        },
+        5,
+    ]
+
+
 def test_force_reset_preserves_foreign_node_scope(monkeypatch):
     status = {
         "scopes": {

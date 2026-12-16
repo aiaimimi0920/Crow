@@ -1,21 +1,20 @@
 from __future__ import annotations
 
-import os
-import subprocess
-import sys
 import importlib.util
+import os
+import sys
 import warnings
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping
 
 from sqlalchemy import create_engine, inspect
-from sqlalchemy.exc import SAWarning
-
+from sqlalchemy.exc import SAWarning, SQLAlchemyError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.project_environment import EnvironmentAliasConflict
 from src.project_environment import getenv as project_getenv
 
 TRUE_VALUES = {"1", "true", "yes", "y", "on"}
@@ -155,7 +154,8 @@ def build_api_command(env: Mapping[str, str]) -> list[str]:
         "--port",
         env_text(env, "CROW_API_PORT", "8001") or "8001",
     ]
-    append_option(command, "--db-url", env_text(env, "CROW_DB_URL"))
+    if env_text(env, "CROW_DB_URL"):
+        command.append("--db-from-env")
     append_option(command, "--tls-cert-file", cert_file)
     append_option(command, "--tls-key-file", key_file)
     raw_codes = env_text(env, "CROW_SEED_LOCATION_CODES")
@@ -436,17 +436,26 @@ def guard_database_schema(env: Mapping[str, str]) -> None:
 
 
 def run_startup_checks(env: Mapping[str, str]) -> None:
+    if (env_text(env, "CROW_RUN_MODE") or "").lower() in {"api", "server"}:
+        from tools.api_postgres_readiness import wait_for_api_postgres
+
+        wait_for_api_postgres(env_text(env, "CROW_DB_URL"))
     guard_database_schema(env)
 
 
 def main() -> int:
     try:
         run_startup_checks(os.environ)
-    except Exception as exc:
-        print(f"[docker-entrypoint] startup check failed: {exc}", file=sys.stderr, flush=True)
+    except (RuntimeError, ValueError, OSError, SQLAlchemyError) as exc:
+        # Schema/readiness errors are authored above; driver/URL errors may echo a DSN.
+        detail = str(exc) if isinstance(exc, (RuntimeError, EnvironmentAliasConflict)) else type(exc).__name__
+        print(f"[docker-entrypoint] startup check failed: {detail}", file=sys.stderr, flush=True)
         return 1
     command = build_command(os.environ)
-    print(f"[docker-entrypoint] exec: {' '.join(command)}", flush=True)
+    description = (
+        command[1] if command[1] == "tools/run_isolated_collection_api.py" else " ".join(command)
+    )
+    print(f"[docker-entrypoint] exec: {description}", flush=True)
     return os.execvp(command[0], command)
 
 

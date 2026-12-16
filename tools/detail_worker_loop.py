@@ -143,6 +143,14 @@ def _detail_batch_sleep_seconds(
     else:
         base_sleep = max(config.loop_interval_seconds, 0)
 
+    if (
+        config.analysis_only
+        and result.get("decision") == "detail_worker_llm_unavailable"
+    ):
+        base_sleep = max(
+            base_sleep, _llm_pool_wait_seconds(result.get("llm_preflight"))
+        )
+
     challenge_retry_after = 0
     for item_result in result.get("results") or []:
         if not isinstance(item_result, dict):

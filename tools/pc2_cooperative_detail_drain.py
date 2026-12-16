@@ -1,7 +1,8 @@
 """Scoped detail-worker drain for a caller holding the host operation lock.
 
 This helper has no CLI and never uses Docker stop/restart or SIGKILL. The caller
-must bind the expected canonical identities and persist snapshots privately.
+must read the provisioned plan and Docker inventory under the operation lock
+and persist snapshots privately.
 """
 
 from __future__ import annotations
@@ -12,6 +13,51 @@ import re
 import time
 from copy import deepcopy
 
+from .pc2_container_inventory import PROJECT, canonical_containers
+from .pc2_settings_model import workers
+
+DETAIL_PREFIX = "fapaifang-pc2-detail-"
+
+
+def _detail_names(count):
+    return {DETAIL_PREFIX + str(index) for index in range(1, count + 1)}
+
+
+def detail_worker_inventory(plan, rows):
+    """Bind every provisioned detail worker, excluding only retained stopped backups."""
+    if plan.get("name") != PROJECT:
+        raise ValueError("Unexpected detail worker plan project")
+    services = {
+        name: service
+        for name, service in workers(plan).items()
+        if name.startswith("pc2-detail-")
+    }
+    expected = {"fapaifang-" + name for name in services}
+    if not expected or expected != _detail_names(len(expected)):
+        raise ValueError("Noncontiguous detail worker plan")
+    canonical = {
+        name: row
+        for name, row in canonical_containers(rows).items()
+        if name.startswith("pc2-detail-")
+    }
+    if canonical.keys() != services.keys():
+        raise RuntimeError("Detail worker topology changed from provisioned plan")
+    result = {}
+    for name, service in services.items():
+        row = canonical[name]
+        container = "fapaifang-" + name
+        if service.get("container_name") != container or service.get("image") not in (
+            row["Image"],
+            row["Config"]["Image"],
+        ):
+            raise RuntimeError("Detail worker identity changed from provisioned plan")
+        result[container] = {
+            "id": row["Id"],
+            "image": row["Image"],
+            "pid": row["State"]["Pid"],
+        }
+    return result
+
 
 class CooperativeDetailDrain:
     def __init__(
@@ -20,13 +66,14 @@ class CooperativeDetailDrain:
         expected,
         persist,
         *,
+        inventory,
         clock=time.monotonic,
         sleep=time.sleep,
         drain_timeout=240,
         recovery_timeout=240,
     ):
-        if set(expected) != {f"fapaifang-pc2-detail-{n}" for n in range(1, 4)}:
-            raise ValueError("Exactly three canonical detail workers are required")
+        if not 1 <= len(expected) <= 8 or set(expected) != _detail_names(len(expected)):
+            raise ValueError("Expected contiguous canonical detail worker identities")
         if any(
             not re.fullmatch(r"[a-f0-9]{64}", row.get("id", ""))
             for row in expected.values()
@@ -38,11 +85,21 @@ class CooperativeDetailDrain:
         ):
             raise ValueError("Maintenance timeouts must be finite positive numbers")
         self.docker, self.expected, self.persist = docker, deepcopy(expected), persist
+        self.inventory = inventory
         self.clock, self.sleep = clock, sleep
         self.drain_timeout, self.recovery_timeout = drain_timeout, recovery_timeout
         self.before, self.touched, self.signaled = {}, set(), set()
         self.drained = False
         self.drained_states = {}
+
+    def _require_topology(self):
+        current = self.inventory()
+        if current.keys() != self.expected.keys() or any(
+            current[name][field] != expected[field]
+            for name, expected in self.expected.items()
+            for field in ("id", "image")
+        ):
+            raise RuntimeError("Dependent worker topology changed or identity changed")
 
     def _row(self, name):
         row = self.docker.inspect(name)
@@ -69,6 +126,7 @@ class CooperativeDetailDrain:
     def __enter__(self):
         if self.before:
             raise RuntimeError("Cooperative drain cannot be replayed")
+        self._require_topology()
         for name in sorted(self.expected):
             row = self._row(name)
             if (
@@ -88,6 +146,7 @@ class CooperativeDetailDrain:
             self.before[name] = deepcopy(row)
         self.persist("dependent-workers.before.private.json", self.before)
         try:
+            self._require_topology()
             for name in sorted(self.before):
                 row = self._row(name)
                 # Runtime counters may advance, but storage/config/process must not.
@@ -102,6 +161,7 @@ class CooperativeDetailDrain:
                     "update",
                     {"RestartPolicy": {"Name": "no", "MaximumRetryCount": 0}},
                 )
+            self._require_topology()
             for name in sorted(self.before):
                 row = self._row(name)
                 if (
@@ -138,6 +198,7 @@ class CooperativeDetailDrain:
             raise
 
     def require_drained(self):
+        self._require_topology()
         rows = {name: self._row(name) for name in self.before}
         if not self.drained or any(
             row["State"]["Running"]

@@ -4,9 +4,10 @@ import time
 from typing import TypedDict, cast
 
 from src.project_environment import getenv as project_getenv
-from tools.pc2_auth_recovery import process_nas_auth_recovery_once
+from tools.pc2_auth_recovery import RecoveryHeartbeat, process_nas_auth_recovery_once
 from tools.pc2_solver_auth import _recent_healthy_auth_snapshot
 from tools.pc2_solver_auth_pending import (
+    ConfirmationHook,
     _mark_auth_complete_pending,
     _retry_pending_auth_confirmation,
 )
@@ -73,6 +74,27 @@ def retry_blocked_report(
         )
 
 
+def finish_collection_resume(
+    cdp_endpoint: str,
+    last_probe_target: dict[str, object] | None,
+    resume_result: dict[str, object],
+) -> float:
+    """Apply the same cleanup for immediate and delayed collection resume ACKs."""
+    cleanup_target = resolve_stale_challenge_probe_target_after_resume(
+        cdp_endpoint, last_probe_target, resume_result
+    )
+    cleanup = close_stale_challenge_probe_target(cdp_endpoint, cleanup_target)
+    confirmed_at = time.time()
+    log_event(
+        {
+            "kind": "collection_resume_confirmed",
+            "result": resume_result.get("result"),
+            "challenge_target_cleanup": cleanup,
+        }
+    )
+    return confirmed_at
+
+
 def process_pending_control_actions(
     *,
     api_base_url: str,
@@ -81,6 +103,8 @@ def process_pending_control_actions(
     poll_seconds: float,
     last_probe_target: dict[str, object] | None,
     last_auth_confirmed_at: float,
+    recovery_heartbeat: RecoveryHeartbeat | None = None,
+    on_confirmed: ConfirmationHook | None = None,
 ) -> ControlResult:
     if nas_auth_recovery_client_enabled():
         auth_recovery = process_nas_auth_recovery_once(
@@ -90,6 +114,7 @@ def process_pending_control_actions(
             AUTH_RECOVERY_SNAPSHOT_PATH,
             AUTH_RECOVERY_MARKER_PATH,
             AUTH_RECOVERY_TOKEN_PATH,
+            heartbeat=recovery_heartbeat,
         )
         recovery_action = str(auth_recovery.get("action") or "")
         if recovery_action not in {
@@ -98,6 +123,15 @@ def process_pending_control_actions(
             "waiting_for_collection_progress",
         }:
             log_event({"kind": "nas_auth_recovery", **auth_recovery})
+        if recovery_action == "control_unavailable":
+            # Do not acknowledge other controls or touch CDP with unknown recovery state.
+            time.sleep(poll_seconds)
+            return {
+                "handled": True,
+                "reset_probe_counter": False,
+                "last_probe_target": last_probe_target,
+                "last_auth_confirmed_at": last_auth_confirmed_at,
+            }
         if recovery_action == "restart_requested":
             write_solver_heartbeat(
                 "auth_recovery_restart",
@@ -109,6 +143,7 @@ def process_pending_control_actions(
         api_base_url,
         cdp_endpoint=cdp_endpoint,
         expected_node_id=expected_node_id,
+        on_confirmed=on_confirmed,
     )
     if pending_confirmation.get("confirmed"):
         last_auth_confirmed_at = time.time()
@@ -144,21 +179,10 @@ def process_pending_control_actions(
 
     pending_resume = _retry_pending_collection_resume(api_base_url)
     if pending_resume.get("confirmed"):
-        cleanup_target = resolve_stale_challenge_probe_target_after_resume(
-            cdp_endpoint,
-            last_probe_target,
-            pending_resume,
+        last_auth_confirmed_at = finish_collection_resume(
+            cdp_endpoint, last_probe_target, pending_resume
         )
-        cleanup = close_stale_challenge_probe_target(cdp_endpoint, cleanup_target)
         last_probe_target = None
-        last_auth_confirmed_at = time.time()
-        log_event(
-            {
-                "kind": "collection_resume_confirmed",
-                "result": pending_resume.get("result"),
-                "challenge_target_cleanup": cleanup,
-            }
-        )
         time.sleep(0)
         return {
             "handled": True,
@@ -315,6 +339,7 @@ def recover_stale_pause(
     last_auth_confirmed_at: float,
     *,
     last_probe_target: dict[str, object] | None = None,
+    on_confirmed: ConfirmationHook | None = None,
 ) -> ControlResult:
     result: ControlResult = {
         "handled": True,
@@ -348,7 +373,9 @@ def recover_stale_pause(
         pending = _mark_auth_complete_pending(
             confirmation_target, challenge_id=solver_status.get("challenge_id")
         )
-        confirmation = _retry_pending_auth_confirmation(api_base_url, state=pending)
+        confirmation = _retry_pending_auth_confirmation(
+            api_base_url, state=pending, on_confirmed=on_confirmed
+        )
         log_event({"kind": "stale_pause_auth_complete_result", "result": confirmation})
         if confirmation.get("confirmed"):
             result["last_auth_confirmed_at"] = time.time()

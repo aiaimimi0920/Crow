@@ -1,0 +1,13 @@
+[Unit]
+Description=Crow read-only detail preview for NAS
+
+[Socket]
+ListenStream=@PC2_IP@:@PORT@
+Accept=yes
+MaxConnections=8
+MaxConnectionsPerSource=8
+IPAddressDeny=any
+IPAddressAllow=@NAS_IP@/32
+
+[Install]
+WantedBy=sockets.target

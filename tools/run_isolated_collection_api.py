@@ -85,7 +85,9 @@ def main(argv: list[str] | None = None) -> int:
         description="Start an isolated collection API without browser watchdog side effects."
     )
     parser.add_argument("--port", type=int, default=8011)
-    parser.add_argument("--db-url", default=None)
+    db_source = parser.add_mutually_exclusive_group()
+    db_source.add_argument("--db-url", default=None)
+    db_source.add_argument("--db-from-env", action="store_true")
     parser.add_argument("--data-root", default=project_getenv("CROW_DATA_ROOT"))
     parser.add_argument("--tls-cert-file", default=None)
     parser.add_argument("--tls-key-file", default=None)
@@ -95,10 +97,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--print-config", action="store_true")
     args = parser.parse_args(argv)
 
+    db_url = args.db_url
+    if args.db_from_env:
+        db_url = (project_getenv("CROW_DB_URL") or "").strip()
+        if not db_url:
+            parser.error("--db-from-env requires a configured database URL")
     config = build_runtime_config(
         REPO_ROOT,
         port=args.port,
-        db_url=args.db_url,
+        db_url=db_url,
         tls_cert_file=args.tls_cert_file,
         tls_key_file=args.tls_key_file,
         data_root=args.data_root,
@@ -108,6 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         printable = dict(config)
         printable["repo_root"] = str(printable["repo_root"])
         printable["data_dir"] = str(printable["data_dir"])
+        if printable["db_url"]:
+            printable["db_url"] = "[REDACTED]"
         print(json.dumps(printable, ensure_ascii=False))
         return 0
     return run_server(config)

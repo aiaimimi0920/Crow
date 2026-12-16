@@ -26,7 +26,7 @@ test("zero unique growth and node failures remain truthful in both views", async
   await page.screenshot({ path: info.outputPath("retry-blocked-overview.png"), fullPage: true });
   await page.locator("#openOperations").click();
   await expect(page.locator("#operationsSnapshot")).toContainText("求解连续失败");
-  await expect(page.locator("#operationsSnapshot")).toContainText("PC2 下次尝试时间尚未上报，不代表正在求解");
+  await expect(page.locator("#operationsSnapshot")).toContainText("需要人工认证");
   await expect(page.locator("#operationsDetailAuth")).toBeEnabled();
 });
 
@@ -46,7 +46,26 @@ test("an unpaused challenge remains visible behind an empty top-level scope map"
     await route.fulfill({ json: data });
   });
   await page.goto(baseURL!);
-  await expect(page.locator(".auth-stage-row").first()).toContainText("待认证");
+  await expect(page.locator(".auth-stage-row").first()).toContainText("已报告挑战");
   await expect(page.locator(".auth-stage-row").last()).toContainText("未报告挑战");
   await expect(page.locator("#seedAuthButton")).toBeEnabled();
+});
+
+test("only the manually blocked stage requests human action in both views", async ({ page, baseURL }) => {
+  await page.context().route("**/*", (route) => route.request().url().startsWith(`${baseURL}/`) ? route.continue() : route.abort());
+  await page.route("**/api/collection/overview", async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    data.status.collection_scopes = {
+      seed: { paused: true, last_status: "manual_required", manual_required: true, node_solver_blocked: true,
+        node_solver_blocked_reason: "repeated_solver_failures" },
+      detail: { paused: true, last_status: "running", manual_required: false, pause_reason: "captcha_solver" },
+    };
+    await route.fulfill({ json: data });
+  });
+  await page.goto(baseURL!);
+  await expect(page.locator(".auth-stage-row .pill")).toHaveText(["需要人工认证", "挑战处理中"]);
+  await page.locator("#openOperations").click();
+  await expect(page.locator(".ops-scope .pill")).toHaveText(["需要人工认证", "挑战处理中"]);
+  await expect(page.locator("#authChallengeDialog")).not.toBeVisible();
 });

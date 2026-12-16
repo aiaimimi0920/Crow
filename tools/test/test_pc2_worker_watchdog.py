@@ -147,6 +147,25 @@ def test_healthy_starting_and_stopped_workers_are_not_restarted(
     assert not docker.restarts
 
 
+def test_stopped_seed_mount_fault_alerts_once_without_starting_or_leaking_paths(tmp_path, capsys):
+    docker = WorkerDocker()
+    for row in docker.rows.values():
+        row["State"].update(Status="exited", Running=False, ExitCode=1, FinishedAt="t1", Error="")
+    state = docker.rows["pc2-seed-1"]["State"]
+    state["Error"] = "bind mount source stat: stat /private/share: host is down: unknown"
+    docker.rows["pc2-detail-1"]["State"]["Error"] = state["Error"]
+    w = watcher(tmp_path, docker)
+    w.step()
+    assert capsys.readouterr().out == ""
+    w.step(); w.step()
+    alert = capsys.readouterr().out
+    assert json.loads(alert)["event"] == "worker_mount_start_failed"
+    assert json.loads(alert)["service"] == "pc2-seed-1" and "/private/" not in alert
+    state["Error"] = ""
+    w.step(); w.step()
+    assert not docker.restarts and capsys.readouterr().out == ""
+
+
 @pytest.mark.parametrize(
     "change",
     [

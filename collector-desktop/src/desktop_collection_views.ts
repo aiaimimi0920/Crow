@@ -201,16 +201,19 @@ export async function loadOverview() {
 }
 
 export function renderItems(data: CollectionRecord): void {
-  state.total = Number(data.total) || 0;
-  const first = state.total ? state.offset + 1 : 0;
-  $("listStatus").textContent = `共 ${state.total} 项 · 当前 ${first}-${Math.min(state.offset + state.limit, state.total)}`;
+  state.lastItemsRefreshAt = new Date();
+  const rows = recordArray(data.items);
+  const total = typeof data.total === "number" ? data.total : null;
+  state.hasMore = typeof data.has_more === "boolean" ? data.has_more : total !== null && state.offset + rows.length < total;
+  const range = rows.length ? `当前 ${state.offset + 1}-${state.offset + rows.length} 项` : "当前页无商品";
+  $("listStatus").textContent = total === null ? range : `共 ${total} 项 · ${range}`;
   $<HTMLButtonElement>("prev").disabled = state.offset === 0;
-  $<HTMLButtonElement>("next").disabled = state.offset + state.limit >= state.total;
+  $<HTMLButtonElement>("next").disabled = !state.hasMore;
   if (state.stage !== "details" && state.stage !== "analysis") {
     $("detailPanel").classList.add("hidden");
     $("contentLayout").classList.add("detail-hidden");
   }
-  $("items").innerHTML = recordArray(data.items)
+  $("items").innerHTML = rows
     .map((item) => {
       const currentStatus = collectionStatusLabel(item);
       const selected = String(item.item_id) === state.selectedItemId ? " selected" : "";
@@ -242,6 +245,18 @@ export function renderItems(data: CollectionRecord): void {
   });
 }
 
+export function invalidateItems(message: string): void {
+  ++state.itemsRequestId;
+  state.lastItemsRefreshAt = null;
+  state.hasMore = false;
+  state.offset = 0;
+  $("listStatus").textContent = message;
+  $("items").setAttribute("aria-busy", "false");
+  $("items").innerHTML = `<tr><td colspan="4" class="empty-state">${esc(message)}</td></tr>`;
+  $<HTMLButtonElement>("prev").disabled = true;
+  $<HTMLButtonElement>("next").disabled = true;
+}
+
 export async function loadItems() {
   const requestId = ++state.itemsRequestId;
   $("listStatus").textContent = "加载中...";
@@ -250,7 +265,7 @@ export async function loadItems() {
   $<HTMLButtonElement>("next").disabled = true;
   const regionParam = state.selectedLocationCode ? `&location_code=${encodeURIComponent(state.selectedLocationCode)}` : "";
   try {
-    const data = await getJson(`/api/collection/items?stage=${encodeURIComponent(state.stage)}&limit=${state.limit}&offset=${state.offset}${regionParam}`);
+    const data = await getJson(`/api/collection/items?stage=${encodeURIComponent(state.stage)}&limit=${state.limit}&offset=${state.offset}&view=table${regionParam}`);
     if (requestId === state.itemsRequestId) renderItems(data);
   } catch (error) {
     if (requestId !== state.itemsRequestId) return;
@@ -287,7 +302,7 @@ export async function loadDetailHtml(itemId: string): Promise<void> {
   $("detailHtmlText").textContent = "正在读取已采集的详情页 HTML/文本...";
 
   try {
-    const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}`);
+    const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}&view=details`);
     if (requestId !== state.detailRequestId || state.stage !== "details" || state.selectedItemId !== String(itemId)) return;
     const artifact = object(object(data.artifacts).detail_html);
     const content = typeof artifact.content === "string" ? artifact.content : (artifact.json ? JSON.stringify(artifact.json, null, 2) : "");
@@ -321,7 +336,7 @@ export async function loadAnalysisData(itemId: string): Promise<void> {
   $("standardizedRows").innerHTML = '<p class="status-line">正在读取 AI 标准化数据...</p>';
 
   try {
-    const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}`);
+    const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}&view=analysis`);
     if (requestId !== state.detailRequestId || state.stage !== "analysis" || state.selectedItemId !== String(itemId)) return;
     const finalArtifact = object(object(data.artifacts).final_json);
     const standardized = object(data.flat_item || finalArtifact.json);

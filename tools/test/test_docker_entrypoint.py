@@ -454,7 +454,7 @@ def test_live_batch_command_can_disable_resume_explicitly() -> None:
     assert "--resume-state" not in command
 
 
-def test_api_command_passes_db_url_and_location_codes() -> None:
+def test_api_command_uses_inherited_db_url_and_passes_location_codes() -> None:
     command = docker_entrypoint.build_api_command(
         {
             "FAPAI_API_PORT": "8011",
@@ -465,7 +465,8 @@ def test_api_command_passes_db_url_and_location_codes() -> None:
 
     assert command[:2] == [sys.executable, "tools/run_isolated_collection_api.py"]
     assert command[command.index("--port") + 1] == "8011"
-    assert command[command.index("--db-url") + 1] == "postgresql+psycopg://user:pass@postgres:5432/fapaifang"
+    assert "--db-from-env" in command
+    assert all("user:pass" not in arg for arg in command)
     assert command.count("--seed-location-code") == 2
     assert "110101" in command
     assert "110102" in command
@@ -607,12 +608,12 @@ def test_main_returns_nonzero_and_does_not_exec_when_startup_check_fails(monkeyp
     def _fail_startup_checks(_env):
         raise RuntimeError("schema drift detected")
 
-    def _record_subprocess_call(command):
+    def _record_exec(_executable, command):
         executed_commands.append(command)
         return 0
 
     monkeypatch.setattr(docker_entrypoint, "run_startup_checks", _fail_startup_checks)
-    monkeypatch.setattr(docker_entrypoint.subprocess, "call", _record_subprocess_call)
+    monkeypatch.setattr(docker_entrypoint.os, "execvp", _record_exec)
 
     assert docker_entrypoint.main() == 1
     assert executed_commands == []

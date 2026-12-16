@@ -1,7 +1,7 @@
 """Recover a missing request page without replaying its unconfirmed navigation."""
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlsplit, urlunsplit
 
 from src.collection.adapters.taobao_solver_target import (
@@ -45,9 +45,10 @@ def rebuild_missing_challenge_target(
     if not pending_navigation_request_matches(opener, pending_target):
         pending_target = None
     try:
-        tabs = read_json(f"{cdp_endpoint.rstrip('/')}/json/list", timeout=5)
-        if not valid_target_directory(tabs):
+        directory = read_json(f"{cdp_endpoint.rstrip('/')}/json/list", timeout=5)
+        if not valid_target_directory(directory):
             raise TypeError("Invalid CDP target directory")
+        tabs = cast("list[dict[str, object]]", directory)
     except Exception as exc:  # noqa: BLE001 -- retain structured CDP failure result
         return {
             "attempted": True,
@@ -147,7 +148,7 @@ def rebuild_missing_challenge_target(
             else open_target(opener)
         )
     except MaintenanceNavigationUnconfirmed as deferred:
-        result = deferred.result(scope)
+        result: dict[str, object] = deferred.result(scope)
         probe = result.get("probe_target")
         if (
             reuse
@@ -174,7 +175,7 @@ def rebuild_missing_challenge_target(
         else "missing_challenge_target_rebuilt",
         "probe_target": {
             "_target_id": str(opened.get("id") or "").strip(),
-            "_target_url": canonical_target,
+            "_target_url": fresh_target,
             "_target_ws_url": str(opened.get("webSocketDebuggerUrl") or "").strip(),
             "_target_cdp_endpoint": cdp_endpoint,
             "_maintenance_owned": True,

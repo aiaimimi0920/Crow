@@ -32,6 +32,19 @@ def _llm_preflight_is_retryable(preflight: dict[str, Any] | None) -> bool:
     )
 
 
+def _llm_pool_wait_seconds(preflight: dict[str, Any] | None) -> int:
+    if not (
+        preflight
+        and preflight.get("enabled") is True
+        and preflight.get("model_pool") == "exhausted_or_probing"
+        and preflight.get("chat_status_code") == 503
+        and preflight.get("reason") == "model_pool_cooldown"
+    ):
+        return 0
+    seconds = preflight.get("pool_retry_after_seconds")
+    return seconds if type(seconds) is int and 0 < seconds <= 900 else 0
+
+
 def _run_llm_preflight(config: DetailWorkerConfig) -> dict[str, Any] | None:
     max_attempts = max(int(config.llm_preflight_attempts), 1)
     retry_delay_seconds = max(float(config.llm_preflight_retry_delay_seconds), 0.0)
@@ -51,8 +64,12 @@ def _run_llm_preflight(config: DetailWorkerConfig) -> dict[str, Any] | None:
         preflight = dict(preflight)
         preflight["attempt"] = attempt
         preflight["max_attempts"] = max_attempts
-        unavailable = _llm_preflight_is_unavailable(preflight) or bool(preflight.get("error"))
+        unavailable = _llm_preflight_is_unavailable(preflight) or bool(
+            preflight.get("error")
+        )
         if not unavailable:
+            return preflight
+        if config.analysis_only and _llm_pool_wait_seconds(preflight):
             return preflight
         if attempt >= max_attempts or not _llm_preflight_is_retryable(preflight):
             return preflight
@@ -265,6 +282,7 @@ __all__ = (
     "_clean_text",
     "_env_flag",
     "_live_config",
+    "_llm_pool_wait_seconds",
     "_llm_preflight_is_retryable",
     "_llm_preflight_is_unavailable",
     "_run_llm_preflight",

@@ -100,21 +100,35 @@ def run_solver_local(
         return False
 
 
-def _run_diagnosed_solver(*args, **kwargs):
-    failure_details = kwargs.get("failure_details")
+def _run_diagnosed_solver(
+    cdp_endpoint: str,
+    target_url: str,
+    *,
+    max_attempts: int,
+    probe_target: dict[str, object] | None,
+    drag_profile_offset: int,
+    failure_details: dict[str, object] | None,
+) -> bool:
     if failure_details is None:
-        failure_details = kwargs["failure_details"] = {}
+        failure_details = {}
     with solver_attempt_diagnostics() as diagnostics:
-        success = run_solver_local(*args, **kwargs)
+        success = run_solver_local(
+            cdp_endpoint,
+            target_url,
+            max_attempts=max_attempts,
+            probe_target=probe_target,
+            drag_profile_offset=drag_profile_offset,
+            failure_details=failure_details,
+        )
     if not success:
         if preserve_unconfirmed_target(failure_details.get("failure_reason")):
             record_failed_drags(
-                args[0], diagnostics.failed_drag_verifications, allow_open=False
+                cdp_endpoint, diagnostics.failed_drag_verifications, allow_open=False
             )
         else:
-            record_failed_drags(args[0], diagnostics.failed_drag_verifications)
+            record_failed_drags(cdp_endpoint, diagnostics.failed_drag_verifications)
     else:
-        record_failed_drags(args[0], 0)
+        record_failed_drags(cdp_endpoint, 0)
     return success
 
 
@@ -425,7 +439,7 @@ def rotate_failed_challenge_target(
     try:
         opened = open_maintenance_target(opener)
     except MaintenanceNavigationUnconfirmed as deferred:
-        return deferred.result(scope, closed=closed)
+        return cast("dict[str, object]", deferred.result(scope, closed=closed))
     if not isinstance(opened, dict):
         return {
             "attempted": True,
@@ -438,6 +452,8 @@ def rotate_failed_challenge_target(
         "_target_id": str(opened.get("id") or "").strip(),
         "_target_url": str(opened.get("url") or fresh_target).strip(),
         "_target_ws_url": str(opened.get("webSocketDebuggerUrl") or "").strip(),
+        "_target_cdp_endpoint": cdp_endpoint,
+        "_maintenance_owned": True,
     }
     return {
         "attempted": True,
@@ -459,7 +475,7 @@ def rebuild_missing_challenge_target(
         rebuild_missing_challenge_target as rebuild,
     )
 
-    return rebuild(
+    result: dict[str, object] = rebuild(
         cdp_endpoint,
         target_url,
         pending_target=pending_target,
@@ -467,6 +483,7 @@ def rebuild_missing_challenge_target(
         read_json=fetch_json,
         open_target=open_maintenance_target,
     )
+    return result
 
 
 def resolve_stale_challenge_probe_target_after_resume(

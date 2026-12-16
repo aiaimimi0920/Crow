@@ -4,6 +4,7 @@ import hashlib
 import json
 import time
 import uuid
+from collections.abc import Callable
 from typing import cast
 
 from src.project_environment import getenv as project_getenv
@@ -25,6 +26,8 @@ from tools.pc2_solver_scope_policy import (
 )
 from tools.pc2_solver_state_store import _load_fallback_state, _save_fallback_state
 from tools.pc2_solver_transport import log_event, read_solver_status
+
+ConfirmationHook = Callable[[dict[str, object], dict[str, object]], None]
 
 
 def _new_auth_completion_id() -> str:
@@ -137,6 +140,7 @@ def _retry_pending_auth_confirmation(
     *,
     cdp_endpoint: str = "",
     expected_node_id: str | None = None,
+    on_confirmed: ConfirmationHook | None = None,
 ) -> dict[str, object]:
     state = dict(state) if isinstance(state, dict) else _load_fallback_state()
     if not state.get("auth_complete_pending"):
@@ -236,6 +240,8 @@ def _retry_pending_auth_confirmation(
         result, completion_id, scope=completion_scope or None
     ):
         reset_state = _reset_fallback_state()
+        if on_confirmed is not None:
+            on_confirmed(state, result)
         return {
             "pending": False,
             "attempted": True,
@@ -276,6 +282,8 @@ def confirm_local_solver_success(
     target_url: str,
     cdp_endpoint: str,
     expected_node_id: str | None,
+    *,
+    on_confirmed: ConfirmationHook | None = None,
 ) -> dict[str, object]:
     log_event({"kind": "local_solver_success"})
     completed_state = _load_fallback_state()
@@ -310,7 +318,9 @@ def confirm_local_solver_success(
         "target_url": pending_state.get("auth_complete_target_url"),
         "scope": pending_state.get("scope"),
     }
-    confirmation = _retry_pending_auth_confirmation(api_base_url, state=pending_state)
+    confirmation = _retry_pending_auth_confirmation(
+        api_base_url, state=pending_state, on_confirmed=on_confirmed
+    )
     log_event(
         {"kind": "auth_complete_result", "request": request, "result": confirmation}
     )

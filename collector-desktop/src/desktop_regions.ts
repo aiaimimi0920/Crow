@@ -16,7 +16,9 @@ export function itemRegion(item: CollectionRecord): string {
     occurrence.location_code ||
     String(occurrence.job_key || item.first_seen_job_key || "").split("-")[0];
   const name = [payload.city, payload.district].filter(Boolean).join(" ");
-  return String(name || payload.location || payload.full_address || (code ? `地区代码 ${code}` : "-"));
+  const fromJob = (!payload.list_location_code || payload.list_location_code === occurrence.location_code)
+    ? [occurrence.city, occurrence.district].filter(Boolean).join(" ") : "";
+  return String(name || payload.location || payload.full_address || fromJob || (code ? `地区代码 ${code}` : "-"));
 }
 
 export function collectionStatusLabel(item: CollectionRecord): string {
@@ -235,7 +237,35 @@ export function renderRegionSelectors() {
   }
 }
 
-export async function loadRegions(options: RefreshOptions = {}): Promise<void> {
+let pending: Promise<boolean> | null = null;
+let catalogReady = false;
+let progressPending: Promise<boolean> | null = null;
+
+export function invalidateRegions(): void {
+  ++state.regionsRequestId;
+  pending = null;
+  progressPending = null;
+  catalogReady = false;
+  state.regions = [];
+  state.lastRegionRefreshAt = null;
+  $("provinceTabs").textContent = "";
+  $("cityTabs").textContent = "";
+  $("districtTabs").textContent = "";
+  $("regionSelection").textContent = state.selectedLocationCode ? "正在核对选定地区..." : "全部地区";
+  $("resetRegionLinks").classList.add("hidden");
+  setRegionRefreshStatus("展开筛选可查看本阶段的地区状态");
+}
+
+export function loadRegions(options: RefreshOptions = {}): Promise<boolean> {
+  if (pending) return pending;
+  if (progressPending) return progressPending;
+  const task = fetchRegions(options);
+  pending = task;
+  void task.finally(() => { if (pending === task) pending = null; });
+  return task;
+}
+
+async function fetchRegions(options: RefreshOptions, background = false): Promise<boolean> {
   const silent = Boolean(options && options.silent);
   const requestId = ++state.regionsRequestId;
   const stage = state.stage;
@@ -250,21 +280,46 @@ export async function loadRegions(options: RefreshOptions = {}): Promise<void> {
     $("districtTabs").innerHTML = "";
   }
   try {
-    const payload = await getJson(`/api/collection/regions?stage=${encodeURIComponent(stage)}`);
-    if (!current()) return;
+    const url = `/api/collection/regions?stage=${encodeURIComponent(stage)}`;
+    const catalog = !catalogReady;
+    const payload = await getJson(url + (catalog ? "&view=catalog" : ""));
+    if (!current()) return false;
+    const previousDistrict = state.selectedLocationCode;
     state.regions = collectionRegions(payload.regions);
+    catalogReady = true;
+    const namesOnly = catalog && payload.view === "catalog";
+    if (namesOnly) state.regions.forEach(region => { region.status_label = "进度待更新"; });
     renderRegionSelectors();
+    if (previousDistrict && !state.selectedLocationCode) {
+      callAction("hideDetailPanel");
+      callAction("invalidateItems", "原区县在本阶段不存在，正在读取全部地区...");
+      if (background) void callAction("loadItems");
+    }
+    if (namesOnly) {
+      setRegionRefreshStatus("地区已可筛选，正在读取采集进度...");
+      const task = fetchRegions({ silent: true }, true);
+      progressPending = task;
+      void task.then(() => {
+        if (progressPending !== task) return;
+        progressPending = null;
+      });
+      return true;
+    }
     state.lastRegionRefreshAt = new Date();
     setRegionRefreshStatus(`最后刷新所在地 ${formatRefreshTime(state.lastRegionRefreshAt)}；每 10 分钟自动刷新所在地状态`);
+    return true;
   } catch (error) {
-    if (!current()) return;
+    if (!current()) return false;
     $("regionSelection").textContent = state.regions.length ? "地区状态已过期，请展开筛选重试" : "地区读取失败，请展开筛选重试";
     setRegionRefreshStatus(`所在地刷新失败；每 10 分钟自动重试：${errorMessage(error)}`);
     if (!(state.regions || []).length) {
       $("provinceTabs").innerHTML = `<span class="error">所在地加载失败：${esc(errorMessage(error))}</span>`;
     }
+    return false;
   }
 }
+
+export function hasRegionCatalog(): boolean { return catalogReady; }
 
 export async function resetSelectedRegionLinks() {
   if (state.stage !== "links" || !state.selectedLocationCode) {

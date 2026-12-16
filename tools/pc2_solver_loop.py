@@ -4,6 +4,7 @@ import time
 import traceback
 from functools import partial
 
+from tools.pc2_auth_recovery import RecoveryHeartbeat
 from tools.pc2_solver_auth import (
     _post_auth_cdp_probe_grace_active,
 )
@@ -18,8 +19,6 @@ from tools.pc2_solver_config import (
     resolve_loop_options,
 )
 from tools.pc2_solver_execution import (
-    close_stale_challenge_probe_target,
-    resolve_stale_challenge_probe_target_after_resume,
     run_solver_local_with_deadline,
 )
 from tools.pc2_solver_fallback import (
@@ -28,6 +27,7 @@ from tools.pc2_solver_fallback import (
 )
 from tools.pc2_solver_idle_pointer import IdlePointer
 from tools.pc2_solver_loop_control import (
+    finish_collection_resume,
     process_pending_control_actions,
     recover_stale_pause,
     reset_deferred_force_reset_logs,
@@ -48,6 +48,7 @@ from tools.pc2_solver_manual_handoff import (
     retry_terminal_manual_report,
 )
 from tools.pc2_solver_manual_window import hold_manual_window
+from tools.pc2_solver_page_release import CompletedPageRelease
 from tools.pc2_solver_retry_state import (
     SOLVER_COOLDOWN_FAIL_THRESHOLD,
     _begin_solver_cooldown_if_needed,
@@ -99,11 +100,14 @@ def local_solver_loop(
     )
     last_probe_target, last_cooldown_log = None, None
     recovery_targets = RecoveryTargets()
+    page_release = CompletedPageRelease(cdp_endpoint, recovery_targets)
+    recovery_heartbeat = RecoveryHeartbeat()
     last_auth_confirmed_at, probe_counter = 0.0, 0
     reset_deferred_force_reset_logs()
     idle_pointer = IdlePointer(cdp_endpoint)
     while True:
         if hold_manual_window(poll_seconds):
+            page_release.consume({})
             continue
         write_solver_heartbeat("polling")
         try:
@@ -114,6 +118,8 @@ def local_solver_loop(
                 poll_seconds=poll_seconds,
                 last_probe_target=last_probe_target,
                 last_auth_confirmed_at=last_auth_confirmed_at,
+                recovery_heartbeat=recovery_heartbeat,
+                on_confirmed=page_release.confirmed,
             )
             last_probe_target = pending_control["last_probe_target"]
             last_auth_confirmed_at = pending_control["last_auth_confirmed_at"]
@@ -122,6 +128,7 @@ def local_solver_loop(
             if pending_control["handled"]:
                 continue
             solver_status = read_solver_status(api_base_url)
+            page_release.consume(solver_status)
             if "error" in solver_status:
                 log_event({"kind": "status_error", "error": solver_status["error"]})
                 time.sleep(poll_seconds)
@@ -152,6 +159,16 @@ def local_solver_loop(
                 solver_status,
                 expected_node_id,
             )
+            if "error" in solver_status:
+                log_event(
+                    {
+                        "kind": "status_error",
+                        "stage": "after_force_reset",
+                        "error": solver_status["error"],
+                    }
+                )
+                time.sleep(poll_seconds)
+                continue
             fallback_state = _load_fallback_state()
             loaded_fallback = dict(fallback_state)
             solver_status = select_solver_work_status(
@@ -256,24 +273,11 @@ def local_solver_loop(
                     state=fallback_state,
                 )
                 if resume_result.get("confirmed"):
-                    cleanup_target = resolve_stale_challenge_probe_target_after_resume(
-                        cdp_endpoint,
-                        last_probe_target,
-                        resume_result,
-                    )
-                    cleanup = close_stale_challenge_probe_target(
-                        cdp_endpoint, cleanup_target
+                    last_auth_confirmed_at = finish_collection_resume(
+                        cdp_endpoint, last_probe_target, resume_result
                     )
                     last_probe_target = None
-                    last_auth_confirmed_at = time.time()
                     probe_counter = 0
-                    log_event(
-                        {
-                            "kind": "collection_resume_confirmed",
-                            "result": resume_result.get("result"),
-                            "challenge_target_cleanup": cleanup,
-                        }
-                    )
                 else:
                     log_event(
                         {
@@ -322,6 +326,7 @@ def local_solver_loop(
                     last_probe_target=recovery_targets.select(
                         solver_status, last_probe_target
                     ),
+                    on_confirmed=page_release.confirmed,
                 )
                 last_probe_target = recovery["last_probe_target"]
                 recovery_targets.remember(solver_status, last_probe_target)
@@ -479,6 +484,7 @@ def local_solver_loop(
                     target_url,
                     cdp_endpoint,
                     expected_node_id,
+                    on_confirmed=page_release.confirmed,
                 )
                 if confirmation.get("confirmed"):
                     last_auth_confirmed_at = time.time()
@@ -493,6 +499,7 @@ def local_solver_loop(
                     solver_status=solver_status,
                     expected_node_id=expected_node_id,
                 )
+                recovery_targets.remember(solver_status, last_probe_target)
         except Exception as exc:  # noqa: BLE001 -- daemon reports a failed poll and retries
             log_event(
                 {

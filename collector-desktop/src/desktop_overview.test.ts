@@ -75,6 +75,21 @@ test("manual auth remains available with active, absent or unknown challenges", 
   }
 });
 
+test("pending and in-flight challenges do not ask for a human", () => {
+  for (const [seed, label] of [
+    [{ paused: true, pause_reason: "captcha_solver", last_status: "running" }, "挑战处理中"],
+    [{ last_status: "queued" }, "排队中"],
+    [{ challenge_id: "opaque", last_status: "idle" }, "已报告挑战"],
+    [{ paused: true, pause_reason: "operator" }, "阶段暂停"],
+    [{ force_reset_required: true }, "等待复核"],
+    [{ manual_required: "false", last_status: "queued" }, "排队中"],
+  ] as const) {
+    const html = renderOverview({ status: { collection_scopes: { seed } } }, "运行中");
+    assert.ok(html.includes(`>${label}</span>`));
+    assert.doesNotMatch(html, /待认证|需要人工认证|opaque/);
+  }
+});
+
 test("zero unique growth exposes its window and does not claim workers are idle", () => {
   const html = renderOverview({ status: { statistics: { valid: true, stale: false, minute_delta: [0, 0, 0], window_seconds: 69 },
     collection_scopes: { seed: { paused: false }, detail: { paused: true, manual_required: true, manual_only: true,
@@ -82,7 +97,8 @@ test("zero unique growth exposes its window and does not claim workers are idle"
   assert.match(html, />\+0</);
   assert.match(html, /<div class="label">近 69 秒采样 · 去重净增量；重复扫描不计新增<\/div>/);
   assert.match(html, /求解连续失败/);
-  assert.match(html, /PC2 下次尝试时间尚未上报/);
+  assert.match(html, /需要人工认证/);
+  assert.doesNotMatch(html, /等待退避/);
   assert.match(html, /不证明 Worker 正常或持续产出/);
   assert.doesNotMatch(html, /10 分钟|正在求解|已恢复|id="detailAuthButton"[^>]*disabled/);
 });

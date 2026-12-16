@@ -49,7 +49,7 @@ def test_lost_ack_retries_without_importing_again(tmp_path, monkeypatch, phase):
             tmp_path / "snapshot",
             marker,
             token,
-            fetcher=lambda *a, **kw: {"auth_recovery": {"active": active}},
+            fetcher=lambda *a, **kw: {"ok": True, "auth_recovery": {"active": active}},
             poster=poster,
         )
 

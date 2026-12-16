@@ -22,9 +22,10 @@ def test_gui_launcher_has_no_console_and_preserves_child_exit(tmp_path, exit_cod
     status = tmp_path / "status with spaces.json"
     proof = tmp_path / "child with spaces.json"
     code = (
-        "import ctypes,json,pathlib,sys;"
+        "import ctypes,json,os,pathlib,sys;"
         "pathlib.Path(sys.argv[1]).write_text(json.dumps({"
-        "'console':ctypes.windll.kernel32.GetConsoleWindow(),'argument':sys.argv[2]}));"
+        "'console':ctypes.windll.kernel32.GetConsoleWindow(),'argument':sys.argv[2],"
+        "'status_path':os.environ.get('CROW_BACKGROUND_TASK_STATUS_PATH')}));"
         "print('synthetic-private-output');sys.exit(int(sys.argv[3]))"
     )
     result = subprocess.run(
@@ -51,6 +52,7 @@ def test_gui_launcher_has_no_console_and_preserves_child_exit(tmp_path, exit_cod
     assert json.loads(proof.read_text()) == {
         "console": 0,
         "argument": "argument with spaces",
+        "status_path": str(status),
     }
     recorded = json.loads(status.read_text())
     assert recorded["phase"] == "finished"

@@ -3,6 +3,7 @@ import type { RefreshOptions } from "./desktop_collection_contract.ts";
 
 interface DesktopActions {
   hideDetailPanel: () => void;
+  invalidateItems: (message: string) => void;
   loadItems: () => Promise<void>;
   loadOverview: () => Promise<boolean>;
   openAuthChallenge: (scope?: AuthScope) => void;

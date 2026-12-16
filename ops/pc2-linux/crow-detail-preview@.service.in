@@ -1,0 +1,21 @@
+[Unit]
+Description=Crow read-only worker detail preview
+
+[Service]
+DynamicUser=yes
+StandardInput=socket
+StandardOutput=null
+BindReadOnlyPaths=@ROOT@:/run/crow-detail-data
+Environment=CROW_PREVIEW_ROOT=/run/crow-detail-data
+LoadCredential=ca.pem:@INSTALL@/ca.pem
+LoadCredential=server.pem:@INSTALL@/server.pem
+LoadCredential=server.key:@INSTALL@/server.key
+ExecStart=/usr/bin/python3 -IB @INSTALL@/detail_preview.py
+RuntimeMaxSec=12
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET

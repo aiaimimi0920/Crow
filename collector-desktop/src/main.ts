@@ -14,8 +14,8 @@ import { mountTemplate } from "./desktop_template.ts";
 import { initializeShell } from "./desktop_shell.ts";
 import { $, formatRefreshTime, setAutoRefreshStatus, setDetailActionStatus, setDetailBusy, showManagedDialog } from "./desktop_shared.ts";
 import { escapeHtml as esc } from "./desktop_dom.ts";
-import { hideDetailPanel, loadItems, loadOverview, requestReanalysis, startManualEdit, cancelManualEdit, submitManualUpdate } from "./desktop_collection_views.ts";
-import { loadRegions, resetSelectedRegionLinks } from "./desktop_regions.ts";
+import { hideDetailPanel, invalidateItems, loadItems, loadOverview, requestReanalysis, startManualEdit, cancelManualEdit, submitManualUpdate } from "./desktop_collection_views.ts";
+import { hasRegionCatalog, invalidateRegions, loadRegions, resetSelectedRegionLinks } from "./desktop_regions.ts";
 import { resetAuthChallenge, openAuthChallenge, reloadAuthChallenge, resumeAfterAuthChallenge } from "./desktop_auth.ts";
 import { initializeRuntimeControls, toggleRuntimePause, requestEngineRestart } from "./desktop_runtime_controls.ts";
 import { resetOverviewHistory } from "./desktop_overview.ts";
@@ -24,13 +24,20 @@ import { initializeOperations, failOperations, resetOperations } from "./desktop
 
 mountTemplate();
 const resetRuntimeSettings = initializeSettings(() => state.apiBase, showManagedDialog);
-initializeShell(reloadAll);
+initializeShell(reloadAll, () => {
+  if (!isConfigurationBlocked() && (!state.lastItemsRefreshAt ||
+    Date.now() - state.lastItemsRefreshAt.getTime() >= AUTO_REFRESH_INTERVAL_MS)) void refreshCollection(false);
+});
 initializeRuntimeControls({ apiBase: () => state.apiBase, reload: reloadAll, showDialog: showManagedDialog });
 initializeOperations({ refresh: reloadAll, pause: toggleRuntimePause, restart: requestEngineRestart, auth: openAuthChallenge });
+const collectionVisible = () => !$("collectionPage").classList.contains("hidden");
+const regionsVisible = () => collectionVisible() && !$("regionFilters").classList.contains("hidden");
 $("toggleRegions").addEventListener("click", () => {
   const collapsed = $("regionFilters").classList.toggle("hidden");
   $("toggleRegions").setAttribute("aria-expanded", String(!collapsed));
   $("toggleRegions").textContent = collapsed ? "筛选地区" : "收起筛选";
+  if (!collapsed && !isConfigurationBlocked() && (!state.lastRegionRefreshAt ||
+    Date.now() - state.lastRegionRefreshAt.getTime() >= REGION_REFRESH_INTERVAL_MS)) void refreshRegionPanel(false);
 });
 
 export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
@@ -51,14 +58,9 @@ export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
   $("refresh").textContent = "刷新中...";
   $<HTMLButtonElement>("operationsRefresh").disabled = true;
   setAutoRefreshStatus(silent ? "自动刷新中..." : "刷新中...");
+  if (collectionVisible()) void refreshCollection(!silent);
   try {
     if (await loadOverview() === false || !current()) return;
-    if (!silent) {
-      await loadRegions({ silent: true });
-      if (!current()) return;
-    }
-    await loadItems();
-    if (!current()) return;
     state.lastRefreshAt = new Date();
     setAutoRefreshStatus(`最后刷新 ${formatRefreshTime(state.lastRefreshAt)}；每 60 秒自动刷新`);
   } catch (error) {
@@ -67,9 +69,6 @@ export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
     $("connectionStatus").innerHTML = `<span class="error">连接失败：${esc(errorMessage(error))}。请确认 crow-api 在 ${esc(state.apiBase)} 运行。</span>`;
     if (!state.lastOverview) {
       $("cards").innerHTML = '<div class="empty-state error">运行指标读取失败，等待重新连接。</div>';
-      $("items").innerHTML = '<tr><td colspan="4" class="empty-state error">尚未读取商品列表，请恢复连接后刷新。</td></tr>';
-      $<HTMLButtonElement>("prev").disabled = true;
-      $<HTMLButtonElement>("next").disabled = true;
     }
     setAutoRefreshStatus(`刷新失败；每 60 秒自动重试`);
     $("overviewNotice").textContent = state.lastOverview
@@ -89,7 +88,34 @@ export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
 }
 
 async function refreshList() {
+  if (state.selectedLocationCode && !hasRegionCatalog() && !(await checkedRegions())) return;
   try { await loadItems(); } catch { /* The list keeps its own error state. */ }
+}
+
+async function checkedRegions(): Promise<boolean> {
+  const stage = state.stage, base = state.apiBase;
+  const task = loadRegions({ silent: true });
+  const revision = state.regionsRequestId;
+  const ok = await task;
+  if (!ok && revision === state.regionsRequestId && stage === state.stage && base === state.apiBase && !state.lastRegionRefreshAt) {
+    invalidateItems("尚未核实本阶段的地区，刷新地区后再读取商品。");
+  }
+  return ok;
+}
+
+async function refreshRegionPanel(silent: boolean) {
+  const district = state.selectedLocationCode;
+  const needsList = Boolean(district && !state.lastRegionRefreshAt);
+  if (await loadRegions({ silent }) && (needsList || district && !state.selectedLocationCode)) await refreshList();
+}
+
+async function refreshCollection(refreshRegions: boolean) {
+  if (refreshRegions && (regionsVisible() || state.selectedLocationCode)) {
+    if (state.selectedLocationCode) {
+      if (!await checkedRegions()) return;
+    } else void loadRegions({ silent: true });
+  }
+  await refreshList();
 }
 
 async function runDetailAction(action: () => void | Promise<void>): Promise<void> {
@@ -114,6 +140,7 @@ async function reloadAfterDetailAction({ requestId, includeOverview = false }: {
 
 registerActions({
   hideDetailPanel,
+  invalidateItems,
   loadItems: refreshList,
   loadOverview,
   openAuthChallenge,
@@ -125,7 +152,7 @@ registerActions({
 
 document.querySelectorAll<HTMLButtonElement>("button[data-stage]").forEach((button) =>
   button.addEventListener("click", async () => {
-    if (!isCollectionStage(button.dataset.stage)) return;
+    if (!isCollectionStage(button.dataset.stage) || button.dataset.stage === state.stage) return;
     document.querySelectorAll("button[data-stage]").forEach((candidate) => {
       candidate.classList.remove("active");
       candidate.setAttribute("aria-pressed", "false");
@@ -133,12 +160,10 @@ document.querySelectorAll<HTMLButtonElement>("button[data-stage]").forEach((butt
     button.classList.add("active");
     button.setAttribute("aria-pressed", "true");
     state.stage = button.dataset.stage;
-    state.offset = 0;
-    state.itemsRequestId += 1;
     hideDetailPanel();
-    const stage = state.stage;
-    await loadRegions();
-    if (stage === state.stage) await refreshList();
+    invalidateRegions();
+    invalidateItems("正在读取本阶段商品...");
+    await refreshCollection(true);
   }),
 );
 
@@ -153,7 +178,7 @@ $("prev").addEventListener("click", async () => {
   await refreshList();
 });
 $("next").addEventListener("click", async () => {
-  if (state.offset + state.limit < state.total) {
+  if (state.hasMore) {
     state.offset += state.limit;
   }
   await refreshList();
@@ -162,16 +187,15 @@ $("applyApiBase").addEventListener("click", async () => {
   hideDetailPanel();
   setConfigurationBlocked(false);
   state.apiBase = $<HTMLInputElement>("apiBase").value.trim() || defaultBrowserApiBase();
-  state.offset = 0;
   state.selectedProvince = "";
   state.selectedCity = "";
   state.selectedLocationCode = "";
-  state.regions = [];
+  invalidateRegions();
   state.lastOverview = null;
   state.refreshRequestId += 1;
   state.refreshInFlight = false;
   state.overviewRequestId += 1;
-  state.itemsRequestId += 1;
+  invalidateItems("正在读取新地址的商品...");
   $("cards").innerHTML = '<div class="empty-state">正在读取运行与采集指标...</div>';
   resetOverviewHistory();
   resetOperations();
@@ -196,7 +220,7 @@ $("manualUpdateButton").addEventListener("click", () => runDetailAction(submitMa
 $("authChallengeReload").addEventListener("click", () => reloadAuthChallenge());
 $("authChallengeEdge").addEventListener("click", () => reloadAuthChallenge("edge"));
 $("authChallengeResume").addEventListener("click", resumeAfterAuthChallenge);
-$("refreshRegions").addEventListener("click", () => loadRegions({ silent: false }));
+$("refreshRegions").addEventListener("click", () => refreshRegionPanel(false));
 $("resetRegionLinks").addEventListener("click", resetSelectedRegionLinks);
 
 const initialConfig = await startupApiBase(() => tryInvoke("default_api_base"), defaultBrowserApiBase);
@@ -212,7 +236,7 @@ if (initialConfig.blocked) {
 }
 const isWindowHidden = (): boolean => typeof document !== "undefined" && document.hidden === true;
 setInterval(() => { if (!isConfigurationBlocked() && !isWindowHidden()) void reloadAll({ silent: true }); }, AUTO_REFRESH_INTERVAL_MS);
-setInterval(() => { if (!isConfigurationBlocked() && !isWindowHidden()) void loadRegions({ silent: true }); }, REGION_REFRESH_INTERVAL_MS);
+setInterval(() => { if (!isConfigurationBlocked() && !isWindowHidden() && regionsVisible()) void refreshRegionPanel(true); }, REGION_REFRESH_INTERVAL_MS);
 document.addEventListener("visibilitychange", () => {
   if (!isWindowHidden() && !isConfigurationBlocked()) {
     const stale = !state.lastRefreshAt || Date.now() - state.lastRefreshAt.getTime() >= AUTO_REFRESH_INTERVAL_MS;

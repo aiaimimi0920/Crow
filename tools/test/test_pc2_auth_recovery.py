@@ -270,7 +270,7 @@ def test_recovery_cycle_imports_without_restart_and_waits_for_progress(
     def fetcher(_url, *, timeout, headers):
         assert timeout == 10
         assert headers == {"X-Fapai-Recovery-Token": "test-recovery-token"}
-        return {"auth_recovery": {"active": dict(active)}}
+        return {"ok": True, "auth_recovery": {"active": dict(active)}}
 
     def poster(url, payload, *, timeout, headers):
         assert headers == {"X-Fapai-Recovery-Token": "test-recovery-token"}

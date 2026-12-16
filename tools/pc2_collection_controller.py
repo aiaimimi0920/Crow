@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from .collection_control_lock import operation_lock
+from .collection_control_lock import OperationLockBusy, operation_lock
 from .controller_receipts import deliver_receipt
 from .pc2_collection_progress_watchdog import CollectionProgressWatchdog
 from .pc2_collection_watchdog import CollectionWatchdog
@@ -100,6 +100,42 @@ def unavailable_event(error):
     )
 
 
+class OperationLockLog:
+    """Summarize missed polls without treating a lock acquisition as business success."""
+
+    def __init__(self):
+        self.skipped = 0
+        self.started = self.last_report = 0.0
+
+    def busy(self):
+        now = time.monotonic()
+        self.skipped += 1
+        if self.skipped == 1:
+            self.started = now
+        elif now - self.last_report < 60:
+            return
+        self.last_report = now
+        self._report("collection_controller_lock_busy", now)
+
+    def acquired(self):
+        if self.skipped:
+            self._report("collection_controller_lock_acquired", time.monotonic())
+            self.skipped = 0
+
+    def _report(self, event, now):
+        print(
+            json.dumps(
+                {
+                    "event": event,
+                    "skipped_polls": self.skipped,
+                    "wait_seconds": int(now - self.started),
+                    "operation_replayed": False,
+                }
+            ),
+            flush=True,
+        )
+
+
 class RestartController:
     def __init__(self, client, engine, root):
         self.client, self.engine, self.root = client, engine, Path(root)
@@ -131,9 +167,18 @@ class RestartController:
 
 
 def step(
-    root, settings, restart, watchdog=None, progress_watchdog=None, worker_watchdog=None
+    root,
+    settings,
+    restart,
+    watchdog=None,
+    progress_watchdog=None,
+    worker_watchdog=None,
+    *,
+    lock_log=None,
 ):
     with operation_lock(root):
+        if lock_log is not None:
+            lock_log.acquired()
         if (root / "release-operation.json").exists():
             raise ControllerError("Release result needs reconciliation")
         if (
@@ -169,6 +214,36 @@ def step(
         restart.step()
 
 
+def run_loop(
+    root, docker_cache, settings, restart, watchdog, progress_watchdog, worker_watchdog
+):
+    lock_log = OperationLockLog()
+    with operation_lock(root, name="controller.lock"):
+        while True:
+            docker_cache.clear()
+            try:
+                step(
+                    root,
+                    settings,
+                    restart,
+                    watchdog,
+                    progress_watchdog,
+                    worker_watchdog,
+                    lock_log=lock_log,
+                )
+            except OperationLockBusy:
+                lock_log.busy()
+            except (
+                OSError,
+                ValueError,
+                RuntimeError,
+                subprocess.SubprocessError,
+                ControllerError,
+            ) as error:
+                print(unavailable_event(error), flush=True)
+            time.sleep(5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api-base", required=True)
@@ -202,30 +277,15 @@ def main():
         runtime.root, runner=docker_cache.run_text
     )
     worker_watchdog = WorkerWatchdog(runtime.root, runner=docker_cache.run_text)
-    with operation_lock(runtime.root, name="controller.lock"):
-        while True:
-            docker_cache.clear()
-            try:
-                step(
-                    runtime.root,
-                    settings,
-                    restart,
-                    watchdog,
-                    progress_watchdog,
-                    worker_watchdog,
-                )
-            except (
-                OSError,
-                ValueError,
-                RuntimeError,
-                subprocess.SubprocessError,
-                ControllerError,
-            ) as error:
-                print(
-                    unavailable_event(error),
-                    flush=True,
-                )
-            time.sleep(5)
+    run_loop(
+        runtime.root,
+        docker_cache,
+        settings,
+        restart,
+        watchdog,
+        progress_watchdog,
+        worker_watchdog,
+    )
 
 
 if __name__ == "__main__":

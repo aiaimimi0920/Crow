@@ -94,7 +94,12 @@ def read_solver_status(api_base: str) -> dict[str, object]:
         if not isinstance(payload, dict):
             return {"error": "non_dict_status_response"}
         solver = payload.get("captcha_solver")
-        return dict(solver) if isinstance(solver, dict) else {}
+        if not isinstance(solver, dict) or any(
+            type(solver.get(field)) is not bool
+            for field in ("running", "paused", "manual_required")
+        ):
+            return {"error": "invalid_captcha_solver_status"}
+        return dict(solver)
     except Exception as exc:
         return {"error": repr(exc)}
 

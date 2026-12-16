@@ -1,4 +1,4 @@
-import { authScopeChallenge, authScopeRetryBlocked, scopeLabel, type AuthScope } from "./desktop_auth_scope.ts";
+import { authScopeChallenge, authScopeNotice, scopeLabel, type AuthScope } from "./desktop_auth_scope.ts";
 import { object } from "./desktop_value.ts";
 import { escapeHtml as escape } from "./desktop_dom.ts";
 
@@ -77,15 +77,12 @@ export function renderOverview(value: unknown, runtimeState: string, now = perfo
     <button id="engineRestartButton" class="danger-button" data-available="${Boolean(restart.available && !pending)}" disabled title="远程重启 PC2 采集 Worker">重启 PC2 采集</button></div>
     <div id="engineRestartStatus" class="growth-line restart-status" role="status">${escape(restartHint)}</div></div>
     <div class="card challenge-card">${(["seed", "detail"] as AuthScope[]).map((scope) => {
-      const challenge = authScopeChallenge(data, scope);
-      const retryBlocked = authScopeRetryBlocked(data, scope);
-      const label = challenge === null ? "状态未知" : retryBlocked ? "求解连续失败" : challenge ? "待认证" : "未报告挑战";
-      const hint = retryBlocked ? "节点连续求解失败，等待退避或认证介入；PC2 下次尝试时间尚未上报。"
-        : challenge === false ? "仅表示 NAS 未报告该阶段挑战，不证明 Worker 正常或持续产出。" : "";
+      const { label, tone, note } = authScopeNotice(data, scope);
+      const hint = note || (tone === "ok" ? "仅表示 NAS 未报告该阶段挑战，不证明 Worker 正常或持续产出。" : "");
       return `<div class="auth-stage-row"><div class="label">${scopeLabel(scope)}</div>
-        <span class="pill ${challenge === null ? "warn" : challenge ? "bad" : "ok"}" title="${escape(hint)}">${label}</span>
+        <span class="pill ${tone}" title="${escape(hint)}">${label}</span>
         <button id="${scope}AuthButton" class="secondary-button" aria-label="${scopeLabel(scope)}认证" title="在 PC1 主动认证${scopeLabel(scope)}，无需等待挑战报告">认证</button>
-        ${retryBlocked ? `<div class="label">${escape(hint)}</div>` : ""}</div>`;
+        ${note ? `<div class="label">${escape(note)}</div>` : ""}</div>`;
     }).join("")}</div>
     ${["商品链接", "商品详情", "商品分析"].map((label, index) => {
       const delta = growth[index];

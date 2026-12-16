@@ -5,6 +5,7 @@ export function aggregateRegionStatus(regions: CollectionRegion[]) {
   if (!regions.length) return result("待采集");
   if (regions.every((region) => region.completed)) return result("本轮完成", "ok", true);
   const labels = regions.filter((region) => !region.completed).map((region) => region.status_label);
+  if (labels.includes("进度待更新")) return result("进度待更新");
   if (labels.includes("采集中")) return result("采集中", "live");
   if (labels.some((label) => /失败|阻塞/.test(label))) return result("存在失败/阻塞", "bad");
   if (labels.includes("等待重试")) return result("等待重试");

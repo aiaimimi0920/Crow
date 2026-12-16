@@ -42,6 +42,10 @@ def main(argv: list[str] | None = None) -> int:
             shell=False,
             creationflags=subprocess.CREATE_NO_WINDOW,
             startupinfo=startup,
+            env={
+                **os.environ,
+                "CROW_BACKGROUND_TASK_STATUS_PATH": str(args.status_path.absolute()),
+            },
         ) as child:
             status["child_pid"] = child.pid
             write_status(args.status_path, {**status, "phase": "running"})

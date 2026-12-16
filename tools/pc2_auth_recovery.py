@@ -26,6 +26,8 @@ from tools.pc2_seed_auth_probe import probe_seed_access
 TAOBAO_SESSION_COOKIE_NAMES = frozenset(
     {"_tb_token_", "cookie1", "cookie2", "cookie17", "sgcookie", "t", "unb"}
 )
+# NAS persists this capability heartbeat at most every 30s and expires it at 120s.
+RECOVERY_HEARTBEAT_INTERVAL_SECONDS = 35
 
 
 def _recovery_url(api_base_url: str, suffix: str = "") -> str:
@@ -272,6 +274,45 @@ def _read_marker(marker_path: str | Path) -> dict[str, Any]:
     return dict(payload) if isinstance(payload, dict) else {}
 
 
+def _control_unavailable(reason: str, exc: OSError | None = None) -> dict[str, Any]:
+    result = {"action": "control_unavailable", "reason": reason}
+    if exc is not None:
+        result["error_type"] = type(exc.__cause__ or exc).__name__
+    return result
+
+
+class RecoveryHeartbeat:
+    """Throttle capability registration per loop, never the recovery status read."""
+
+    def __init__(self) -> None:
+        self._confirmed_key: tuple[str, bytes] | None = None
+        self._next_at = 0.0
+
+    def refresh(
+        self, api_base_url: str, token: str, poster: Callable[..., Any]
+    ) -> dict[str, Any] | None:
+        url = _recovery_url(api_base_url, "/heartbeat")
+        key = (url, hashlib.sha256(token.encode("ascii")).digest())
+        now = time.monotonic()
+        if key == self._confirmed_key and now < self._next_at:
+            return None
+        self._confirmed_key = None
+        try:
+            response = poster(
+                url,
+                {"protocol_version": 2, "node_id": "pc2"},
+                timeout=10,
+                headers={"X-Fapai-Recovery-Token": token},
+            )
+        except OSError as exc:
+            return _control_unavailable("heartbeat_request_failed", exc)
+        if not isinstance(response, dict) or response.get("ok") is not True:
+            return _control_unavailable("heartbeat_rejected")
+        self._confirmed_key = key
+        self._next_at = now + RECOVERY_HEARTBEAT_INTERVAL_SECONDS
+        return None
+
+
 def process_nas_auth_recovery_once(
     api_base_url: str,
     cdp_endpoint: str,
@@ -280,39 +321,47 @@ def process_nas_auth_recovery_once(
     marker_path: str | Path,
     token_path: str | Path,
     *,
+    heartbeat: RecoveryHeartbeat | None = None,
     fetcher: Callable[..., Any] = fetch_json,
     poster: Callable[..., Any] = post_json,
 ) -> dict[str, Any]:
     token = load_recovery_token(token_path)
     headers = {"X-Fapai-Recovery-Token": token}
     if str(node_id or "").strip().lower() == "pc2":
-        heartbeat = poster(
-            _recovery_url(api_base_url, "/heartbeat"),
-            {"protocol_version": 2, "node_id": "pc2"},
-            timeout=10,
-            headers=headers,
+        heartbeat_error = (heartbeat or RecoveryHeartbeat()).refresh(
+            api_base_url, token, poster
         )
-        if not isinstance(heartbeat, dict) or heartbeat.get("ok") is not True:
-            return {"action": "ignored", "reason": "heartbeat_rejected"}
-    response = fetcher(_recovery_url(api_base_url), timeout=10, headers=headers)
-    recovery_status = (
-        response.get("auth_recovery") if isinstance(response, dict) else None
-    )
-    active = (
-        recovery_status.get("active") if isinstance(recovery_status, dict) else None
-    )
-    if not isinstance(active, dict):
+        if heartbeat_error is not None:
+            return heartbeat_error
+    try:
+        response = fetcher(_recovery_url(api_base_url), timeout=10, headers=headers)
+    except OSError as exc:
+        return _control_unavailable("status_request_failed", exc)
+    if not isinstance(response, dict) or response.get("ok") is not True:
+        return _control_unavailable("status_invalid")
+    recovery_status = response.get("auth_recovery")
+    if not isinstance(recovery_status, dict) or "active" not in recovery_status:
+        return _control_unavailable("status_invalid")
+    active = recovery_status["active"]
+    if active is None:
         Path(marker_path).unlink(missing_ok=True)
         return {"action": "idle"}
+    if not isinstance(active, dict):
+        return _control_unavailable("status_invalid")
 
-    recovery_id = str(active.get("recovery_id") or "").strip()
-    status = str(active.get("status") or "").strip()
-    snapshot = (
-        active.get("snapshot") if isinstance(active.get("snapshot"), dict) else {}
-    )
+    recovery_id = active.get("recovery_id")
+    status = active.get("status")
+    if not isinstance(recovery_id, str) or not isinstance(status, str):
+        return _control_unavailable("status_invalid")
+    recovery_id, status = recovery_id.strip(), status.strip()
+    if not recovery_id or not status:
+        return _control_unavailable("status_invalid")
+    if active.get("scope") not in (None, "", "seed", "detail"):
+        return _control_unavailable("scope_invalid")
+    snapshot = active.get("snapshot")
+    if not isinstance(snapshot, dict):
+        snapshot = {}
     expected_sha256 = str(snapshot.get("sha256") or "").strip().lower()
-    if not recovery_id:
-        return {"action": "ignored", "reason": "missing_recovery_id"}
     if str(node_id or "").strip().lower() != "pc2":
         return {
             "action": "ignored",
@@ -371,12 +420,16 @@ def process_nas_auth_recovery_once(
         status = "restarting"
 
     if status == "restarting":
+        if imported is None:
+            return _control_unavailable("import_receipt_missing")
         stage_receipt = {}
         if active.get("scope"):
             scope = active["scope"]
             try:
                 probe = probe_seed_access if scope == "seed" else probe_detail_access
-                authenticated = probe(cdp_endpoint, active.get("target_url", ""))
+                authenticated = (
+                    probe(cdp_endpoint, active.get("target_url", "")) is True
+                )
                 reason = (
                     f"{scope}_payload_verified"
                     if authenticated
@@ -413,9 +466,23 @@ def process_nas_auth_recovery_once(
                 "action": "recovery_failed",
                 "recovery_id": recovery_id,
                 "scope": active["scope"],
+                "reason": (
+                    "stage_receipt_rejected"
+                    if stage_receipt["success"]
+                    else stage_receipt["reason"]
+                ),
             }
+        if active.get("scope") and not stage_receipt["success"]:
+            return _control_unavailable("stage_result_conflict")
         if active.get("scope") == "seed" and result.get("status") != "succeeded":
             raise OSError("NAS has not confirmed seed access")
+        if active.get("scope") == "detail" and not (
+            result.get("status") == "verifying"
+            or (
+                result.get("status") == "succeeded" and result.get("idempotent") is True
+            )
+        ):
+            return _control_unavailable("detail_result_unconfirmed")
         Path(marker_path).unlink(missing_ok=True)
         return {
             "action": (
