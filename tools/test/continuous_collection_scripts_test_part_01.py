@@ -208,14 +208,21 @@ def test_pc1_nas_auth_recovery_watcher_keeps_single_window_and_publishes_only_me
     assert 'complete-pc1-inplace-auth.ps1' in script
     assert 'resolve-pc1-auth-python.ps1' in script
     assert 'Resolve-Pc1AuthPython' in script
-    assert 'Get-FileHash -LiteralPath $OutputPath -Algorithm SHA256' in script
+    policy = _script("pc1-auth-recovery-policy.ps1")
+    assert 'Get-Pc1SnapshotMetadata -Path $snapshotPath' in script
+    assert 'Get-Pc1SnapshotMetadata -Path $candidate -Staged' in policy
+    assert '$bytes = [IO.File]::ReadAllBytes($Path)' in policy
+    assert '$sha256.ComputeHash($bytes)' in policy
+    assert 'count=$cookies.Count; digest=$digest' in policy
+    assert policy.index('Test-CurrentAutomaticRecovery') < policy.index('[IO.File]::Replace($candidate')
     assert 'Invoke-Pc1RecoveryApi' in script
     assert 'secrets\\nas-auth-recovery.token' in script
     assert 'Move-Item -LiteralPath $temporaryPath -Destination $Path -Force' in script
     assert '-Action snapshot_ready' in script
-    assert 'cookie_count = $cookies.Count' in script
+    assert 'cookie_count = $metadata.count' in script
+    assert 'sha256 = $metadata.digest' in script
     assert 'cookie_value' not in script
-    assert 'cookies =' not in script.split('snapshot_ready', 1)[1]
+    assert 'cookies =' not in script.split('-Action snapshot_ready', 1)[1]
 
 
 def test_pc1_auto_resume_rejects_implicit_remote_http_default() -> None:

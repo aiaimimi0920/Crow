@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -36,7 +37,7 @@ def test_prior_request_ids_remain_bound_after_key_erasure_and_store_restart(
     payload = request()
     store.apply(payload)
     assert poll(store)["command"]["api_key"] == payload["api_key"]
-    with sqlite3.connect(store.root / "state.sqlite3") as db:
+    with closing(sqlite3.connect(store.root / "state.sqlite3")) as db, db:
         db.row_factory = sqlite3.Row
         db.execute("UPDATE requests SET status=?", (status,))
         before = dict(db.execute("SELECT * FROM requests").fetchone())
@@ -59,6 +60,6 @@ def test_prior_request_ids_remain_bound_after_key_erasure_and_store_restart(
     assert (
         payload["api_key"].encode() not in (store.root / "state.sqlite3").read_bytes()
     )
-    with sqlite3.connect(store.root / "state.sqlite3") as db:
+    with closing(sqlite3.connect(store.root / "state.sqlite3")) as db:
         db.row_factory = sqlite3.Row
         assert dict(db.execute("SELECT * FROM requests").fetchone()) == before

@@ -1,6 +1,49 @@
 from __future__ import annotations
 
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+import requests
+
 from tools import internal_api_http
+from tools.safe_exception_diagnostics import safe_exception_text
+
+
+@pytest.mark.parametrize("method", ["get", "post"])
+@pytest.mark.parametrize(
+    "error,diagnostic",
+    [
+        (requests.ReadTimeout("PRIVATE"), "TimeoutError: timeout"),
+        (requests.ConnectTimeout("PRIVATE"), "TimeoutError: timeout"),
+        (requests.ConnectionError("PRIVATE"), "ConnectionError: connection_error"),
+        (
+            requests.HTTPError("PRIVATE", response=SimpleNamespace(status_code=503)),
+            "HTTPError: http_error status=503",
+        ),
+    ],
+)
+def test_transport_failure_preserves_safe_category(
+    method, error, diagnostic, monkeypatch
+):
+    session = MagicMock()
+    session.__enter__.return_value = session
+    getattr(session, method).side_effect = error
+    monkeypatch.setattr(internal_api_http, "_build_session", lambda: session)
+    monkeypatch.setattr(internal_api_http, "request_headers", lambda *a, **kw: {})
+    monkeypatch.setattr(internal_api_http, "request_verify", lambda *a: True)
+    with pytest.raises(OSError) as raised:
+        if method == "get":
+            internal_api_http.fetch_json(
+                "https://control.invalid/api/status", timeout=5
+            )
+        else:
+            internal_api_http.post_json(
+                "https://control.invalid/api/report_captcha", {}, timeout=5
+            )
+    assert raised.value is error
+    assert safe_exception_text(raised.value) == diagnostic
+    assert "PRIVATE" not in safe_exception_text(raised.value)
 
 
 def test_fetch_json_ignores_proxy_env(monkeypatch) -> None:
@@ -41,7 +84,9 @@ def test_fetch_json_ignores_proxy_env(monkeypatch) -> None:
 
     monkeypatch.setattr(internal_api_http.requests, "Session", _Session)
 
-    payload = internal_api_http.fetch_json("http://192.168.15.200:8001/api/status", timeout=5)
+    payload = internal_api_http.fetch_json(
+        "http://192.168.15.200:8001/api/status", timeout=5
+    )
 
     assert payload == {"ok": True}
     assert calls == [
@@ -78,7 +123,14 @@ def test_post_json_ignores_proxy_env(monkeypatch) -> None:
         def __exit__(self, exc_type, exc, tb) -> None:
             return None
 
-        def post(self, url: str, *, json: dict[str, object], timeout: float, allow_redirects: bool):
+        def post(
+            self,
+            url: str,
+            *,
+            json: dict[str, object],
+            timeout: float,
+            allow_redirects: bool,
+        ):
             assert allow_redirects is False
             calls.append(
                 {

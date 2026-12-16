@@ -2,7 +2,9 @@
 
 import io
 import json
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 
 import pytest
 
@@ -65,11 +67,29 @@ def test_concurrent_requests_have_only_one_active_command(mailbox):
     assert box.poll()["command"] is None
 
 
+def test_observer_reads_committed_heartbeat_and_request_during_writer(mailbox):
+    box, _ = mailbox
+    assert box.status() == {"available": False, "request": None}
+    assert not box.path.parent.exists()
+    box.poll()
+    before = box.request("request-observer-0001")["request"]
+    with closing(sqlite3.connect(box.path, isolation_level=None)) as writer:
+        writer.execute("BEGIN IMMEDIATE")
+        writer.execute("UPDATE controller SET heartbeat = 0")
+        writer.execute("UPDATE requests SET status = 'restarting'")
+        assert box.status() == {"available": True, "request": before}
+        writer.commit()
+    assert box.status()["available"] is False
+    assert box.status()["request"]["status"] == "restarting"
+
+
 def test_expiration_and_process_restart_never_replay_claim(mailbox):
     box, clock = mailbox
     box.poll()
     box.request("request-expired-0001")
     clock[0] += 121
+    assert box.status()["request"]["status"] == "expired"
+    clock[0] -= 121
     assert box.status()["request"]["status"] == "expired"
     assert box.poll()["command"] is None
     box.request("request-claimed-0001")
@@ -78,6 +98,7 @@ def test_expiration_and_process_restart_never_replay_claim(mailbox):
     assert restarted.poll()["command"] is None
     clock[0] += 601
     assert restarted.status()["request"]["status"] == "unknown"
+    clock[0] -= 601
     with pytest.raises(restart.RestartError, match="no longer active"):
         restarted.finish(
             {

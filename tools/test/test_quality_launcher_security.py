@@ -1,13 +1,15 @@
 """Exercise generated launchers without replacing an installed application."""
 
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import pytest
 
-
-pytestmark = [pytest.mark.security, pytest.mark.skipif(os.name != "nt", reason="Windows DPAPI")]
+pytestmark = [
+    pytest.mark.security,
+    pytest.mark.skipif(os.name != "nt", reason="Windows DPAPI"),
+]
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -15,6 +17,8 @@ def test_generated_launcher_contains_only_protected_password_reference(tmp_path)
     launcher = tmp_path / "launch.ps1"
     script = r"""
 $ErrorActionPreference = 'Stop'
+# Use this Windows PowerShell's built-in DPAPI cmdlets, not inherited pwsh modules.
+$env:PSModulePath = [IO.Path]::Combine($PSHOME, 'Modules')
 $tokens = $null; $errors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile($env:DEPLOY_SOURCE, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw 'Invalid deployment script' }
@@ -44,8 +48,15 @@ Write-Output 'Protected credential round trip and backup preservation passed'
 """
     completed = subprocess.run(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
-        env={**os.environ, "DEPLOY_SOURCE": str(ROOT / "scripts/deploy-collector-desktop-local.ps1"), "TEST_LAUNCHER": str(launcher)},
-        capture_output=True, text=True, timeout=30,
+        env={
+            **os.environ,
+            "DEPLOY_SOURCE": str(ROOT / "scripts/deploy-collector-desktop-local.ps1"),
+            "TEST_LAUNCHER": str(launcher),
+        },
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
     assert completed.returncode == 0, completed.stderr
     assert "synthetic-password" not in launcher.read_text(encoding="utf-8")

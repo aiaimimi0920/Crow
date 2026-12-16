@@ -57,7 +57,7 @@ Test-CrowAutomaticAuthDemand -ApiBase 'https://example.invalid' | ConvertTo-Json
     [
         "if ($null -eq $authTab -and -not $withinWindow)",
         "if ($null -ne $authTab -and (Test-Pc1RecoveryPromptDue",
-        "if ($probeResult.blocking_scope -eq 'seed')",
+        "if ($probeOutcome -eq 'waiting_for_seed_auth')",
     ],
 )
 def test_expired_demand_prevents_every_watcher_presentation(prefix):
@@ -74,7 +74,7 @@ function Show-Pc1RecoveryPrompt { Write-Output 'FORBIDDEN' }
 function Show-Pc1RecoverySeedPrompt { Write-Output 'FORBIDDEN' }
 $authTab=if ('__PREFIX__'.StartsWith('if ($null -eq')) {$null} else {@{id='existing'}}
 $withinWindow=$false
-$probeResult=@{blocking_scope='seed'}
+$probeOutcome='waiting_for_seed_auth'
 $newState=@{prompted_at=''}
 . ([scriptblock]::Create($branch.Extent.Text))
 throw 'Presentation guard did not exit'

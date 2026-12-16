@@ -54,6 +54,100 @@ function Get-Pc1RecoverySeedUrl {
     catch { return '' }
 }
 
+function Get-Pc1RecoveryStage {
+    param($Recovery)
+    $job = $Recovery.active
+    if ($null -eq $job.scope) { return $null }
+    if ($job.scope -isnot [string] -or $job.scope -cnotin @('seed', 'detail') -or
+        $job.challenge_id -isnot [string] -or [string]::IsNullOrWhiteSpace($job.challenge_id) -or
+        $job.target_url -isnot [string] -or $job.target_url.Length -gt 4096 -or
+        $job.recovery_id -isnot [string] -or [string]::IsNullOrWhiteSpace($job.recovery_id) -or
+        ($Recovery.stage_auth_protocol -isnot [int] -and $Recovery.stage_auth_protocol -isnot [long]) -or
+        $Recovery.stage_auth_protocol -ne 2 -or
+        $Recovery.pc2_stage_auth_ready -isnot [bool] -or -not $Recovery.pc2_stage_auth_ready) {
+        throw 'Incomplete or unavailable stage recovery.'
+    }
+    $target = if ($job.scope -ceq 'seed') {
+        Get-Pc1RecoverySeedUrl -Value $job.target_url
+    } else {
+        Get-Pc1RecoveryDetailUrl -Value $job.target_url
+    }
+    if (-not $target) { throw 'Unexpected stage recovery target.' }
+    return [pscustomobject]@{scope=$job.scope; target_url=$target; challenge_id=$job.challenge_id}
+}
+
+function Get-Pc1SnapshotMetadata {
+    param([string]$Path, [switch]$Staged)
+    # Count and hash the same bytes. Do not send cookie contents to the caller.
+    $bytes = [IO.File]::ReadAllBytes($Path)
+    if (-not $bytes.Length -or $bytes.Length -gt 5MB) { throw 'Invalid snapshot length.' }
+    $utf8 = New-Object System.Text.UTF8Encoding($false, $true)
+    $json = $utf8.GetString($bytes).TrimStart([char]0xFEFF)
+    if (-not $json.TrimStart().StartsWith('[')) { throw 'Invalid snapshot format.' }
+    $cookies = $json | ConvertFrom-Json -ErrorAction Stop
+    if ($cookies.Count -le 0) { throw 'PC1 authentication snapshot is empty.' }
+    if ($Staged) {
+        foreach ($cookie in $cookies) {
+            if ($cookie.name -isnot [string] -or -not $cookie.name -or
+                $cookie.value -isnot [string] -or $cookie.domain -isnot [string] -or
+                $cookie.domain -notmatch '(^|\.)taobao\.com$') { throw 'Invalid stage snapshot.' }
+        }
+    }
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try { $digest = [BitConverter]::ToString($sha256.ComputeHash($bytes)).Replace("-", "").ToLowerInvariant() }
+    finally { $sha256.Dispose() }
+    return [pscustomobject]@{count=$cookies.Count; digest=$digest}
+}
+
+function Invoke-Pc1StageProbe {
+    param($Stage, $Python, $Endpoint, $OutputPath, $TargetId, $RecoveryId)
+    $helper = Join-Path (Split-Path -Parent $PSScriptRoot) 'tools\taobao_inplace_auth_handoff.py'
+    $inputJson = @{scope=$Stage.scope; target_url=$Stage.target_url} | ConvertTo-Json -Compress
+    $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
+    $candidate = "$destination.$([guid]::NewGuid().ToString('N')).stage-candidate"
+    $previousEncoding = $OutputEncoding
+    try {
+        $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+        $lines = @($inputJson | & $Python -I $helper --cdp-endpoint $Endpoint --output-path $candidate `
+            --required-target-id $TargetId --stage-stdin)
+        $code = $LASTEXITCODE
+        $probe = [pscustomobject]@{lines=$lines; code=$code; invalid=$false; changed=$false; metadata=$null}
+        if ($code -ne 0) { return $probe }
+        if (-not (Test-Pc1StageProbeReceipt $lines $Stage.scope) -or -not [IO.File]::Exists($candidate)) {
+            $probe.invalid = $true
+            return $probe
+        }
+        # A slow probe can outlive its request. Never promote its candidate or
+        # read back a different publisher's bytes as this recovery's receipt.
+        try { $probe.metadata = Get-Pc1SnapshotMetadata -Path $candidate -Staged }
+        catch { $probe.invalid = $true; return $probe }
+        if (-not (Test-CurrentAutomaticRecovery -RecoveryId $RecoveryId -ExpectedStage $Stage)) {
+            $probe.changed = $true
+            return $probe
+        }
+        if ([IO.File]::Exists($destination)) {
+            [IO.File]::Replace($candidate, $destination, [NullString]::Value)
+        } else {
+            [IO.File]::Move($candidate, $destination)
+        }
+        return $probe
+    }
+    finally {
+        $OutputEncoding = $previousEncoding
+        if ([IO.File]::Exists($candidate)) { [IO.File]::Delete($candidate) }
+    }
+}
+
+function Test-Pc1StageProbeReceipt {
+    param([string[]]$Lines, [string]$Scope)
+    if ($Lines.Count -ne 1 -or -not $Lines[0].TrimStart().StartsWith('{')) { return $false }
+    try { $parsed = $Lines[0] | ConvertFrom-Json -ErrorAction Stop }
+    catch { return $false }
+    return ($parsed.ok -is [bool] -and $parsed.ok -and
+        $parsed.official_snapshot_promoted -is [bool] -and $parsed.official_snapshot_promoted -and
+        $parsed.validated_scope -is [string] -and $parsed.validated_scope -ceq $Scope)
+}
+
 function Test-Pc1RecoveryChallengeTab {
     param($Tab)
     # Inline verification may retain the normal detail URL; CDP still exposes its title.
@@ -166,8 +260,8 @@ function Show-Pc1RecoverySeedPrompt {
         $State['seed_prompted_at'] = $State.prompted_at
         $State['seed_target_id'] = $State.target_id
     }
-    if ($DeferPresentation) {
-        # Do not create/activate another tab immediately after the main presentation.
+    if ($DeferPresentation -or $State.seed_prompted_at) {
+        # A new tab itself can take focus, even without an explicit activation.
         Write-State -Path $StatePath -State $State
         return
     }

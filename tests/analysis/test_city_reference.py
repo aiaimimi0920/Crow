@@ -103,3 +103,26 @@ def test_reordered_base_row_alone_fails():
     )
     with pytest.raises(ValueError):
         parse_snapshot(text.encode(), URL, RETRIEVED)
+
+
+def test_compact_two_panel_header_keeps_both_city_offsets_and_rejects_mixed_width():
+    compact = (
+        page()
+        .decode()
+        .replace("<td>定基</td>", "")
+        .replace("<td>2015年=100</td>", "")
+        .replace("<td>123.4</td>", "")
+        .replace("<td>111.1</td>", "")
+        .replace("<td>武汉</td>", "<td>其他</td>")
+        .replace("<td>上海</td>", "<td>武汉</td>", 1)
+    )
+    snapshots = parse_snapshot(compact.encode(), URL, RETRIEVED)
+    assert snapshots["city_indices"]["武汉"] == 88.8
+    assert snapshots["city_indices"]["北京"] == 99.5
+    for wrong in (
+        compact.replace("<td>环比</td>", "<td>同比</td>", 1),
+        compact.replace("上月=100", "上年同月=100", 1),
+        compact.replace("<td>90.1</td>", "<td>90.1</td><td>101.1</td>", 1),
+    ):
+        with pytest.raises(ValueError):
+            parse_snapshot(wrong.encode(), URL, RETRIEVED)

@@ -63,6 +63,8 @@
 - `/models` HTTP 200 仅证明目录可访问，不等于聊天接口可调用。
 - 资格记录中的 `matches`、`score`、`errors`、`checked_at`、`elapsed` 可区分答案不匹配、HTTP 失败和超时，不保存商品正文、模型完整回答或密钥。
 - `cooldown_until` 和 `next_scan` 用于区分服务退避与模型能力不合格。不要把共享账号被限流/封禁后的一批 HTTP 失败，解释成每个模型都无法完成提取任务。
+- 如果账号正在退避，或**全部显式候选**都在单模型冷却中，不启动后台目录扫描。预检保留本地 503 和 `exhausted_or_probing`，以 `reason=model_pool_cooldown` 标记；这不是新收到一次上游 HTTP 503。可在下一条 `detail_worker_sleep.sleep_seconds` 核对等待时间。
+- 仅 AI 归档 worker 在上述预检失败时跳过批内短重试，按最早候选恢复与账号冷却两者中较晚的时间等待，单次冷却提示上限 900 秒，不缩短原循环间隔。等待可取消、保留心跳；醒来仍走完整预检，不提前解除退避。未测试候选、单纯扫描租约和 `next_scan` 不构成全池冷却。回归：`tools/test/test_analysis_pool_cooldown.py`。
 - 成功回退记录 `analysis_model_fallback_selected`，使用既有 SHA-256 模型标识（可离线匹配精确 ID），并保留 `last_successful_model` 元数据；不记录凭据、商品提示词或完整回答。
 - 如果所有候选失败，应在设置中换成有可用非 GPT 额度的服务地址/凭据，或修复当前上游。不能为恢复增长而绕过 GPT 排除策略或资格门禁。
 

@@ -48,11 +48,12 @@ def test_canonical_and_legacy_imports_are_the_same_mapped_class(legacy, canonica
 
 def test_postgres_and_sqlite_ddl_match_pre_rename_baseline():
     signature = {}
-    # Explicit migration 20261104_0014 added these two indexes after the rename.
+    # Explicit migrations 0014 and 0015 add only the named indexes after the rename.
     # Assert the exact addition separately; keep the original schema golden.
     additions = {
-        "ix_property_listing_status_auction_date": "status, auction_date",
-        "ix_property_listing_status_is_deleted": "status, is_deleted",
+        "ix_property_listing_status_auction_date": "property_listing (status, auction_date)",
+        "ix_property_listing_status_is_deleted": "property_listing (status, is_deleted)",
+        "ix_seed_item_observer_page": "fapai_seed_item (status, last_seen_at DESC, first_seen_at DESC, item_id)",
     }
     for name, dialect in (
         ("postgresql", postgresql.dialect()),
@@ -65,7 +66,7 @@ def test_postgres_and_sqlite_ddl_match_pre_rename_baseline():
             if index.name in additions
         }
         assert added == {
-            index_name: f"CREATE INDEX {index_name} ON property_listing ({columns})"
+            index_name: f"CREATE INDEX {index_name} ON {columns}"
             for index_name, columns in additions.items()
         }
         signature[name] = [

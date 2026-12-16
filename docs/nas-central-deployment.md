@@ -63,6 +63,11 @@ docker compose --env-file env.nas.local -f docker-compose.nas-central.yml up -d 
 `crow-api`，不会重建 PostgreSQL；但每次部署前仍强制创建并验证一份
 `pg_dump -Fc` 备份。
 
+**先检查回滚容器。** 用 `docker ps -a --no-trunc` 同时按当前容器的
+`com.docker.compose.project` 和 `com.docker.compose.service` 标签筛选，不能只看运行中的容器。
+如果保留的旧容器也匹配，**不要运行下面会执行 `compose up` 的更新命令**。
+此时按发布回执中的完整容器 ID 切换或回滚，只保留一个运行中的 API；不要删除备份来消除标签冲突。
+
 先在 NAS 项目目录做无副作用检查：
 
 ```bash
@@ -160,6 +165,12 @@ https://<certificate-host>:8001/collection
 ```
 
 HTTP 示例仅限 loopback 开发；不要将明文中央 API 暴露给局域网 worker。
+
+### NAS 重启后的 API 就绪检查
+
+Docker 自行恢复容器时，不能假定 PostgreSQL 已可连接。`api` / `server` 模式在 schema 检查和创建初始任务之前使用 libpq 探测 PostgreSQL。无响应或服务器仍在启动时，每 5 秒再检查一次；整个探测子进程限时 180 秒。超过预算则启动失败，交回原容器重启策略。等待期间不监听业务端口、不执行 SQL，也不重放采集任务。探测成功只代表服务器可接受连接，实际凭据、schema 和 TLS 仍由原启动流程校验。
+
+API 从环境读取数据库连接串，不将它拼入启动命令或日志；`--print-config` 也不输出连接串。该变化不会清除旧容器日志。管理员应限制旧日志及导出的访问；如日志已离开受信范围，另行协调凭据轮换。
 
 ## 恢复数据库到 NAS
 

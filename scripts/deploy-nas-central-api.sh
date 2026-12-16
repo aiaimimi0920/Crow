@@ -137,6 +137,9 @@ else
     src/captcha_solver.py
     collector-desktop/index.html
     collector-desktop/dist/index.html
+    tools/docker_entrypoint.py
+    tools/api_postgres_readiness.py
+    tools/run_isolated_collection_api.py
     tools/browserless_seed_probe.py
     tools/taobao_login_health.py
   )

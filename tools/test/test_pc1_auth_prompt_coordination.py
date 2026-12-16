@@ -38,6 +38,10 @@ $script:saved.psobject.Properties | ForEach-Object { $state[$_.Name] = $_.Value 
 foreach ($poll in 1..3) {
     Show-Pc1RecoverySeedPrompt -State $state -StatePath 'unused' -SolverStatus $solver
 }
+# Closing an already presented tab must not create another one on the next poll.
+function Get-CdpTabs { return @() }
+Show-Pc1RecoverySeedPrompt -State $state -StatePath 'unused' -SolverStatus $solver
+if (-not $script:saved.seed_target_id) { throw 'Existing selection was lost' }
 @{shows=$script:shows;recorded=[bool]$script:saved.seed_prompted_at} | ConvertTo-Json -Compress
 """
     target = (

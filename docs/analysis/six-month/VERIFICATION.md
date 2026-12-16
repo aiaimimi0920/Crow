@@ -79,3 +79,35 @@ Not run: full historical collection/security/desktop/production suites (no share
 - Demo now runs three training-city temporal origins (2023-02-28 / 04-30 / 07-31) and one separately frozen synthetic holdout origin. Each fit selects only labels mature by its own cutoff. No actual heldout data or real fit used.
 - rolling_summary provides same-row paired MAE differences, equal-fold mean difference, unavailable-label prediction counts and insufficient-data folds. Negative difference favors the model; these are descriptive, dependent observations, not statistical significance or national generalization. Coverage denominator is generated predictions only, never all communities. Crow-only comparison is calibration versus model, not with/without-auction evidence.
 - Three added tests (unequal fold sizes, no-score nulls, multi-origin maturation). 62 focused tests pass. CLI output: artifacts/analysis/synthetic-multi-origin-v1.json, explicitly synthetic; each input mode has 3 temporal folds / 12 scored synthetic predictions. Does not provide real accuracy.
+
+## Reviewed community mapping input boundary (2026-12-11)
+
+- Base HEAD `f48c2147122035401024f53b5f46f30e96550dbd`, with pre-existing collector,
+  desktop, storage and operations worktree changes left untouched. Scope is the offline
+  six-month analysis reader, its tests and documentation; no commit/push or live activation.
+- Before-change analysis baseline: 94 passed. Added 36 tests; final analysis suite:
+  130 passed. Synthetic fixtures cover same-name/different-address cells, explicit
+  cross-source aliases, absent/conflicting/unreviewed mappings, late identity evidence,
+  original invalid availability, legacy synthetic arrays and model CLI integration.
+- Changed Python files pass Ruff check/format; the new mapping module passes
+  `mypy --follow-imports skip`; analysis compileall and scoped `git diff --check` pass.
+  Whole-directory Ruff is **not clean**: unchanged `tests/analysis/test_final_holdout_gate.py`
+  has existing I001 and B008 findings. They were not hidden or fixed outside this slice.
+- Effective-code-lines unit tests: 19 passed. Ratchet passes, 1904 files, none above
+  500 effective lines. No baseline/policy regeneration. Changed files are UTF-8 without BOM.
+- Separate CLI processes ran train → ridge JSON → predict with synthetic reviewed
+  envelopes; trained two Wuhan cells and produced two distinct phase-level group keys.
+  No ordinary resale input was required for inference. Input hashes include the mapping.
+  Artifacts: `artifacts/analysis/community-mapping-20261211-101649/`
+  (`synthetic-train.json`, `synthetic-auctions.json`, `synthetic-model.json`,
+  `synthetic-predictions.json`). This is execution proof, not real-price accuracy.
+- Read-only current-input CLI against local `datas/archive` on 2026-12-11:
+  latest usable auction 2026-02-28, zero feature candidates, zero market predictions,
+  `refused_no_recent_crow_history`. Evidence: `current-archive-preview.json` in that
+  artifact directory. This does not inspect or describe current PC2/NAS data freshness.
+- No real ordinary-resale labels or real reviewed mapping were added. No real model
+  training, real accuracy score, final holdout receipt, collection/database write,
+  desktop build or service restart. The offline reader is used directly from this checkout;
+  no production application imports it, so unrelated desktop/service deployment is not part
+  of this slice. Remaining blockers are real evidence-backed inputs, recent auction history
+  and independently evaluated ordinary resale targets, not a missing synthetic demo.

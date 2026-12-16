@@ -7,6 +7,7 @@ import re
 import secrets
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 
 from src.credential_header_aliases import credential_header
@@ -17,6 +18,9 @@ from .project_data_paths import resolve_project_data_root
 PREFIX = "/api/collection/control/restart"
 ROUTES = {PREFIX, f"{PREFIX}/poll", f"{PREFIX}/result"}
 ACTIVE = ("requested", "restarting")
+REQUEST_TTL = 120
+CLAIM_TTL = 600
+STATUS_LOCK_TIMEOUT = 0.25
 
 
 class RestartError(Exception):
@@ -65,27 +69,30 @@ class RestartMailbox:
         self.path = Path(root) / "control" / "pc2-engine-restart.sqlite3"
         self.now = now or time.time
 
-    def connect(self):
+    def connect(self, *, timeout=10):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        connection = sqlite3.connect(self.path, timeout=10, isolation_level=None)
-        connection.row_factory = sqlite3.Row
-        connection.execute("PRAGMA journal_mode=WAL")
-        connection.execute("PRAGMA busy_timeout=10000")
-        connection.execute("CREATE TABLE IF NOT EXISTS controller (id INTEGER PRIMARY KEY, heartbeat REAL NOT NULL)")
-        connection.execute("""CREATE TABLE IF NOT EXISTS requests (
-            id TEXT PRIMARY KEY, status TEXT NOT NULL, created REAL NOT NULL,
-            updated REAL NOT NULL, claim TEXT, result TEXT)""")
-        connection.execute("CREATE TABLE IF NOT EXISTS request_aliases (id TEXT PRIMARY KEY, target TEXT NOT NULL)")
+        connection = sqlite3.connect(self.path, timeout=timeout, isolation_level=None)
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA journal_mode=WAL")
+            connection.execute("CREATE TABLE IF NOT EXISTS controller (id INTEGER PRIMARY KEY, heartbeat REAL NOT NULL)")
+            connection.execute("""CREATE TABLE IF NOT EXISTS requests (
+                id TEXT PRIMARY KEY, status TEXT NOT NULL, created REAL NOT NULL,
+                updated REAL NOT NULL, claim TEXT, result TEXT)""")
+            connection.execute("CREATE TABLE IF NOT EXISTS request_aliases (id TEXT PRIMARY KEY, target TEXT NOT NULL)")
+        except sqlite3.Error:
+            connection.close()
+            raise
         return connection
 
-    def transaction(self, operation):
-        connection = self.connect()
+    def transaction(self, operation, *, timeout=10):
+        connection = self.connect(timeout=timeout)
         try:
             connection.execute("BEGIN IMMEDIATE")
             now = self.now()
-            connection.execute("UPDATE requests SET status='expired', updated=? WHERE status='requested' AND created<?", (now, now - 120))
+            connection.execute("UPDATE requests SET status='expired', updated=? WHERE status='requested' AND created<?", (now, now - REQUEST_TTL))
             # An uncertain execution is never automatically leased for a second restart.
-            connection.execute("UPDATE requests SET status='unknown', updated=? WHERE status='restarting' AND updated<?", (now, now - 600))
+            connection.execute("UPDATE requests SET status='unknown', updated=? WHERE status='restarting' AND updated<?", (now, now - CLAIM_TTL))
             result = operation(connection, now)
             connection.commit()
             return result
@@ -104,11 +111,32 @@ class RestartMailbox:
         row = connection.execute("SELECT heartbeat FROM controller WHERE id=1").fetchone()
         return bool(row and 0 <= now - row[0] <= 30)
 
+    def _read_status(self, connection, now):
+        row = connection.execute(
+            "SELECT id, status, created, updated, result FROM requests "
+            "ORDER BY created DESC, rowid DESC LIMIT 1"
+        ).fetchone()
+        return {"available": self.online(connection, now), "request": self.public(row)}
+
     def status(self):
-        def read(connection, now):
-            row = connection.execute("SELECT * FROM requests ORDER BY created DESC, rowid DESC LIMIT 1").fetchone()
-            return {"available": self.online(connection, now), "request": self.public(row)}
-        return self.transaction(read)
+        if not self.path.exists():
+            return {"available": False, "request": None}
+        # A dashboard refresh is normally a WAL reader, even during a controller write.
+        uri = self.path.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=STATUS_LOCK_TIMEOUT)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            now = self.now()
+            overdue = db.execute(
+                "SELECT 1 FROM requests WHERE (status='requested' AND created<?) "
+                "OR (status='restarting' AND updated<?) LIMIT 1",
+                (now - REQUEST_TTL, now - CLAIM_TTL),
+            ).fetchone()
+            if not overdue:
+                return self._read_status(db, now)
+        # Persist an observed expiry before publishing it, including after clock rollback.
+        # Drop the read snapshot first and recheck in the existing writer transaction.
+        return self.transaction(self._read_status, timeout=STATUS_LOCK_TIMEOUT)
 
     def request(self, request_id: object):
         request_id = identifier(request_id)

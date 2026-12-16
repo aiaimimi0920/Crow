@@ -1,5 +1,6 @@
 """Bounded discovery, five-case qualification and failover for collection AI."""
 
+import math
 import re
 import sqlite3
 import threading
@@ -98,19 +99,35 @@ class QualifiedModelPool:
         return list(dict.fromkeys(name for name in models if eligible_model(name)))
 
     def available(self):
-        now = time.time()
-        snapshot = self.store.snapshot()
+        return self._available(
+            self.store.snapshot(), self.allowed_models(), time.time()
+        )
+
+    @staticmethod
+    def _available(snapshot, allowed, now):
         if snapshot.get("cooldown_until", 0) > now:
             return []
         rows = snapshot["models"]
         return [
             name
-            for name in self.allowed_models()
+            for name in allowed
             if name in rows
             and qualified_score(rows[name])
             and rows[name]["checked_at"] + QUALIFICATION_TTL > now
             and rows[name].get("blocked_until", 0) <= now
         ]
+
+    @staticmethod
+    def _cooldown_seconds(snapshot, allowed, now):
+        # A missing candidate can still qualify. Never turn a scan lease or
+        # next_scan into a business cooldown: a peer may publish a result sooner.
+        rows = snapshot["models"]
+        earliest = min(
+            (rows.get(name, {}).get("blocked_until", 0) for name in allowed),
+            default=0,
+        )
+        until = max(snapshot.get("cooldown_until", 0), earliest)
+        return math.ceil(min(900, max(0, until - now)))
 
     def _scan_complete(self, snapshot):
         # Neither a new route nor an expired primary may hide behind a ready fallback.
@@ -255,10 +272,14 @@ class QualifiedModelPool:
     def _ensure(self, *, continue_scan=True):
         from src.llm_evidence_prompt import EvidencePrompt
 
-        if not self.allowed_models():
+        allowed = self.allowed_models()
+        if not allowed:
             return []
-        active = self.available()
         snapshot = self.store.snapshot()
+        now = time.time()
+        if self._cooldown_seconds(snapshot, allowed, now):
+            return []
+        active = self._available(snapshot, allowed, now)
         if active and (not continue_scan or self._scan_complete(snapshot)):
             return active
         if not self.store.claim():
@@ -367,20 +388,28 @@ class QualifiedModelPool:
 
     def refresh_in_background(self):
         """Preflight never waits for a benchmark or claims a business item."""
-        active = self.available()
-        if not self.allowed_models():
+        return self.refresh_with_cooldown()[0]
+
+    def refresh_with_cooldown(self):
+        """Report readiness and the next useful check from the same snapshot."""
+        allowed = self.allowed_models()
+        if not allowed:
             if self._owns_session:
                 self.session.close()
-            return active
+            return [], 0
         snapshot = self.store.snapshot()
+        now = time.time()
+        active = self._available(snapshot, allowed, now)
+        cooldown = self._cooldown_seconds(snapshot, allowed, now)
         if (
-            (active and self._scan_complete(snapshot))
-            or snapshot["lease_until"] > time.time()
-            or snapshot["next_scan"] > time.time()
+            cooldown
+            or (active and self._scan_complete(snapshot))
+            or snapshot["lease_until"] > now
+            or snapshot["next_scan"] > now
         ):
             if self._owns_session:
                 self.session.close()
-            return active
+            return active, cooldown
         key = self.store.key
         spawned = False
         with _REFRESH_LOCK:
@@ -405,7 +434,7 @@ class QualifiedModelPool:
                 spawned = True
         if not spawned and self._owns_session:
             self.session.close()
-        return active
+        return active, 0
 
     def chat(self, content, *, model=None):
         check_cancelled(self.cancel_event)

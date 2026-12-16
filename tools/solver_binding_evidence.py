@@ -1,5 +1,32 @@
 """Shared allowlist for target-binding telemetry and persisted event readback."""
 
+# The passive observer runs without the browser stack. New runtime reasons must
+# be reviewed before export; test_captcha_binding_diagnostics checks the contract.
+OBSERVED_INPUT_BINDINGS = frozenset(
+    {
+        "accepted",
+        "geometry_missing",
+        "frame_unavailable",
+        "receipt_unavailable",
+        "trace_unavailable",
+        "receipt_stale",
+        "socket_changed",
+        "page_not_ready",
+        "document_changed",
+        "document_url_mismatch",
+        "binding_changed",
+        "flow_inactive",
+        "flow_frame_mismatch",
+        "flow_requested_untrusted",
+        "flow_request_invalid",
+        "flow_origin_mismatch",
+        "flow_redirect_mismatch",
+        "flow_transition_unconfirmed",
+        "flow_commit_mismatch",
+        "flow_not_terminal",
+    }
+)
+
 BINDING_ENUMS = {
     "stage": frozenset({"preflight", "post_drag", "retry_preclick"}),
     "binding": frozenset(

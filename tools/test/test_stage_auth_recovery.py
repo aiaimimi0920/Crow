@@ -270,7 +270,7 @@ def test_pc2_seed_receipt_reports_logical_failure_not_transport_success(
         cookie_file,
         marker,
         token_file,
-        fetcher=lambda *a, **k: {"auth_recovery": manager.snapshot(now=7)},
+        fetcher=lambda *a, **k: {"ok": True, "auth_recovery": manager.snapshot(now=7)},
         poster=poster,
     )
     assert result["action"] == (

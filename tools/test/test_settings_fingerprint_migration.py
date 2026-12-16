@@ -3,6 +3,7 @@
 import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 
 import pytest
 
@@ -24,7 +25,7 @@ LEGACY_FINGERPRINT_RETAIN = (
 
 
 def _read(store):
-    with sqlite3.connect(store.root / "state.sqlite3") as db:
+    with closing(sqlite3.connect(store.root / "state.sqlite3")) as db:
         db.row_factory = sqlite3.Row
         return dict(db.execute("SELECT * FROM requests").fetchone())
 
@@ -49,7 +50,7 @@ def _legacy_store(tmp_path, status="succeeded", key="synthetic-old-secret"):
     # writer that could accidentally diverge with the production verifier.
     assert key in {None, "synthetic-old-secret"}
     legacy = LEGACY_FINGERPRINT_RETAIN if key is None else LEGACY_FINGERPRINT_BOUND
-    with sqlite3.connect(store.root / "state.sqlite3") as db:
+    with closing(sqlite3.connect(store.root / "state.sqlite3")) as db, db:
         db.execute("UPDATE requests SET fingerprint=?,status=?", (legacy, status))
     return store, payload, _read(store)
 
@@ -156,7 +157,7 @@ def test_failed_upgrade_rolls_back_original_binding(tmp_path, monkeypatch, fault
 
 def test_unknown_version_fails_closed_without_rebinding(tmp_path):
     store, payload, _ = _legacy_store(tmp_path)
-    with sqlite3.connect(store.root / "state.sqlite3") as db:
+    with closing(sqlite3.connect(store.root / "state.sqlite3")) as db, db:
         db.execute("UPDATE requests SET fingerprint='future-format$opaque'")
     before = _read(store)
     with pytest.raises(ValueError, match="fingerprint format"):

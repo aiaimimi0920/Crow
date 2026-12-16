@@ -12,6 +12,7 @@ UNIT_FILES = (
     "test_pc2_release_rollback_compatibility.py",
     "test_desktop_ipc_csp.py",
     "test_database_connection_policy.py",
+    "test_api_postgres_startup.py",
     "test_controller_error_diagnostics.py",
     "test_pc2_browser_security.py",
     "test_pc2_xvfb_display_isolation.py",

@@ -16,7 +16,8 @@ from tools import (
 from tools.test.browser_capture_fixtures import install_owned_page_fixture
 from tools.test.seed_collector_test_context import _make_repo
 
-LIST_URL = "https://sf.taobao.com/list/50025969__2.htm?page=1"
+LIST_PATH = "https://sf.taobao.com/list/50025969__2.htm"
+LIST_URL = LIST_PATH + "?page=1"
 BROKEN_HTML = '<script id="sf-item-list-data">{"data":[{"title":"unfinished}</script>'
 EMPTY_HTML = '<script id="sf-item-list-data">{"data":[]}</script>'
 
@@ -82,7 +83,9 @@ def test_summary_classifies_invalid_payload_but_extraction_still_fails(probe):
         (BROKEN_HTML, LIST_URL, False),
         (EMPTY_HTML, LIST_URL, False),
         (BROKEN_HTML + "请完成验证", LIST_URL, True),
-        (BROKEN_HTML, LIST_URL + "/_____tmd_____/punish", True),
+        (BROKEN_HTML, LIST_PATH + "/_____tmd_____/punish?page=1", True),
+        # A marker inside a query value does not confer ownership of the page.
+        (BROKEN_HTML + "请完成验证", LIST_URL + "/_____tmd_____/punish", False),
         (BROKEN_HTML, "https://login.taobao.com/login.htm", True),
     ],
 )

@@ -1,6 +1,7 @@
 """Offline collection must not turn old challenges into human interruptions."""
 
 import sqlite3
+from types import SimpleNamespace
 
 import pytest
 
@@ -18,9 +19,57 @@ def test_inspected_worker_lease_expires_without_shutdown_report(tmp_path, age, a
     assert collection_workers_available(root=tmp_path, now=100 + age) is allowed
 
 
+@pytest.mark.parametrize("renew,expected", [(True, True), (False, False)])
+def test_lease_age_uses_time_after_reading_wal_snapshot(
+    tmp_path, monkeypatch, renew, expected
+):
+    from src import collection_auth_demand as demand
+
+    # A worker may renew after this check starts but before SQLite pins its snapshot.
+    # Conversely a heartbeat that was barely valid at entry can expire during I/O.
+    clock = SimpleNamespace(now=100.0)
+    mailbox = RestartMailbox(tmp_path, now=lambda: clock.now)
+    mailbox.poll()
+    clock.now = 129.0
+
+    def connect(*args, **kwargs):
+        clock.now = 131.0
+        if renew:
+            mailbox.poll()
+        return sqlite3.connect(*args, **kwargs)
+
+    monkeypatch.setattr(demand, "time", SimpleNamespace(time=lambda: clock.now))
+    monkeypatch.setattr(
+        demand, "sqlite3", SimpleNamespace(connect=connect, Error=sqlite3.Error)
+    )
+    assert demand.collection_workers_available(root=tmp_path) is expected
+
+
 def test_missing_database_is_not_created_or_treated_as_live(tmp_path):
     assert not collection_workers_available(root=tmp_path, now=100)
     assert not (tmp_path / "control").exists()
+
+
+def test_lease_warnings_are_bounded_and_do_not_disclose_paths(
+    tmp_path, monkeypatch, caplog
+):
+    from src import collection_auth_demand as demand
+
+    monkeypatch.setattr(demand, "_last_warning", {})
+    monkeypatch.setattr(demand, "monotonic", lambda: 0)
+    root = tmp_path / "private-installation"
+    for _ in range(3):
+        assert not collection_workers_available(root=root)
+    mailbox = RestartMailbox(root, now=lambda: 100)
+    mailbox.poll()
+    for now in (99, 131, float("nan"), 133):
+        assert not collection_workers_available(root=root, now=now)
+    monkeypatch.setattr(demand, "monotonic", lambda: 60)
+    assert not collection_workers_available(root=root, now=134)
+    assert caplog.messages == [
+        f"collection_worker_lease_unavailable reason={reason}"
+        for reason in ("read_error", "future", "expired", "invalid", "expired")
+    ]
 
 
 def test_unknown_database_fails_closed(tmp_path):
@@ -93,8 +142,6 @@ def test_provider_failure_never_allows_automatic_auth(tmp_path):
 def test_production_host_requires_worker_evidence_but_keeps_auth_pause(
     monkeypatch, tmp_path
 ):
-    from types import SimpleNamespace
-
     from src import collection_runtime_config as config
 
     adapter = config.collection_adapter_from_env(default="taobao_judicial")

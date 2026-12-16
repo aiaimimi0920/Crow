@@ -117,6 +117,13 @@ apply 中途新增备份时，rollback 也不得绕过该保护；无法安全�
 `interrupted` 状态与恢复资料。已有 restart receipt 会先交付并立即返回，
 本轮不会继续领取新 settings 请求；交付失败时 receipt 保留。
 
+PC2 统一控制器抢不到共享操作锁时仍每 5 秒重试，不领取命令、不补跑跳过的轮次。
+首次及持续占用每满 60 秒记录 `collection_controller_lock_busy`，下次拿到锁时
+记录 `collection_controller_lock_acquired`，附累计跳过轮数 `skipped_polls` 和
+从首次冲突算起的 `wait_seconds`。这只表示重新拿到锁，不表示本轮业务成功。
+长时间占用仍可能使控制端心跳过期；应核对发布和回执进度，不要删除锁文件。
+其他 I/O 故障仍按 `collection_controller_unavailable` 处理。
+
 ## Deployed transport and persistence
 
 1. NAS control uses `https://192.168.15.200:18443` in an independent container. Its only

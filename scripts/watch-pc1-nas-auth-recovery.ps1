@@ -65,6 +65,66 @@ function Write-Utf8NoBomFile {
     }
 }
 
+function Write-WatcherReceipt {
+    param(
+        [ValidateSet("checking_control", "automatic_auth_not_allowed", "idle", "desktop_owned",
+            "no_pc1_work", "claim_rejected", "waiting_for_auth_tab", "verifying",
+            "verification_pending", "waiting_for_seed_auth", "publishing",
+            "page_auth_pending", "page_unavailable", "detail_pending", "both_pending",
+            "helper_error", "missing_result", "invalid_result", "probe_exit_zero",
+            "stage_not_ready", "stage_changed", "control_unavailable",
+            "publication_rejected", "snapshot_published")]
+        [string]$Outcome,
+        [switch]$ProbeOnly
+    )
+    # The launcher already owns a per-task local status path. Never use the
+    # shared data root for this receipt or write URLs, IDs, or transport output.
+    $launcherStatus = $env:CROW_BACKGROUND_TASK_STATUS_PATH
+    if ($launcherStatus -notmatch '^C:[\\/]') { return }
+    try {
+        # Idle polls replace the current phase, never the last completed probe.
+        $suffix = if ($ProbeOnly) { ".watcher.probe.json" } else { ".watcher.json" }
+        $path = [IO.Path]::ChangeExtension($launcherStatus, $suffix)
+        Write-Utf8NoBomFile -Path $path -Content (@{
+            outcome = $Outcome
+            updated_at = [DateTimeOffset]::UtcNow.ToString("o")
+        } | ConvertTo-Json -Compress)
+    }
+    catch {
+        # Diagnostics must not break authentication or mask its real result.
+        Write-Warning "PC1 recovery diagnostics could not be written."
+    }
+}
+
+function Get-WatcherProbeFailure {
+    param([string[]]$Lines)
+    # The helper prints one JSON object. Never persist its text or exception name.
+    $results = @($Lines | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    if ($results.Count -eq 0) { return "missing_result" }
+    if ($results.Count -ne 1 -or -not $results[0].TrimStart().StartsWith('{')) { return "invalid_result" }
+    try { $result = $results[0] | ConvertFrom-Json -ErrorAction Stop }
+    catch { return "invalid_result" }
+    if ($result.ok -isnot [bool] -or $result.ok -or
+        $result.official_snapshot_promoted -isnot [bool] -or $result.official_snapshot_promoted -or
+        $result.error_type -isnot [string] -or [string]::IsNullOrWhiteSpace($result.error_type)) {
+        return "invalid_result"
+    }
+    switch -CaseSensitive ($result.error_type) {
+        'AuthPagePending' { return "page_auth_pending" }
+        'AuthPageUnavailable' { return "page_unavailable" }
+        'CookieHealthPending' {
+            if ($result.blocking_scope -isnot [string]) { return "invalid_result" }
+            switch -CaseSensitive ($result.blocking_scope) {
+                'seed' { return "waiting_for_seed_auth" }
+                'detail' { return "detail_pending" }
+                'both' { return "both_pending" }
+                default { return "invalid_result" }
+            }
+        }
+        default { return "helper_error" }
+    }
+}
+
 function Read-State {
     param([Parameter(Mandatory = $true)][string]$Path)
     if (-not (Test-Path -LiteralPath $Path)) {
@@ -156,12 +216,26 @@ function Get-CdpTabs {
     }
 }
 
+function Test-Pc1AutomaticAuthAllowed {
+    param($Recovery)
+    # PowerShell compares "true", 1, and some arrays as truthy against $true.
+    $allowed = $Recovery.automatic_auth_allowed
+    return ($allowed -is [bool] -and $allowed)
+}
+
 function Test-CurrentAutomaticRecovery {
-    param([string]$RecoveryId)
+    param([string]$RecoveryId, $ExpectedStage)
     try {
         $fresh = Invoke-RecoveryRequest
-        return ($fresh.auth_recovery.automatic_auth_allowed -eq $true -and
-            $fresh.auth_recovery.active.recovery_id -eq $RecoveryId -and
+        if ($null -ne $ExpectedStage) {
+            $stage = Get-Pc1RecoveryStage $fresh.auth_recovery
+            if ($null -eq $stage -or $stage.scope -cne $ExpectedStage.scope -or
+                $stage.challenge_id -cne $ExpectedStage.challenge_id -or
+                $stage.target_url -cne $ExpectedStage.target_url -or
+                $fresh.auth_recovery.active.status -cne 'pc1_claimed') { return $false }
+        }
+        return ((Test-Pc1AutomaticAuthAllowed $fresh.auth_recovery) -and
+            $fresh.auth_recovery.active.recovery_id -ceq $RecoveryId -and
             $fresh.auth_recovery.active.status -in @('requested', 'pc1_claimed') -and
             -not $fresh.auth_recovery.active.manual_request_id)
     } catch { return $false }
@@ -202,31 +276,41 @@ if (-not $BrowserPath) {
     $BrowserPath = if ((Get-CrowEnvironmentValue -Name 'CROW_AUTH_BROWSER_PATH' -PathValue)) { (Get-CrowEnvironmentValue -Name 'CROW_AUTH_BROWSER_PATH' -PathValue) } else { "C:\Program Files\Google\Chrome\Application\chrome.exe" }
 }
 
-$statePath = Join-Path $DataRoot "runtime\pc1-nas-auth-recovery-state.json"
-$state = Read-State -Path $statePath
-$response = Invoke-RecoveryRequest
-if ($response.auth_recovery.automatic_auth_allowed -ne $true) {
+Write-WatcherReceipt "checking_control"
+try { $response = Invoke-RecoveryRequest }
+catch { Write-WatcherReceipt "control_unavailable"; throw }
+if (-not (Test-Pc1AutomaticAuthAllowed $response.auth_recovery)) {
     # Missing, stale, or unknown worker evidence never opens or focuses a page.
+    Write-WatcherReceipt "automatic_auth_not_allowed"
     exit 0
 }
 $active = $response.auth_recovery.active
 if ($null -eq $active) {
+    Write-WatcherReceipt "idle"
     exit 0
 }
 if ($active.manual_request_id) {
     # The desktop owns this explicit handoff; do not probe or publish concurrently.
+    Write-WatcherReceipt "desktop_owned"
     exit 0
 }
 
 $recoveryId = [string]$active.recovery_id
 $status = [string]$active.status
 if (-not $recoveryId -or $status -notin @("requested", "pc1_claimed")) {
+    Write-WatcherReceipt "no_pc1_work"
     exit 0
 }
+try { $stage = Get-Pc1RecoveryStage $response.auth_recovery }
+catch { Write-WatcherReceipt "stage_not_ready"; exit 0 }
+# Idle and desktop-owned polls do not need to touch the recovery-state file.
+$statePath = Join-Path $DataRoot "runtime\pc1-nas-auth-recovery-state.json"
+$state = Read-State -Path $statePath
 if ($status -eq "requested") {
     $claim = Invoke-RecoveryRequest -Action claim `
         -Body @{ recovery_id = $recoveryId; role = "pc1"; node_id = "pc1" }
     if (-not $claim.ok) {
+        Write-WatcherReceipt "claim_rejected"
         exit 1
     }
 }
@@ -234,7 +318,9 @@ if ($status -eq "requested") {
 $now = [DateTimeOffset]::UtcNow
 $sameRecovery = $null -ne $state -and [string]$state.recovery_id -eq $recoveryId
 $targetLookupFailed = $false
-$recoveryUrl = if ($sameRecovery -and $state.target_url -and -not $state.target_lookup_failed) {
+$recoveryUrl = if ($null -ne $stage) {
+    $stage.target_url
+} elseif ($sameRecovery -and $state.target_url -and -not $state.target_lookup_failed) {
     [string]$state.target_url
 } elseif ($active.target_url) {
     [string]$active.target_url
@@ -260,8 +346,14 @@ $tabs = @(Get-CdpTabs -Endpoint $cdpEndpoint)
 $preferredId = if ($sameRecovery) { [string]$state.target_id } else { "" }
 $authTab = Get-Pc1RecoveryTab -Tabs $tabs -PreferredId $preferredId -TargetUrl $recoveryUrl
 
+# Launching the browser also brings it to the foreground. A closed tab or
+# transient tab-list failure is not permission to re-prompt on the same job.
+if ($null -eq $authTab -and $sameRecovery -and $state.prompted_at) {
+    Write-WatcherReceipt "waiting_for_auth_tab"
+    exit 0
+}
 if ($null -eq $authTab -and -not $withinWindow) {
-    if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId)) { exit 0 }
+    if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId -ExpectedStage $stage)) { exit 0 }
     $browserArgs = @(
         "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass",
         "-File", $startBrowserScript,
@@ -306,7 +398,7 @@ $newState = [ordered]@{
 $presentedThisPoll = $false
 if ($null -ne $authTab -and (Test-Pc1RecoveryPromptDue -SameRecovery $sameRecovery `
         -PromptedAt $newState.prompted_at)) {
-    if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId)) { exit 0 }
+    if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId -ExpectedStage $stage)) { exit 0 }
     # Persist the attempt before presentation; desktop failures must not cause repeat focus.
     $newState["prompted_at"] = [DateTimeOffset]::UtcNow.ToString("o")
     Write-State -Path $statePath -State $newState
@@ -315,61 +407,78 @@ if ($null -ne $authTab -and (Test-Pc1RecoveryPromptDue -SameRecovery $sameRecove
 }
 Write-State -Path $statePath -State $newState
 if ($null -eq $authTab) {
+    Write-WatcherReceipt "waiting_for_auth_tab"
     Write-Output "PC1 recovery is waiting for the dedicated authentication tab; no snapshot was published."
     exit 0
 }
 
-$probeOutput = @(& powershell.exe `
-    -NoProfile `
-    -WindowStyle Hidden `
-    -ExecutionPolicy Bypass `
-    -File $completeAuthScript `
-    -Port $Port `
-    -DataRoot $DataRoot `
-    -OutputPath $OutputPath `
-    -Python $Python `
-    -TargetId $authTab.id `
-    -NoThrowOnPending)
-$probeExit = $LASTEXITCODE
+Write-WatcherReceipt "verifying"
+if ($null -ne $stage) {
+    $probe = Invoke-Pc1StageProbe -Stage $stage -Python $Python -Endpoint $cdpEndpoint `
+        -OutputPath $OutputPath -TargetId $authTab.id -RecoveryId $recoveryId
+    $probeOutput = $probe.lines
+    $probeExit = $probe.code
+    if ($probe.invalid) {
+        Write-WatcherReceipt "invalid_result" -ProbeOnly
+        Write-WatcherReceipt "verification_pending"
+        exit 1
+    }
+} else {
+    $probeOutput = @(& powershell.exe `
+        -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $completeAuthScript `
+        -Port $Port -DataRoot $DataRoot -OutputPath $OutputPath -Python $Python `
+        -TargetId $authTab.id -NoThrowOnPending)
+    $probeExit = $LASTEXITCODE
+}
+$probeOutcome = if ($probeExit -eq 0) { "probe_exit_zero" } else { Get-WatcherProbeFailure -Lines $probeOutput }
+Write-WatcherReceipt $probeOutcome -ProbeOnly
 $newState["last_probe_at"] = [DateTimeOffset]::UtcNow.ToString("o")
 $newState["last_probe_exit_code"] = $probeExit
 Write-State -Path $statePath -State $newState
 if ($probeExit -ne 0) {
-    foreach ($line in $probeOutput) {
-        try { $probeResult = [string]$line | ConvertFrom-Json } catch { continue }
-        if ($probeResult.blocking_scope -eq 'seed') {
-            try {
-                if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId)) { exit 0 }
-                $apiStatus = Invoke-RecoveryRequest -Action public_status
-                Show-Pc1RecoverySeedPrompt -State $newState -StatePath $statePath -Endpoint $cdpEndpoint `
-                    -SolverStatus $apiStatus.captcha_solver -FallbackUrl $StartUrl -Port $Port -ProfileDir $ProfileDir `
-                    -DeferPresentation:$presentedThisPoll
-            }
-            catch { Write-Warning 'The required list authentication page is not available yet; recovery remains pending.' }
-            break
+    $outcome = "verification_pending"
+    if ($probeOutcome -eq 'waiting_for_seed_auth') {
+        $outcome = "waiting_for_seed_auth"
+        if ($null -ne $stage) { Write-WatcherReceipt $outcome; exit 0 }
+        try {
+            if (-not (Test-CurrentAutomaticRecovery -RecoveryId $recoveryId)) { exit 0 }
+            $apiStatus = Invoke-RecoveryRequest -Action public_status
+            Show-Pc1RecoverySeedPrompt -State $newState -StatePath $statePath -Endpoint $cdpEndpoint `
+                -SolverStatus $apiStatus.captcha_solver -FallbackUrl $StartUrl -Port $Port -ProfileDir $ProfileDir `
+                -DeferPresentation:$presentedThisPoll
         }
+        catch { Write-Warning 'The required list authentication page is not available yet; recovery remains pending.' }
     }
+    Write-WatcherReceipt $outcome
     Write-Output "PC1 verification remains pending (probe exit $probeExit); no snapshot was published."
     exit 0
 }
 
-$cookies = Get-Content -LiteralPath $OutputPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($cookies.Count -le 0) {
-    throw "PC1 authentication snapshot is empty."
+if ($null -ne $stage -and $probe.changed) {
+    Write-WatcherReceipt "stage_changed"
+    exit 0
 }
-$digest = (Get-FileHash -LiteralPath $OutputPath -Algorithm SHA256).Hash.ToLowerInvariant()
+Write-WatcherReceipt "publishing"
+if ($null -ne $stage) {
+    $metadata = $probe.metadata
+} else {
+    $snapshotPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
+    $metadata = Get-Pc1SnapshotMetadata -Path $snapshotPath
+}
 $ready = Invoke-RecoveryRequest -Action snapshot_ready `
     -Body @{
         recovery_id = $recoveryId
-        sha256 = $digest
-        cookie_count = $cookies.Count
+        sha256 = $metadata.digest
+        cookie_count = $metadata.count
         created_at_epoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
     }
 if (-not $ready.ok) {
+    Write-WatcherReceipt "publication_rejected"
     exit 1
 }
+Write-WatcherReceipt "snapshot_published"
 $newState["status"] = "snapshot_published"
-$newState["cookie_count"] = $cookies.Count
-$newState["snapshot_sha256"] = $digest
+$newState["cookie_count"] = $metadata.count
+$newState["snapshot_sha256"] = $metadata.digest
 Write-State -Path $statePath -State $newState
 Write-Output "Published validated PC1 authentication metadata for recovery $recoveryId without cookie values."

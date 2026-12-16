@@ -202,6 +202,7 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
         reason: str,
         now: float,
         captured_count: int | None = None,
+        start_cooldown: bool = True,
     ) -> None:
         active = self._state.get("active")
         if not isinstance(active, dict):
@@ -221,9 +222,10 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
             "finished_at_epoch": now,
         }
         self._state["active"] = None
-        self._state["cooldown_until_epoch"] = (
-            now + self.cooldown_seconds if self.cooldown_seconds > 0 else None
-        )
+        if start_cooldown:
+            self._state["cooldown_until_epoch"] = (
+                now + self.cooldown_seconds if self.cooldown_seconds > 0 else None
+            )
 
     def _expire_active_locked(self, now: float) -> None:
         active = self._state.get("active")
@@ -245,6 +247,9 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
                 now=now,
                 captured_count=self._state.get("last_captured_count"),
             )
+            # Rejected transitions can return immediately after expiry.
+            # Persist under the existing lock so reloading cannot revive it.
+            self._persist_locked()
 
     def sample(
         self,
@@ -326,26 +331,33 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
                     stage_context=stage_context,
                 )
             )
-            may_trigger = bool(
+            eligible = bool(
                 self.enabled
                 and automatic_allowed
                 and normalized_count is not None
                 and (pending > 0 or (scoped_stall and stalled_scope == "seed"))
                 and not operator_paused
-                and not isinstance(active, dict)
-                and (
-                    current >= cooldown_until
-                    or successful_signal_retry_ready
-                )
+                and (current >= cooldown_until or successful_signal_retry_ready)
                 and last_progress is not None
                 and (stalled_for >= self.stall_seconds or signal_triggered)
             )
-            if may_trigger:
+            requested_at = None
+            stage: dict[str, object] = {}
+            if eligible:
+                self._bind_stage_context_locked(
+                    stage,
+                    stalled_scope=stalled_scope,
+                    scoped_stall=scoped_stall,
+                    stage_context=stage_context,
+                    now=current,
+                )
+                requested_at = self._request_window_locked(active, stage, current)
+            if requested_at is not None:
                 next_active: dict[str, Any] = {
                     "recovery_id": f"auth-recovery-{uuid.uuid4().hex}",
                     "status": "requested",
                     "baseline_captured_count": normalized_count,
-                    "requested_at_epoch": current,
+                    "requested_at_epoch": requested_at,
                     "updated_at_epoch": current,
                     "trigger_reason": (
                         normalized_signal
@@ -353,13 +365,7 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
                         else "captured_count_stalled"
                     ),
                 }
-                self._bind_stage_context_locked(
-                    next_active,
-                    stalled_scope=stalled_scope,
-                    scoped_stall=scoped_stall,
-                    stage_context=stage_context,
-                    now=current,
-                )
+                next_active.update(stage)
                 self._state["active"] = next_active
             self._persist_locked()
         return self.snapshot(now=current)
@@ -422,6 +428,9 @@ class NasAuthRecoveryCoordinator(StageRecoveryMixin):
         if normalized_count <= 0:
             return {"ok": False, "error": "cookie_count must be positive"}
         with self._locked_state():
+            # A slow PC1 probe can finish between the deadline and the next
+            # watchdog sample, including after a same-page generation change.
+            self._expire_active_locked(current)
             active = self._state.get("active")
             if not isinstance(active, dict):
                 return {"ok": False, "error": "no active recovery"}

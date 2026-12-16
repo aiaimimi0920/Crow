@@ -139,6 +139,48 @@ def test_timeout_enters_cooldown_and_does_not_immediately_retrigger(tmp_path):
     assert retriggered["active"]["status"] == "requested"
 
 
+def test_expired_claim_persists_terminal_state_and_does_not_extend_cooldown(tmp_path):
+    coordinator = _coordinator(tmp_path, pc1_timeout_seconds=10)
+    coordinator.sample(7, 3, now=10)
+    recovery_id = coordinator.sample(7, 3, now=1811)["active"]["recovery_id"]
+
+    rejected = coordinator.claim("pc1", recovery_id, "pc1", now=1822)
+    assert rejected == {"ok": False, "error": "no active recovery"}
+
+    reloaded = _coordinator(tmp_path, pc1_timeout_seconds=10)
+    state = reloaded.snapshot(now=1823)
+    assert state["active"] is None
+    assert state["last_result"]["recovery_id"] == recovery_id
+    assert state["last_result"]["reason"] == "requested_timeout"
+    assert state["last_result"]["finished_at_epoch"] == 1822
+    assert state["cooldown_until_epoch"] == 2122
+
+    assert reloaded.claim("pc1", recovery_id, "pc1", now=1900) == rejected
+    after_retry = _coordinator(tmp_path).snapshot(now=1901)
+    assert after_retry["last_result"] == state["last_result"]
+    assert after_retry["cooldown_until_epoch"] == 2122
+
+
+def test_expired_pc2_claim_persists_snapshot_timeout(tmp_path):
+    coordinator = _coordinator(tmp_path, pc2_timeout_seconds=10)
+    coordinator.sample(7, 3, now=10)
+    recovery_id = coordinator.sample(7, 3, now=1811)["active"]["recovery_id"]
+    assert coordinator.claim("pc1", recovery_id, "pc1", now=1812)["ok"]
+    assert coordinator.snapshot_ready(
+        recovery_id, sha256="a" * 64, cookie_count=1, now=1813
+    )["ok"]
+
+    assert coordinator.claim("pc2", recovery_id, "pc2", now=1824) == {
+        "ok": False,
+        "error": "no active recovery",
+    }
+    state = _coordinator(tmp_path).snapshot(now=1825)
+    assert state["active"] is None
+    assert state["last_result"]["reason"] == "snapshot_ready_timeout"
+    assert state["last_result"]["snapshot_sha256"] == "a" * 64
+    assert state["cooldown_until_epoch"] == 2124
+
+
 def test_exhausted_solver_signal_respects_failed_recovery_cooldown(tmp_path):
     coordinator = _coordinator(
         tmp_path,

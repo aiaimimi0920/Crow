@@ -7,6 +7,7 @@ source "$repo_root/scripts/project-environment.sh"
 env_file="${CROW_NAS_ENV_FILE:-$repo_root/env.nas.local}"
 keep_recent_days=""
 keep_daily_days=""
+prune=1
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -21,6 +22,10 @@ while [[ $# -gt 0 ]]; do
     --keep-daily-days)
       keep_daily_days="$2"
       shift 2
+      ;;
+    --no-prune)
+      prune=0
+      shift
       ;;
     *)
       echo "Unknown argument: $1" >&2
@@ -48,6 +53,25 @@ postgres_port="${CROW_POSTGRES_HOST_PORT:-55432}"
 postgres_db="${CROW_POSTGRES_DB:-fapaifang}"
 postgres_user="${CROW_POSTGRES_USER:-fapaifang}"
 postgres_password="${CROW_POSTGRES_PASSWORD:-fapaifang}"
+stage_timeout="${CROW_BACKUP_TIMEOUT_SECONDS:-1800}"
+if [[ ! "$stage_timeout" =~ ^[1-9][0-9]{0,3}$ ]] || (( stage_timeout > 7200 )); then
+  echo "Backup stage timeout must be 1-7200 seconds." >&2
+  exit 2
+fi
+
+# The host owns the lock. A stalled Docker client must neither inherit it nor
+# hold up subsequent scheduled runs after the command in PostgreSQL has exited.
+bounded() {
+  local stage="$1" seconds="$2" status
+  shift 2
+  if timeout --kill-after=15s "${seconds}s" "$@" 9>&-; then
+    return 0
+  else
+    status=$?
+    echo "PostgreSQL backup stage=$stage failed exit_code=$status" >&2
+    return "$status"
+  fi
+}
 
 # Deployment rollback dumps live in the parent and are not owned by this job.
 backup_dir="$CROW_NAS_DATA_ROOT/backups/postgres/scheduled"
@@ -60,40 +84,42 @@ exec 9<>"$lock_file"
 flock -n 9 || { echo "PostgreSQL backup lock unavailable." >&2; exit 1; }
 
 stamp="$(date -u +%Y%m%d-%H%M%S)"
-container_dump="/tmp/fapaifang-scheduled-$stamp.dump"
 host_tmp="$backup_dir/.fapaifang-$stamp.dump.tmp"
 host_dump="$backup_dir/fapaifang-$stamp.dump"
 [[ ! -e "$host_dump" ]] || { echo "Backup name already published." >&2; exit 1; }
 use_docker=0
-if command -v docker >/dev/null 2>&1 && docker inspect --format '{{.State.Running}}' "$postgres_container" 2>/dev/null | grep -qx 'true'; then
-  use_docker=1
+if command -v docker >/dev/null 2>&1; then
+  if running="$(bounded inspect 30 docker inspect --format '{{.State.Running}}' "$postgres_container")"; then
+    if [[ "$running" == true ]]; then use_docker=1; fi
+  else
+    status=$?
+    # Preserve the host fallback for absent containers, not a hung Docker daemon.
+    if (( status != 1 )); then exit "$status"; fi
+  fi
 fi
 
-cleanup() {
-  rm -f "$host_tmp" >/dev/null 2>&1 || true
-  if [[ "$use_docker" -eq 1 ]]; then
-    docker exec "$postgres_container" rm -f "$container_dump" >/dev/null 2>&1 || true
-  fi
-}
-trap cleanup EXIT
+(set -C; : > "$host_tmp")
+trap 'rm -f -- "$host_tmp"' EXIT
+# Synology inherited ACLs can override umask on creation.
+chmod 0600 "$host_tmp"
 
 if [[ "$use_docker" -eq 1 ]]; then
-  docker exec \
-    -e "PGPASSWORD=$postgres_password" \
-    "$postgres_container" \
-    pg_dump -U "$postgres_user" -d "$postgres_db" -Fc -f "$container_dump"
-
-  docker cp "$postgres_container:$container_dump" "$host_tmp" >/dev/null
-  toc_entries="$(docker exec -i "$postgres_container" pg_restore -l < "$host_tmp" | grep -cvE '^[[:space:]]*(;|$)')"
+  # Stream a non-TTY custom archive. Bound both the CLI and the server-side
+  # process: stopping docker exec alone need not stop a running pg_dump.
+  PGPASSWORD="$postgres_password" bounded dump "$((stage_timeout + 30))" \
+    docker exec -e PGPASSWORD "$postgres_container" timeout --kill-after=15s "${stage_timeout}s" \
+    pg_dump -U "$postgres_user" -d "$postgres_db" -Fc > "$host_tmp"
+  toc_entries="$(bounded toc "$((stage_timeout + 30))" docker exec -i "$postgres_container" \
+    timeout --kill-after=15s "${stage_timeout}s" pg_restore -l < "$host_tmp" | grep -cvE '^[[:space:]]*(;|$)')"
 elif command -v pg_dump >/dev/null 2>&1 && command -v pg_restore >/dev/null 2>&1; then
-  PGPASSWORD="$postgres_password" pg_dump \
+  PGPASSWORD="$postgres_password" bounded dump "$stage_timeout" pg_dump \
     -h "$postgres_host" \
     -p "$postgres_port" \
     -U "$postgres_user" \
     -d "$postgres_db" \
     -Fc -f "$host_tmp"
   toc_entries="$(
-    PGPASSWORD="$postgres_password" pg_restore -l "$host_tmp" | grep -cvE '^[[:space:]]*(;|$)'
+    PGPASSWORD="$postgres_password" bounded toc "$stage_timeout" pg_restore -l "$host_tmp" | grep -cvE '^[[:space:]]*(;|$)'
   )"
 else
   echo "Neither accessible Docker container '$postgres_container' nor host pg_dump/pg_restore is available." >&2
@@ -110,10 +136,10 @@ size_bytes="$(wc -c < "$host_tmp" | tr -d '[:space:]')"
   echo "PostgreSQL dump is unexpectedly small (${size_bytes} bytes)." >&2
   exit 1
 }
-chmod 0600 "$host_tmp"
 mv -f "$host_tmp" "$host_dump"
+trap - EXIT
 
-python3 - "$backup_dir" "$status_file" "$host_dump" "$size_bytes" "$toc_entries" "$keep_recent_days" "$keep_daily_days" <<'PY'
+python3 - "$backup_dir" "$status_file" "$host_dump" "$size_bytes" "$toc_entries" "$keep_recent_days" "$keep_daily_days" "$prune" <<'PY'
 from __future__ import annotations
 
 import datetime as dt
@@ -130,6 +156,7 @@ size_bytes = int(sys.argv[4])
 toc_entries = int(sys.argv[5])
 keep_recent_days = max(1, int(sys.argv[6]))
 keep_daily_days = max(keep_recent_days, int(sys.argv[7]))
+prune = sys.argv[8] == "1"
 
 now = dt.datetime.now(dt.timezone.utc)
 recent_cutoff = now - dt.timedelta(days=keep_recent_days)
@@ -146,7 +173,7 @@ kept: list[Path] = []
 seen_days: set[str] = set()
 pruned = 0
 for idx, dump in enumerate(dumps):
-    if idx < 4 or dump == latest_dump:
+    if not prune or idx < 4 or dump == latest_dump:
         kept.append(dump)
         m = stamp_re.search(dump.name)
         if m:

@@ -91,6 +91,34 @@ class StageRecoveryMixin:
             )
         return False
 
+    def _request_window_locked(
+        self, active: object, stage: dict[str, object], now: float
+    ) -> float | None:
+        """Return the original PC1 window start, or None to deny a new request."""
+        if not isinstance(active, dict):
+            return now
+        # A new generation on the same stalled page supersedes an uncommitted
+        # automatic handoff, never its claim or proof.
+        if not (
+            stage
+            and not active.get("manual_request_id")
+            and active.get("status") in {"requested", "pc1_claimed"}
+            and not active.get("snapshot")
+            and active.get("scope") == stage["scope"]
+            and active.get("challenge_id")
+            and active["challenge_id"] != stage["challenge_id"]
+            and now > float(active["updated_at_epoch"])
+        ):
+            return None
+        same_page = active.get("target_url") == stage["target_url"]
+        self._finish_locked(
+            status="failed",
+            reason="challenge_changed",
+            now=now,
+            start_cooldown=not same_page,
+        )
+        return float(active["requested_at_epoch"]) if same_page else None
+
     def _bind_stage_context_locked(
         self,
         active: dict[str, object],

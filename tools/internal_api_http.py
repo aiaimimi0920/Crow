@@ -27,22 +27,20 @@ def fetch_json(
 ) -> Any:
     headers = request_headers(url, headers)
     with _build_session() as session:
-        try:
-            request_options: dict[str, Any] = {
-                "timeout": timeout,
-                "allow_redirects": False,
-            }
-            if headers:
-                request_options["headers"] = dict(headers)
-            verify = request_verify(url)
-            if verify is not True:
-                request_options["verify"] = verify
-            response = session.get(url, **request_options)
-            if 300 <= response.status_code < 400:
-                raise OSError("Internal API redirects are not permitted")
-            response.raise_for_status()
-        except requests.RequestException as exc:
-            raise OSError(str(exc)) from exc
+        # Requests errors already inherit OSError; retain diagnostic categories.
+        request_options: dict[str, Any] = {
+            "timeout": timeout,
+            "allow_redirects": False,
+        }
+        if headers:
+            request_options["headers"] = dict(headers)
+        verify = request_verify(url)
+        if verify is not True:
+            request_options["verify"] = verify
+        response = session.get(url, **request_options)
+        if 300 <= response.status_code < 400:
+            raise OSError("Internal API redirects are not permitted")
+        response.raise_for_status()
         return response.json()
 
 
@@ -69,30 +67,27 @@ def _post(
     timeout: float,
     headers: Mapping[str, str],
 ) -> object:
-    try:
-        request_options = {
-            "json": dict(payload),
-            "timeout": timeout,
-            "allow_redirects": False,
-        }
-        # Requests merges per-call headers into session defaults. Suppress stale
-        # role credentials without mutating a session also used for provider I/O.
-        clean_headers: dict[str, str | None] = {
-            name: None
-            for name in getattr(session, "headers", {})
-            if name.lower() in CREDENTIAL_HEADERS
-        }
-        clean_headers.update(headers)
-        if clean_headers:
-            request_options["headers"] = clean_headers
-        verify = request_verify(url)
-        if verify is not True or getattr(session, "verify", True) is not True:
-            request_options["verify"] = verify
-        response = session.post(url, **request_options)
-        if 300 <= response.status_code < 400:
-            raise OSError("Internal API redirects are not permitted")
-        response.raise_for_status()
-    except requests.RequestException as exc:
-        raise OSError(str(exc)) from exc
+    request_options = {
+        "json": dict(payload),
+        "timeout": timeout,
+        "allow_redirects": False,
+    }
+    # Requests merges per-call headers into session defaults. Suppress stale
+    # role credentials without mutating a session also used for provider I/O.
+    clean_headers: dict[str, str | None] = {
+        name: None
+        for name in getattr(session, "headers", {})
+        if name.lower() in CREDENTIAL_HEADERS
+    }
+    clean_headers.update(headers)
+    if clean_headers:
+        request_options["headers"] = clean_headers
+    verify = request_verify(url)
+    if verify is not True or getattr(session, "verify", True) is not True:
+        request_options["verify"] = verify
+    response = session.post(url, **request_options)
+    if 300 <= response.status_code < 400:
+        raise OSError("Internal API redirects are not permitted")
+    response.raise_for_status()
     result: object = response.json()
     return result

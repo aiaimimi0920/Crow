@@ -39,7 +39,7 @@ def test_scoped_snapshot_is_verified_without_browser_restart(tmp_path, monkeypat
         return manager.accept_stage_result(payload, validate_and_clear=lambda a: cleared.append(a['scope']), captured_count=10, now=9)
     def execute():
         return pc2.process_nas_auth_recovery_once('http://fixture/api', 'http://fixture/cdp', 'pc2',
-            snapshot, tmp_path / 'marker', token, fetcher=lambda *a, **k: {'auth_recovery': manager.snapshot(now=6)}, poster=post)
+            snapshot, tmp_path / 'marker', token, fetcher=lambda *a, **k: {'ok': True, 'auth_recovery': manager.snapshot(now=6)}, poster=post)
     if probe == 'phase_rejected':
         with pytest.raises(OSError, match='verification phase'):
             execute()

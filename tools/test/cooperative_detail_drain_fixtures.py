@@ -4,11 +4,11 @@ from copy import deepcopy
 
 
 class FakeDetailDocker:
-    def __init__(self, *, finish_after=2, exit_code=0):
+    def __init__(self, *, finish_after=2, exit_code=0, count=3):
         self.now, self.finish_after, self.exit_code = 0, finish_after, exit_code
         self.calls, self.pending, self.failures = [], {}, {}
         self.rows = {}
-        for n in range(1, 4):
+        for n in range(1, count + 1):
             name = f"fapaifang-pc2-detail-{n}"
             self.rows[name] = {
                 "Id": f"{n:064x}",
@@ -32,6 +32,12 @@ class FakeDetailDocker:
             }
         self.original = deepcopy(self.rows)
         self.expected = {
+            name: {"id": row["Id"], "image": row["Image"], "pid": row["State"]["Pid"]}
+            for name, row in self.rows.items()
+        }
+
+    def inventory(self):
+        return {
             name: {"id": row["Id"], "image": row["Image"], "pid": row["State"]["Pid"]}
             for name, row in self.rows.items()
         }
