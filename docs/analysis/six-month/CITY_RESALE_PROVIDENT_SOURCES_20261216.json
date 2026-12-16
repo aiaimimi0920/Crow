@@ -1,0 +1,3662 @@
+{
+  "厦门": {
+    "pages": [
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index.htm",
+        "retrieved": "2026-12-16T14:29:55.432792+08:00",
+        "sha256": "b61c2f2c8f13a25d08c1501a29b355713f0a346512bd2b5de0711aeb35448fdc"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_1.htm",
+        "retrieved": "2026-12-16T14:30:17.436633+08:00",
+        "sha256": "7cb50d09bd9a6a51dae4459b815a7f29a2302534008040ed59c7f84b862fab7e"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_2.htm",
+        "retrieved": "2026-12-16T14:30:30.121733+08:00",
+        "sha256": "1ec9e45a18e9bb69b3b2e4b5ed856febda28ae5e6582e9cf19833005516e1f84"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_3.htm",
+        "retrieved": "2026-12-16T14:30:30.203822+08:00",
+        "sha256": "d4fab714a9b58b8782835388cb97ce6175bee909a94d60e1ff34173d1987ce63"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_4.htm",
+        "retrieved": "2026-12-16T14:30:30.147686+08:00",
+        "sha256": "c75f9266710d6b8bd8b923e5e95ec60e45d58c5a9c738cf86eea3f8db60427fe"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_5.htm",
+        "retrieved": "2026-12-16T14:30:30.112719+08:00",
+        "sha256": "3aa942b826dd18ab1a150208815548d2e818f1bc9cdca2b94aa10aa2e131e705"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_6.htm",
+        "retrieved": "2026-12-16T14:30:30.890089+08:00",
+        "sha256": "5d5924a995244451a997fe724f5ff376583826ff94b3042efb9e9664113f57e6"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_7.htm",
+        "retrieved": "2026-12-16T14:30:30.950135+08:00",
+        "sha256": "5f8df8c988bee560ece60aee35b7d416757def1bfc9636360eec38d51380e3d8"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_8.htm",
+        "retrieved": "2026-12-16T14:30:30.933692+08:00",
+        "sha256": "a7c5d80a1f9d3387eab84498694ba7a01a7f6768d6bb402008fe5680b14d215d"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_9.htm",
+        "retrieved": "2026-12-16T14:30:31.021879+08:00",
+        "sha256": "40e895ed050ce46428d8422a438b2c16d99f17128ec546c731a0b6dc364fbe82"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_10.htm",
+        "retrieved": "2026-12-16T14:30:31.741959+08:00",
+        "sha256": "86fbe9e2261163473bc3296cf29699088b9e59719e5b230660ec27eb53840c2c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_11.htm",
+        "retrieved": "2026-12-16T14:30:31.734224+08:00",
+        "sha256": "7c9cadc127b8058ba7916c1ddd9561dd811d2bb370b4d3829c4d31c45199f1ba"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_12.htm",
+        "retrieved": "2026-12-16T14:30:31.728770+08:00",
+        "sha256": "855e8236742788d0a414ddd208163a91e6cee66eac0afff1c1171e1004489a12"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_13.htm",
+        "retrieved": "2026-12-16T14:30:31.810997+08:00",
+        "sha256": "8ed5dea2e4de20b36e67405738f3100df34bfa24c4a9875e138054a304d8c3d1"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_14.htm",
+        "retrieved": "2026-12-16T14:30:32.581113+08:00",
+        "sha256": "15764de431c62323487b99005e30a1b718075d8f2b7383575ce91e5797447b74"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_15.htm",
+        "retrieved": "2026-12-16T14:30:32.588191+08:00",
+        "sha256": "451f79a43105e9d7094163fba4ce804540371a1b747b65b84f4ed6f30d7305b4"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_16.htm",
+        "retrieved": "2026-12-16T14:30:17.443494+08:00",
+        "sha256": "a44d6e6000de9203b36d94fcbd07a2f2328e1df86213ebb1d9bf8c1734bb535b"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_17.htm",
+        "retrieved": "2026-12-16T14:30:32.595604+08:00",
+        "sha256": "23c195de547a5f37f85aca75236399a998f3e3d5d3ee082e04a028046c75581c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_18.htm",
+        "retrieved": "2026-12-16T14:30:32.655120+08:00",
+        "sha256": "ed3548dae8b79dbac4bc95f52679f1e5b20923a9ec7a2e62dd2b9b5c8f353b96"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_19.htm",
+        "retrieved": "2026-12-16T14:30:33.473242+08:00",
+        "sha256": "5fbbee6622d76b9c3366379f8c269408fe0ced1e10be7a7df03b27afbdaec0a4"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_20.htm",
+        "retrieved": "2026-12-16T14:30:33.486364+08:00",
+        "sha256": "f81219b49be950fcec635abc3bfb72dc8c318ceb385b97733ac538ab87cd8f40"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_21.htm",
+        "retrieved": "2026-12-16T14:30:33.496339+08:00",
+        "sha256": "feb4a47066570c02c85298c48170b1a4bf3ece7d773f14038bef4c07b157ab9c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_22.htm",
+        "retrieved": "2026-12-16T14:30:33.563229+08:00",
+        "sha256": "25b1c06be377dd3cc4b5238e0560aa260588734dd9560d2381faa34cb998497e"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_23.htm",
+        "retrieved": "2026-12-16T14:30:34.366428+08:00",
+        "sha256": "ba439562ff3d92610f4b4b4752a2d1ae3d7d72efd2b3b4a9f4fe6c9399954c6e"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_24.htm",
+        "retrieved": "2026-12-16T14:30:34.375780+08:00",
+        "sha256": "2ac566e364b5872af018f54e8171a04f507f6b41bd7557b35f42394ebaa458ea"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_25.htm",
+        "retrieved": "2026-12-16T14:30:34.397696+08:00",
+        "sha256": "539ede54a507792dd5345dbc60a31e5f27d25f9508a892202c0b170e224bcb2d"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_26.htm",
+        "retrieved": "2026-12-16T14:30:34.454561+08:00",
+        "sha256": "724bd807f2904a82b1d6b04e1547aa5c14aed2cb90d6190e88d9d3e46ecf7b6a"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_27.htm",
+        "retrieved": "2026-12-16T14:30:35.453962+08:00",
+        "sha256": "450f511e9cfb9d85c9fb9e4551a6311709d6b2c9ad385337b0e240184cd3341d"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_28.htm",
+        "retrieved": "2026-12-16T14:30:35.413376+08:00",
+        "sha256": "1c1eeea7c21cc339b7fb9c0493558f7f86045705ad446557d0f3e88839b187be"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_29.htm",
+        "retrieved": "2026-12-16T14:30:35.477774+08:00",
+        "sha256": "2cd2fe2134aeeefea3291bb315bbcdb91f810c5d3404858ea69ab448eea0387c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_30.htm",
+        "retrieved": "2026-12-16T14:30:17.458306+08:00",
+        "sha256": "c0eefb8ec042248907f4484c897a0a393a8d42b1d89b5ff63e19d0a5745dc265"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_31.htm",
+        "retrieved": "2026-12-16T14:30:35.560922+08:00",
+        "sha256": "2922df50dc4683c0a26afde7298c649de49057f2cbadcc4c255d77bdabff3caa"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_32.htm",
+        "retrieved": "2026-12-16T14:30:36.473088+08:00",
+        "sha256": "cd5ccc477dd565a092df115fddff85ff349c9531edaa5260bd18c14f468a46d2"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_33.htm",
+        "retrieved": "2026-12-16T14:30:36.494782+08:00",
+        "sha256": "2fd2813ca81cb5fddd30d3756ac024fb81cf5c7c25f7dbb5cd6d93cdc289ac25"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_34.htm",
+        "retrieved": "2026-12-16T14:30:36.556999+08:00",
+        "sha256": "6dfea61668cc5191887e986e3da8fd1b7d98929e9add87dddae6d4fd1a8f8dbd"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_35.htm",
+        "retrieved": "2026-12-16T14:30:36.577507+08:00",
+        "sha256": "8038e48a9aa454a73847749cbae8c70cc510f0be544fab8f0716543b7299a37a"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_36.htm",
+        "retrieved": "2026-12-16T14:30:37.437574+08:00",
+        "sha256": "9939c1f5b9d006906b7d4e26b5fcb14a3110e992d2bb280c81555723a100dac3"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_37.htm",
+        "retrieved": "2026-12-16T14:30:37.452121+08:00",
+        "sha256": "7e7d4b55334bf9ee30cada04087d4971884bb613df052f3afe3b4f166302680f"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_38.htm",
+        "retrieved": "2026-12-16T14:30:37.529192+08:00",
+        "sha256": "fcaa26740be12006e3abc8bdffc88544850d8082dac7dd58dfba955cbf0dfc6d"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_39.htm",
+        "retrieved": "2026-12-16T14:30:37.480557+08:00",
+        "sha256": "07d676077bc58c8a9ba539819c6eb7ad772f2400144610f90e52826eaf54fa9c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_40.htm",
+        "retrieved": "2026-12-16T14:30:38.347577+08:00",
+        "sha256": "e3c9fd25b371eddf04796e14403dd8cce1dd69c80dac50768256f9e871e33e2b"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_41.htm",
+        "retrieved": "2026-12-16T14:30:38.339315+08:00",
+        "sha256": "fb3327d69ec332e6b6d18a28d960aaed8133842ca522eb51d937df6532ad43fe"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_42.htm",
+        "retrieved": "2026-12-16T14:30:38.327243+08:00",
+        "sha256": "753b47348183d98415f12ad80cd00cbc93f95791634603733e598cfd373b8039"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_43.htm",
+        "retrieved": "2026-12-16T14:30:38.408515+08:00",
+        "sha256": "206c127d840ab0eafd1492a7c81071716a2b34dd69e9034ad15f2a4999a2ae79"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_44.htm",
+        "retrieved": "2026-12-16T14:30:39.165307+08:00",
+        "sha256": "a41c73e49710adc47931005766c47f3a69a6be91b508c3ddd116137decea4408"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_45.htm",
+        "retrieved": "2026-12-16T14:30:39.248272+08:00",
+        "sha256": "dfe19f5ab0e092cfdf98c87df50800bc3b985e8d72d8a224613a2c32cc22eecc"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_46.htm",
+        "retrieved": "2026-12-16T14:30:39.258463+08:00",
+        "sha256": "572ed619a5c72625fbaf31b1fedf2c8aa4bc58773cdc97de4a2a456d0b408054"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_47.htm",
+        "retrieved": "2026-12-16T14:30:39.289467+08:00",
+        "sha256": "3303baec67a2b2a4d65eb94b4a817d6a4f0f8021f310473dc450b208d97c3b5c"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_48.htm",
+        "retrieved": "2026-12-16T14:30:39.964019+08:00",
+        "sha256": "383cb669436f02603578e8270d91a266e4a0d5153f551e102e954dbdc9647ecb"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_49.htm",
+        "retrieved": "2026-12-16T14:30:40.136850+08:00",
+        "sha256": "41078def3543f047dec2f5afc968e3ad2622ac0bf56638968d531dfd2ef3b2c2"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_50.htm",
+        "retrieved": "2026-12-16T14:30:40.115071+08:00",
+        "sha256": "058f9a38fd730b741c7b0a4448b70b3f1080db351a25fc517585cd45516175a8"
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/index_51.htm",
+        "retrieved": "2026-12-16T14:30:17.430594+08:00",
+        "sha256": "0a4561a296acf901456db24666c6b9df900598007af9b491b082810f24e39e52"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202612/t20261204_3029284.htm",
+        "retrieved": "2026-12-16T14:30:05.436348+08:00",
+        "sha256": "0ccdf8e2cde93d3acadc8a33f21d38dc1ae7c8d5cacb66031805d79ef6c5a47e",
+        "page": 0,
+        "listed": "2026-12-04",
+        "posted": "2026-12-04",
+        "values": [
+          {
+            "month": "2026-11",
+            "day": "2026-11-30",
+            "balance": 873052026,
+            "loan": 747548187,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8562,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202611/t20261106_3024890.htm",
+        "retrieved": "2026-12-16T14:30:41.117437+08:00",
+        "sha256": "5dd12f8cf4148bda854b69902900c7cdf55ad8d87df0a9344a09564fc18ae115",
+        "page": 0,
+        "listed": "2026-11-06",
+        "posted": "2026-11-06",
+        "values": [
+          {
+            "month": "2026-10",
+            "day": "2026-10-31",
+            "balance": 866108472,
+            "loan": 744033301,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8591,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202610/t20261012_3020824.htm",
+        "retrieved": "2026-12-16T14:30:41.147588+08:00",
+        "sha256": "45fa7b314536b13ce4b8bb5fec3a23f47890fbc13a8ffb4587c617d1d962eaba",
+        "page": 0,
+        "listed": "2026-10-12",
+        "posted": "2026-10-12",
+        "values": [
+          {
+            "month": "2026-09",
+            "day": "2026-09-30",
+            "balance": 859504877,
+            "loan": 741609871,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8628,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202609/t20260904_3015929.htm",
+        "retrieved": "2026-12-16T14:30:41.112065+08:00",
+        "sha256": "b699b38d92c33e88bc157c7afa20438a0e3b89dc79e68adfa55aa41939c34b3f",
+        "page": 0,
+        "listed": "2026-09-04",
+        "posted": "2026-09-04",
+        "values": [
+          {
+            "month": "2026-08",
+            "day": "2026-08-31",
+            "balance": 853075250,
+            "loan": 738890361,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8661,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202608/t20260807_3011478.htm",
+        "retrieved": "2026-12-16T14:30:41.112613+08:00",
+        "sha256": "f36f3f27134bf916234e243e2d1cbe92772280f62fd4e042b474217a809a4490",
+        "page": 1,
+        "listed": "2026-08-07",
+        "posted": "2026-08-07",
+        "values": [
+          {
+            "month": "2026-07",
+            "day": "2026-07-31",
+            "balance": 846537502,
+            "loan": 734143106,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8672,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202607/t20260708_3005864.htm",
+        "retrieved": "2026-12-16T14:30:42.066530+08:00",
+        "sha256": "21be2f6463b356956723e4342f70c33b31495b50f9f916e01a69e59e23113242",
+        "page": 1,
+        "listed": "2026-07-08",
+        "posted": "2026-07-08",
+        "values": [
+          {
+            "month": "2026-06",
+            "day": "2026-06-30",
+            "balance": 830263629,
+            "loan": 729287473,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8784,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202606/t20260605_2999836.htm",
+        "retrieved": "2026-12-16T14:30:42.071465+08:00",
+        "sha256": "e6ae7ea643cc65d201d5b5a656f18b36f11f364d1ee85b226221f3e31174fbfe",
+        "page": 2,
+        "listed": "2026-06-05",
+        "posted": "2026-06-05",
+        "values": [
+          {
+            "month": "2026-05",
+            "day": "2026-05-31",
+            "balance": 824762870,
+            "loan": 723248341,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8769,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202605/t20260509_2995104.htm",
+        "retrieved": "2026-12-16T14:30:42.106357+08:00",
+        "sha256": "1f4754e1c04722fd5343bfe529ce0390877828e41b92f6e1d88bfe250ad72bf2",
+        "page": 3,
+        "listed": "2026-05-09",
+        "posted": "2026-05-09",
+        "values": [
+          {
+            "month": "2026-04",
+            "day": "2026-04-30",
+            "balance": 818935182,
+            "loan": 717494562,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8761,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202604/t20260408_2989873.htm",
+        "retrieved": "2026-12-16T14:30:42.100361+08:00",
+        "sha256": "e96bd55277ce9ec0c0d76635236467fe6561d1811e1f8de3cadf8e70d35d2702",
+        "page": 3,
+        "listed": "2026-04-08",
+        "posted": "2026-04-08",
+        "values": [
+          {
+            "month": "2026-03",
+            "day": "2026-03-31",
+            "balance": 813465241,
+            "loan": 711956112,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8752,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202603/t20260310_2984729.htm",
+        "retrieved": "2026-12-16T14:30:43.096532+08:00",
+        "sha256": "a3d954937adf70a96bba21190f38c0c6c575ff2a85e3f7d9ace65028a157340f",
+        "page": 4,
+        "listed": "2026-03-10",
+        "posted": "2026-03-10",
+        "values": [
+          {
+            "month": "2026-02",
+            "day": "2026-02-28",
+            "balance": 808649685,
+            "loan": 711294253,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8796,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202603/t20260310_2984728.htm",
+        "retrieved": "2026-12-16T14:30:43.131001+08:00",
+        "sha256": "50bf36d1a8d06715c795298fbaa449bdb78ea6c74da9b39a770b28189f7d161e",
+        "page": 4,
+        "listed": "2026-03-10",
+        "posted": "2026-03-10",
+        "values": [
+          {
+            "month": "2026-01",
+            "day": "2026-01-31",
+            "balance": 801944869,
+            "loan": 711639837,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8874,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202601/t20260106_2975938.htm",
+        "retrieved": "2026-12-16T14:30:43.124100+08:00",
+        "sha256": "76e2e9859f8ff30cc6cc51660a1bfff498763c911ca7c628817c53f5c8d3a4a6",
+        "page": 4,
+        "listed": "2026-01-06",
+        "posted": "2026-01-06",
+        "values": [
+          {
+            "month": "2025-12",
+            "day": "2025-12-31",
+            "balance": 800031776,
+            "loan": 708164646,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8852,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202512/t20251209_2970748.htm",
+        "retrieved": "2026-12-16T14:30:43.157336+08:00",
+        "sha256": "d0876633ad3c96ca1d8be9e456c04a9618747b7236cae11e7f465c2b204c9879",
+        "page": 5,
+        "listed": "2025-12-09",
+        "posted": "2025-12-09",
+        "values": [
+          {
+            "month": "2025-11",
+            "day": "2025-11-30",
+            "balance": 793921807,
+            "loan": 702696012,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8851,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202511/t20251106_2965119.htm",
+        "retrieved": "2026-12-16T14:30:44.028636+08:00",
+        "sha256": "f86d6487875be93b0a5a91e4635a39774461a532308dac0d6b85e82a0f1e4fb1",
+        "page": 5,
+        "listed": "2025-11-06",
+        "posted": "2025-11-06",
+        "values": [
+          {
+            "month": "2025-10",
+            "day": "2025-10-31",
+            "balance": 788205267,
+            "loan": 699289786,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8872,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202510/t20251011_2959623.htm",
+        "retrieved": "2026-12-16T14:30:44.054254+08:00",
+        "sha256": "53cab63c9a42ffba80f4c239e024d7f5a971b0058ecf3ff5b093edf88fc0202f",
+        "page": 5,
+        "listed": "2025-10-11",
+        "posted": "2025-10-11",
+        "values": [
+          {
+            "month": "2025-09",
+            "day": "2025-09-30",
+            "balance": 782674006,
+            "loan": 698084621,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8919,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202509/t20250908_2954353.htm",
+        "retrieved": "2026-12-16T14:30:44.013161+08:00",
+        "sha256": "d4c59df3effa257624bfabbfef8989581761536f948f62085404f951fa2298fd",
+        "page": 6,
+        "listed": "2025-09-08",
+        "posted": "2025-09-08",
+        "values": [
+          {
+            "month": "2025-08",
+            "day": "2025-08-31",
+            "balance": 777297452,
+            "loan": 696034276,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8955,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202508/t20250807_2949301.htm",
+        "retrieved": "2026-12-16T14:30:44.068739+08:00",
+        "sha256": "9dee242fcfe2c33419afd1ac462446583a2cab6fa47682f518d41ead6f7e3dcf",
+        "page": 6,
+        "listed": "2025-08-07",
+        "posted": "2025-08-07",
+        "values": [
+          {
+            "month": "2025-07",
+            "day": "2025-07-31",
+            "balance": 771941655,
+            "loan": 694044794,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8991,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202507/t20250722_2946556.htm",
+        "retrieved": "2026-12-16T14:30:44.899413+08:00",
+        "sha256": "cf40525748bcbabae13a3405d9d2ef44c99fc2ab9255f2ec0f636730edff140b",
+        "page": 6,
+        "listed": "2025-07-22",
+        "posted": "2025-07-22",
+        "values": [
+          {
+            "month": "2025-06",
+            "day": "2025-06-30",
+            "balance": 756253840,
+            "loan": 691275139,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9141,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202506/t20250606_2937470.htm",
+        "retrieved": "2026-12-16T14:30:44.871493+08:00",
+        "sha256": "861350593abf651f7cebe1750d17639451e2f0c45956e5070a5c51598c6467c8",
+        "page": 7,
+        "listed": "2025-06-06",
+        "posted": "2025-06-06",
+        "values": [
+          {
+            "month": "2025-05",
+            "day": "2025-05-31",
+            "balance": 750558079,
+            "loan": 691334904,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9211,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202505/t20250507_2931654.htm",
+        "retrieved": "2026-12-16T14:30:44.920643+08:00",
+        "sha256": "f1360ef5371a9778fb7874e45bd0c87fa9c711d2012afd51c13b5b271f1e401c",
+        "page": 7,
+        "listed": "2025-05-07",
+        "posted": "2025-05-07",
+        "values": [
+          {
+            "month": "2025-04",
+            "day": "2025-04-30",
+            "balance": 744474556,
+            "loan": 694420676,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9328,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202504/t20250407_2926579.htm",
+        "retrieved": "2026-12-16T14:30:44.956859+08:00",
+        "sha256": "bdb58e11d94328abd999757692c9be6cb8f5263a974d422abcb8acc90e5a9b54",
+        "page": 8,
+        "listed": "2025-04-07",
+        "posted": "2025-04-07",
+        "values": [
+          {
+            "month": "2025-03",
+            "day": "2025-03-31",
+            "balance": 739831296,
+            "loan": 697400426,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9426,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202503/t20250321_2923366.htm",
+        "retrieved": "2026-12-16T14:30:45.777606+08:00",
+        "sha256": "048d17c1ba38443676518c99bb7fe3727bb59a72eb4d38fc9cc4ab0a1d03242f",
+        "page": 9,
+        "listed": "2025-03-21",
+        "posted": "2025-03-21",
+        "values": [
+          {
+            "month": "2025-02",
+            "day": "2025-02-28",
+            "balance": 735781802,
+            "loan": 701823593,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9538,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202503/t20250321_2923364.htm",
+        "retrieved": "2026-12-16T14:30:45.769347+08:00",
+        "sha256": "f2d533bdaec184546d57cfdcd81e254a7975e4074a1451803528ffc0fb446adb",
+        "page": 9,
+        "listed": "2025-03-21",
+        "posted": "2025-03-21",
+        "values": [
+          {
+            "month": "2025-01",
+            "day": "2025-01-31",
+            "balance": 730062119,
+            "loan": 704737701,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9653,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202501/t20250108_2911381.htm",
+        "retrieved": "2026-12-16T14:30:45.822975+08:00",
+        "sha256": "862b19364e843ddbecb33f9a2aab795b27a46f0ca9a10079ce91cf33b06a52ce",
+        "page": 9,
+        "listed": "2025-01-08",
+        "posted": "2025-01-08",
+        "values": [
+          {
+            "month": "2024-12",
+            "day": "2024-12-31",
+            "balance": 727797987,
+            "loan": 701432232,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9638,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202412/t20241204_2904865.htm",
+        "retrieved": "2026-12-16T14:30:45.847629+08:00",
+        "sha256": "144eabddb4cb3bb8543dd8d07f80c14686db7b220ec635c9cc69084096c185b3",
+        "page": 9,
+        "listed": "2024-12-04",
+        "posted": "2024-12-04",
+        "values": [
+          {
+            "month": "2024-11",
+            "day": "2024-11-30",
+            "balance": 724564939,
+            "loan": 699598711,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9655,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202411/t20241106_2899283.htm",
+        "retrieved": "2026-12-16T14:30:46.625939+08:00",
+        "sha256": "7113b3cbdc2da36ece2f921c10ce66d9921573c9750d45dc2d0feeefe7a60ede",
+        "page": 9,
+        "listed": "2024-11-06",
+        "posted": "2024-11-06",
+        "values": [
+          {
+            "month": "2024-10",
+            "day": "2024-10-31",
+            "balance": 721231467,
+            "loan": 697052121,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9665,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202410/t20241010_2894637.htm",
+        "retrieved": "2026-12-16T14:30:46.681082+08:00",
+        "sha256": "e6c73f13891685d43ad66daa2bd65e0acc4989ce4adede26cc4f5bf3728e608e",
+        "page": 10,
+        "listed": "2024-10-10",
+        "posted": "2024-10-10",
+        "values": [
+          {
+            "month": "2024-09",
+            "day": "2024-09-30",
+            "balance": 716571631,
+            "loan": 684291515,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9550,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202409/t20240912_2889925.htm",
+        "retrieved": "2026-12-16T14:30:46.688151+08:00",
+        "sha256": "ccdec03abd8a6c8229de3808a1be81e735b23fd45a4d8f61814116cc350ad5f2",
+        "page": 10,
+        "listed": "2024-09-12",
+        "posted": "2024-09-12",
+        "values": [
+          {
+            "month": "2024-08",
+            "day": "2024-08-31",
+            "balance": 710914677,
+            "loan": 670277661,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9428,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202408/t20240808_2883890.htm",
+        "retrieved": "2026-12-16T14:30:46.715322+08:00",
+        "sha256": "21711650d63b50112be2bd3f7cf31a81ff7f7843c7f60db7b03edb1b5e68388b",
+        "page": 10,
+        "listed": "2024-08-08",
+        "posted": "2024-08-08",
+        "values": [
+          {
+            "month": "2024-07",
+            "day": "2024-07-31",
+            "balance": 705658082,
+            "loan": 650869866,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9224,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202407/t20240710_2876610.htm",
+        "retrieved": "2026-12-16T14:30:47.450965+08:00",
+        "sha256": "4f659bf2d076e002635cd061f23a4bdf647b333bce44c1b82304abfae12eb8a4",
+        "page": 10,
+        "listed": "2024-07-10",
+        "posted": "2024-07-10",
+        "values": [
+          {
+            "month": "2024-06",
+            "day": "2024-06-30",
+            "balance": 692208140,
+            "loan": 638890035,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9230,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202406/t20240611_2851950.htm",
+        "retrieved": "2026-12-16T14:30:47.561793+08:00",
+        "sha256": "c184c2ea04d5898db213d6679b6f7a0bcf4af5ebe9d0df6245293b29770ab039",
+        "page": 11,
+        "listed": "2024-06-11",
+        "posted": "2024-06-11",
+        "values": [
+          {
+            "month": "2024-05",
+            "day": "2024-05-31",
+            "balance": 686129010,
+            "loan": 630430177,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9188,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202405/t20240513_2846122.htm",
+        "retrieved": "2026-12-16T14:30:47.598970+08:00",
+        "sha256": "efd0b6c3b13e3875a8ca0b98f69f42a14233c52c2d73aaf75cca2d2ebe6e4276",
+        "page": 11,
+        "listed": "2024-05-13",
+        "posted": "2024-05-13",
+        "values": [
+          {
+            "month": "2024-04",
+            "day": "2024-04-30",
+            "balance": 679680239,
+            "loan": 624100604,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9182,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202404/t20240409_2840024.htm",
+        "retrieved": "2026-12-16T14:30:47.592940+08:00",
+        "sha256": "75de7a2abed4f89b48c45e18fbccf541bdae7b7d0b668a86c8a01dfacf886f1f",
+        "page": 12,
+        "listed": "2024-04-09",
+        "posted": "2024-04-09",
+        "values": [
+          {
+            "month": "2024-03",
+            "day": "2024-03-31",
+            "balance": 673873766,
+            "loan": 616325722,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9146,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202403/t20240312_2828277.htm",
+        "retrieved": "2026-12-16T14:30:48.244649+08:00",
+        "sha256": "cd6ff807761f1e3d6a099aca5fde9e57a45e96ba2e959f1ea3f62d4344ad14b6",
+        "page": 13,
+        "listed": "2024-03-12",
+        "posted": "2024-03-12",
+        "values": [
+          {
+            "month": "2024-02",
+            "day": "2024-02-29",
+            "balance": 668214326,
+            "loan": 611868443,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9157,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202402/t20240206_2816393.htm",
+        "retrieved": "2026-12-16T14:30:48.439805+08:00",
+        "sha256": "8c51f2d7d69f4a4efbc38994dbb7ac4ead90ba06dc6e14f3bf0e369dab269591",
+        "page": 13,
+        "listed": "2024-02-06",
+        "posted": "2024-02-06",
+        "values": [
+          {
+            "month": "2024-01",
+            "day": "2024-01-31",
+            "balance": 661136979,
+            "loan": 606159757,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9168,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202401/t20240111_2809557.htm",
+        "retrieved": "2026-12-16T14:30:48.490657+08:00",
+        "sha256": "60e209ad0eec6307d72a3b783bc598741644597ee2bb6c2d3ddddf9dcf2f2b63",
+        "page": 13,
+        "listed": "2024-01-11",
+        "posted": "2024-01-11",
+        "values": [
+          {
+            "month": "2023-12",
+            "day": "2023-12-31",
+            "balance": 658386214,
+            "loan": 598885952,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9096,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202312/t20231211_2803034.htm",
+        "retrieved": "2026-12-16T14:30:48.497593+08:00",
+        "sha256": "02f1a7b6aabf75b6cc403a642cead719d06d55393671259b433e5a112915014c",
+        "page": 14,
+        "listed": "2023-12-11",
+        "posted": "2023-12-11",
+        "values": [
+          {
+            "month": "2023-11",
+            "day": "2023-11-30",
+            "balance": 654348800,
+            "loan": 590378184,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9022,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202311/t20231107_2796680.htm",
+        "retrieved": "2026-12-16T14:30:49.090358+08:00",
+        "sha256": "30e8aff977810cb6a7c9f88f450f8c5aa25597bac73b62187560efb46394d3c4",
+        "page": 14,
+        "listed": "2023-11-07",
+        "posted": "2023-11-07",
+        "values": [
+          {
+            "month": "2023-10",
+            "day": "2023-10-31",
+            "balance": 649978436,
+            "loan": 583392004,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8976,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202310/t20231009_2790529.htm",
+        "retrieved": "2026-12-16T14:30:49.331738+08:00",
+        "sha256": "48ff99703e500335956a295716835748fbe09353538cda6a7bd33e0b96737e61",
+        "page": 14,
+        "listed": "2023-10-09",
+        "posted": "2023-10-09",
+        "values": [
+          {
+            "month": "2023-09",
+            "day": "2023-09-30",
+            "balance": 643407700,
+            "loan": 577535829,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8976,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202309/t20230906_2784588.htm",
+        "retrieved": "2026-12-16T14:30:49.356365+08:00",
+        "sha256": "a48ebc8c3bb67e60049b9848630d13f15f7150c215e1287bcbed7a3510733019",
+        "page": 15,
+        "listed": "2023-09-06",
+        "posted": "2023-09-06",
+        "values": [
+          {
+            "month": "2023-08",
+            "day": "2023-08-31",
+            "balance": 636365003,
+            "loan": 573813987,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9017,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202308/t20230804_2778648.htm",
+        "retrieved": "2026-12-16T14:30:49.436428+08:00",
+        "sha256": "c588310c04d7654e772f7128e8c383d175a989ccec6cc690d48dd03acfd95ec9",
+        "page": 15,
+        "listed": "2023-08-04",
+        "posted": "2023-08-04",
+        "values": [
+          {
+            "month": "2023-07",
+            "day": "2023-07-31",
+            "balance": 630165591,
+            "loan": 571909569,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9076,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202307/t20230707_2772751.htm",
+        "retrieved": "2026-12-16T14:30:49.945389+08:00",
+        "sha256": "b2569194816c277343ab2aacc5276a79fe3f0e6e04899976b64caff440b501a1",
+        "page": 15,
+        "listed": "2023-07-07",
+        "posted": "2023-07-07",
+        "values": [
+          {
+            "month": "2023-06",
+            "day": "2023-06-30",
+            "balance": 614833026,
+            "loan": 569559085,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9264,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202306/t20230609_2767074.htm",
+        "retrieved": "2026-12-16T14:30:50.211214+08:00",
+        "sha256": "08cda2caf9261170f76396e7444d4fb1a2350aafe9c634b44074c8af86191375",
+        "page": 16,
+        "listed": "2023-06-09",
+        "posted": "2023-06-09",
+        "values": [
+          {
+            "month": "2023-05",
+            "day": "2023-05-31",
+            "balance": 608612893,
+            "loan": 563110011,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9252,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202305/t20230509_2757561.htm",
+        "retrieved": "2026-12-16T14:30:50.233648+08:00",
+        "sha256": "026ae91177d13c33380c0310be04ac0150f114202f622823fcc7497c54e8c197",
+        "page": 16,
+        "listed": "2023-05-09",
+        "posted": "2023-05-09",
+        "values": [
+          {
+            "month": "2023-04",
+            "day": "2023-04-30",
+            "balance": 603301165,
+            "loan": 555943724,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9215,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202304/t20230407_2752091.htm",
+        "retrieved": "2026-12-16T14:30:50.299734+08:00",
+        "sha256": "b01f420aea636ff37823a78b60e2e45f8b721864b1b44fef52da410ba9d09208",
+        "page": 16,
+        "listed": "2023-04-07",
+        "posted": "2023-04-07",
+        "values": [
+          {
+            "month": "2023-03",
+            "day": "2023-03-31",
+            "balance": 598225980,
+            "loan": 551434264,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9218,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202303/t20230308_2723745.htm",
+        "retrieved": "2026-12-16T14:30:50.832767+08:00",
+        "sha256": "7274f1a7cf49e52ff3da7514a8434878b96630083e1d2bf3474dc2cd7d7fa09a",
+        "page": 17,
+        "listed": "2023-03-08",
+        "posted": "2023-03-08",
+        "values": [
+          {
+            "month": "2023-02",
+            "day": "2023-02-28",
+            "balance": 594785506,
+            "loan": 543446946,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9137,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202302/t20230208_2718214.htm",
+        "retrieved": "2026-12-16T14:30:51.127448+08:00",
+        "sha256": "fe2bbd3c78e5df7f06940774a414f7c448690165d790d380d85ffaab2ade7711",
+        "page": 17,
+        "listed": "2023-02-08",
+        "posted": "2023-02-08",
+        "values": [
+          {
+            "month": "2023-01",
+            "day": "2023-01-31",
+            "balance": 588934004,
+            "loan": 541245851,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9190,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202301/t20230109_2713781.htm",
+        "retrieved": "2026-12-16T14:30:51.120465+08:00",
+        "sha256": "0b014aac77f852a0ceb03c06ace376e9c7278e6aceff7bcfb9a3921bf5634d01",
+        "page": 17,
+        "listed": "2023-01-09",
+        "posted": "2023-01-09",
+        "values": [
+          {
+            "month": "2022-12",
+            "day": "2022-12-31",
+            "balance": 583862493,
+            "loan": 537324329,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9203,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202212/t20221205_2707576.htm",
+        "retrieved": "2026-12-16T14:30:51.217425+08:00",
+        "sha256": "f4efe0e4a355efb715a8832f101cf60d56d53e7f3a9e86495a5eb997b55db7f4",
+        "page": 17,
+        "listed": "2022-12-05",
+        "posted": "2022-12-05",
+        "values": [
+          {
+            "month": "2022-11",
+            "day": "2022-11-30",
+            "balance": 578112108,
+            "loan": 532792744,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9216,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202211/t20221110_2701098.htm",
+        "retrieved": "2026-12-16T14:30:51.658714+08:00",
+        "sha256": "84264a2b374872f2230493656eb14ee80c5f154d67213eef2fd47d0b28e9371b",
+        "page": 18,
+        "listed": "2022-11-10",
+        "posted": "2022-11-10",
+        "values": [
+          {
+            "month": "2022-10",
+            "day": "2022-10-31",
+            "balance": 573093198,
+            "loan": 530475248,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9256,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202210/t20221014_2694138.htm",
+        "retrieved": "2026-12-16T14:30:52.023926+08:00",
+        "sha256": "e2443038997aa553895dc3de37f2c8639b7230bd082d3f7b5dacd70043eadbb3",
+        "page": 18,
+        "listed": "2022-10-14",
+        "posted": "2022-10-14",
+        "values": [
+          {
+            "month": "2022-09",
+            "day": "2022-09-30",
+            "balance": 566949307,
+            "loan": 532153970,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9386,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202209/t20220907_2685893.htm",
+        "retrieved": "2026-12-16T14:30:52.023402+08:00",
+        "sha256": "dc8d215d927768470dc0fb6b6c71c31b0c436f0ae4e5d681f0651818f369c751",
+        "page": 19,
+        "listed": "2022-09-07",
+        "posted": "2022-09-07",
+        "values": [
+          {
+            "month": "2022-08",
+            "day": "2022-08-31",
+            "balance": 561109027,
+            "loan": 525484891,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9365,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202208/t20220804_2679377.htm",
+        "retrieved": "2026-12-16T14:30:52.081873+08:00",
+        "sha256": "e13fc8bfded989d0cd46f5b6a19ad606238130ad8adde502e57566a946a3d7e7",
+        "page": 19,
+        "listed": "2022-08-04",
+        "posted": "2022-08-04",
+        "values": [
+          {
+            "month": "2022-07",
+            "day": "2022-07-31",
+            "balance": 554925429,
+            "loan": 524596875,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9453,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202207/t20220718_2674938.htm",
+        "retrieved": "2026-12-16T14:30:52.468891+08:00",
+        "sha256": "b94ccdcb829cc062d74e0bb7e7881427a8d65338b60bed41491ab8bdfe23701b",
+        "page": 19,
+        "listed": "2022-07-18",
+        "posted": "2022-07-18",
+        "values": [
+          {
+            "month": "2022-06",
+            "day": "2022-06-30",
+            "balance": 542447568,
+            "loan": 521182753,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9608,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202206/t20220607_2665756.htm",
+        "retrieved": "2026-12-16T14:30:52.891076+08:00",
+        "sha256": "fbcd0ebb0dc00eb7be3d535628ca8255d8c38e08bbb46417735b26883d7cfb27",
+        "page": 20,
+        "listed": "2022-06-07",
+        "posted": "2022-06-07",
+        "values": [
+          {
+            "month": "2022-05",
+            "day": "2022-05-31",
+            "balance": 537332205,
+            "loan": 516042968,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9604,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202205/t20220510_2660205.htm",
+        "retrieved": "2026-12-16T14:30:52.933686+08:00",
+        "sha256": "379c550fdd57cb1294f6063fb7abb53ea5ab706556136bd06d4f093630695463",
+        "page": 20,
+        "listed": "2022-05-10",
+        "posted": "2022-05-10",
+        "values": [
+          {
+            "month": "2022-04",
+            "day": "2022-04-30",
+            "balance": 532588500,
+            "loan": 513777446,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9647,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202204/t20220408_2653226.htm",
+        "retrieved": "2026-12-16T14:30:52.978716+08:00",
+        "sha256": "7a07b97454544a9e6d250c5e27df147199911f956a2aa12d9e897282d0b808f4",
+        "page": 21,
+        "listed": "2022-04-08",
+        "posted": "2022-04-08",
+        "values": [
+          {
+            "month": "2022-03",
+            "day": "2022-03-31",
+            "balance": 526881451,
+            "loan": 506510167,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9613,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202203/t20220309_2633814.htm",
+        "retrieved": "2026-12-16T14:30:53.330538+08:00",
+        "sha256": "21611bebee38a0bd7d310a41949bd514da5240a937098a96044b77a5188539dd",
+        "page": 21,
+        "listed": "2022-03-09",
+        "posted": "2022-03-09",
+        "values": [
+          {
+            "month": "2022-02",
+            "day": "2022-02-28",
+            "balance": 521546537,
+            "loan": 500962357,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9605,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202202/t20220217_2626495.htm",
+        "retrieved": "2026-12-16T14:30:53.813287+08:00",
+        "sha256": "5c5ff4b918ee268cb446906f715c657ce2d6e77a9a8e78afbad5ccc95669d767",
+        "page": 22,
+        "listed": "2022-02-17",
+        "posted": "2022-02-17",
+        "values": [
+          {
+            "month": "2022-01",
+            "day": "2022-01-31",
+            "balance": 514985217,
+            "loan": 496893100,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9649,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202201/t20220107_2615815.htm",
+        "retrieved": "2026-12-16T14:30:53.878906+08:00",
+        "sha256": "c1ba5686d39bfcd66248922243d718c58cafd2b6b743a5d4b44a2ef3d1e7f7c7",
+        "page": 22,
+        "listed": "2022-01-07",
+        "posted": "2022-01-07",
+        "values": [
+          {
+            "month": "2021-12",
+            "day": "2021-12-31",
+            "balance": 511644019,
+            "loan": 483846750,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9457,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202112/t20211203_2605192.htm",
+        "retrieved": "2026-12-16T14:30:53.935023+08:00",
+        "sha256": "1c6c407ba3ff37c7843226dc55e65904a2e445ddaeee190653ef425f6c0892e2",
+        "page": 23,
+        "listed": "2021-12-02",
+        "posted": "2021-12-03",
+        "values": [
+          {
+            "month": "2021-11",
+            "day": "2021-11-30",
+            "balance": 507342114,
+            "loan": 478480095,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9431,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202111/t20211104_2596274.htm",
+        "retrieved": "2026-12-16T14:30:54.254779+08:00",
+        "sha256": "cb06d6bb3d6a644d2a78a7a8affcbd615d1152170924c1c60e06ec8863066db1",
+        "page": 23,
+        "listed": "2021-11-03",
+        "posted": "2021-11-04",
+        "values": [
+          {
+            "month": "2021-10",
+            "day": "2021-10-31",
+            "balance": 502150345,
+            "loan": 472696967,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9413,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202110/t20211012_2590096.htm",
+        "retrieved": "2026-12-16T14:30:54.760047+08:00",
+        "sha256": "11c5d814f085ae906ba0a93e68c25ebb1bee1a4e2831e9590ce5bb3dbba35667",
+        "page": 23,
+        "listed": "2021-10-11",
+        "posted": "2021-10-12",
+        "values": [
+          {
+            "month": "2021-09",
+            "day": "2021-09-30",
+            "balance": 495862483,
+            "loan": 468146190,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9441,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202109/t20210906_2580976.htm",
+        "retrieved": "2026-12-16T14:30:54.832870+08:00",
+        "sha256": "9f0ea25624f1b00464d1a31a234352ad6332914433a7d6d21e8999053d4a4e8c",
+        "page": 24,
+        "listed": "2021-09-06",
+        "posted": "2021-09-06",
+        "values": [
+          {
+            "month": "2021-08",
+            "day": "2021-08-31",
+            "balance": 488580434,
+            "loan": 459188176,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9398,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202108/t20210830_2579436.htm",
+        "retrieved": "2026-12-16T14:30:54.888937+08:00",
+        "sha256": "be4c7c095c1ce191cd9c17a35210b2d5411681af3c966b4ad4ba2c5959024874",
+        "page": 24,
+        "listed": "2021-08-30",
+        "posted": "2021-08-30",
+        "values": [
+          {
+            "month": "2021-07",
+            "day": "2021-07-31",
+            "balance": 483011290,
+            "loan": 456707894,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9455,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202107/t20210709_2565464.htm",
+        "retrieved": "2026-12-16T14:30:55.152890+08:00",
+        "sha256": "23d445eee35c8df86afbd2b7dfa465fc241ceda0721e4fd8ad333d91d698a5ca",
+        "page": 25,
+        "listed": "2021-07-09",
+        "posted": "2021-07-09",
+        "values": [
+          {
+            "month": "2021-06",
+            "day": "2021-06-30",
+            "balance": 471988668,
+            "loan": 453184071,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9602,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202106/t20210603_2555612.htm",
+        "retrieved": "2026-12-16T14:30:55.665929+08:00",
+        "sha256": "c9a389fe14cd0545111a8e5eff2e3522dfe22740716aa8f607f83f9281aa79a4",
+        "page": 25,
+        "listed": "2021-06-03",
+        "posted": "2021-06-03",
+        "values": [
+          {
+            "month": "2021-05",
+            "day": "2021-05-31",
+            "balance": 467821149,
+            "loan": 449922332,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9617,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202105/t20210513_2543675.htm",
+        "retrieved": "2026-12-16T14:30:55.751256+08:00",
+        "sha256": "7e8f62ce7c5efe1bbb7c8a3059187c0f6d6aead62b7ec2abdf22b873025156a2",
+        "page": 25,
+        "listed": "2021-05-13",
+        "posted": "2021-05-13",
+        "values": [
+          {
+            "month": "2021-04",
+            "day": "2021-04-30",
+            "balance": 463790495,
+            "loan": 446959423,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9637,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202104/t20210408_2531426.htm",
+        "retrieved": "2026-12-16T14:30:55.798584+08:00",
+        "sha256": "0e892ffefa0563c5f514d2fea5d16144906271bdc92c0ba272cf71753f57c0d2",
+        "page": 25,
+        "listed": "2021-04-08",
+        "posted": "2021-04-08",
+        "values": [
+          {
+            "month": "2021-03",
+            "day": "2021-03-31",
+            "balance": 461275735,
+            "loan": 444220760,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9630,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202103/t20210309_2523366.htm",
+        "retrieved": "2026-12-16T14:30:56.099482+08:00",
+        "sha256": "ee5dd3209345622c3de35ee0032e2eaebd638bec30109dc2e1d8f09e2514aa16",
+        "page": 26,
+        "listed": "2021-03-09",
+        "posted": "2021-03-09",
+        "values": [
+          {
+            "month": "2021-02",
+            "day": "2021-02-28",
+            "balance": 459030937,
+            "loan": 441799395,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9625,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202102/t20210203_2517498.htm",
+        "retrieved": "2026-12-16T14:30:56.518305+08:00",
+        "sha256": "349ea95b0b0dd48aa3422b04462d3eed15bd2584dbd82405ad780943a14e495a",
+        "page": 26,
+        "listed": "2021-02-03",
+        "posted": "2021-02-03",
+        "values": [
+          {
+            "month": "2021-01",
+            "day": "2021-01-31",
+            "balance": 454635707,
+            "loan": 438660648,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9649,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202101/t20210108_2511825.htm",
+        "retrieved": "2026-12-16T14:30:56.654909+08:00",
+        "sha256": "94e42509d44e030b227ce2ae2fcfdb839d35193d1186f8de0e295680a9e63b88",
+        "page": 26,
+        "listed": "2021-01-08",
+        "posted": "2021-01-08",
+        "values": [
+          {
+            "month": "2020-12",
+            "day": "2020-12-31",
+            "balance": 453495109,
+            "loan": 429453419,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9470,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202012/t20201209_2504510.htm",
+        "retrieved": "2026-12-16T14:30:56.736444+08:00",
+        "sha256": "eeea13e5c7727716dc80b310600f0a100ee62753598ff4e21cb50c582b03fa60",
+        "page": 27,
+        "listed": "2020-12-09",
+        "posted": "2020-12-09",
+        "values": [
+          {
+            "month": "2020-11",
+            "day": "2020-11-30",
+            "balance": 450918276,
+            "loan": 425620754,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9439,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202011/t20201110_2494141.htm",
+        "retrieved": "2026-12-16T14:30:56.972889+08:00",
+        "sha256": "5a71dbef411e57d09237084e5adca0c893da9a7b75417b5607bb30605a28f8db",
+        "page": 27,
+        "listed": "2020-11-10",
+        "posted": "2020-11-10",
+        "values": [
+          {
+            "month": "2020-10",
+            "day": "2020-10-31",
+            "balance": 447212620,
+            "loan": 413716685,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9251,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202010/t20201013_2483636.htm",
+        "retrieved": "2026-12-16T14:30:57.370808+08:00",
+        "sha256": "5c92ae8b52f6b35eebb726d436285d06c6ad71bdabd58fd918932a2d53797e29",
+        "page": 27,
+        "listed": "2020-10-13",
+        "posted": "2020-10-13",
+        "values": [
+          {
+            "month": "2020-09",
+            "day": "2020-09-30",
+            "balance": 443811530,
+            "loan": 409507494,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9227,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202009/t20200911_2477531.htm",
+        "retrieved": "2026-12-16T14:30:57.550254+08:00",
+        "sha256": "f7e065d69790d3fb32e739c2fb57e168bc35b1e4ed28b2bcce1f7684240309ac",
+        "page": 27,
+        "listed": "2020-09-11",
+        "posted": "2020-09-11",
+        "values": [
+          {
+            "month": "2020-08",
+            "day": "2020-08-31",
+            "balance": 440208057,
+            "loan": 408833994,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9287,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202008/t20200812_2470846.htm",
+        "retrieved": "2026-12-16T14:30:57.671343+08:00",
+        "sha256": "e797cf65f18e79aee98f5670656aca7db4c8ab3e5352bf14ec7690f16c00237b",
+        "page": 28,
+        "listed": "2020-08-12",
+        "posted": "2020-08-12",
+        "values": [
+          {
+            "month": "2020-07",
+            "day": "2020-07-31",
+            "balance": 437551741,
+            "loan": 410231108,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9376,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202007/t20200708_2461069.htm",
+        "retrieved": "2026-12-16T14:30:57.851920+08:00",
+        "sha256": "c93cdb21ca0702cd42f220f4126df0e51add7935b57cf2787151ce49349c1561",
+        "page": 28,
+        "listed": "2020-07-08",
+        "posted": "2020-07-08",
+        "values": [
+          {
+            "month": "2020-06",
+            "day": "2020-06-30",
+            "balance": 429976339,
+            "loan": 411854812,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9579,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202006/t20200609_2453467.htm",
+        "retrieved": "2026-12-16T14:30:58.222422+08:00",
+        "sha256": "9a74513fc1d2e48c971005f923d82e117574446e55dcd9a7443774d0936491ca",
+        "page": 28,
+        "listed": "2020-06-09",
+        "posted": "2020-06-09",
+        "values": [
+          {
+            "month": "2020-05",
+            "day": "2020-05-31",
+            "balance": 426097634,
+            "loan": 411926471,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9667,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202005/t20200512_2446212.htm",
+        "retrieved": "2026-12-16T14:30:58.435005+08:00",
+        "sha256": "619d55717cc6bf38b862cf600d0f7aa774d877b4df6bb619618d1950cc9c72d1",
+        "page": 28,
+        "listed": "2020-05-12",
+        "posted": "2020-05-12",
+        "values": [
+          {
+            "month": "2020-04",
+            "day": "2020-04-30",
+            "balance": 421659833,
+            "loan": 406256199,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9635,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202004/t20200408_2437437.htm",
+        "retrieved": "2026-12-16T14:30:58.548783+08:00",
+        "sha256": "a2d71fbb5561caddf73f4f6e651532ce3995e2c04c453b9912fc06e61e253afb",
+        "page": 29,
+        "listed": "2020-04-08",
+        "posted": "2020-04-08",
+        "values": [
+          {
+            "month": "2020-03",
+            "day": "2020-03-31",
+            "balance": 419661482,
+            "loan": 397489908,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9472,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202003/t20200310_2427536.htm",
+        "retrieved": "2026-12-16T14:30:58.760593+08:00",
+        "sha256": "fbdbbeaba2d2148e72bfcb822a6a5a5a6388d12fc95e9bbfb5103c93b1378dc1",
+        "page": 29,
+        "listed": "2020-03-10",
+        "posted": "2020-03-10",
+        "values": [
+          {
+            "month": "2020-02",
+            "day": "2020-02-29",
+            "balance": 414280802,
+            "loan": 387745000,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9359,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202002/t20200212_2421342.htm",
+        "retrieved": "2026-12-16T14:30:59.155540+08:00",
+        "sha256": "ad1fb4d95c6735a0de642707deb146c5ab78d33be14566341b8d082ee221d8ac",
+        "page": 29,
+        "listed": "2020-02-12",
+        "posted": "2020-02-12",
+        "values": [
+          {
+            "month": "2020-01",
+            "day": "2020-01-31",
+            "balance": 406557153,
+            "loan": 381044892,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9372,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/202001/t20200110_2415456.htm",
+        "retrieved": "2026-12-16T14:30:59.446512+08:00",
+        "sha256": "bcae0bfb255f42bff14dcf42703ffe6998c7bad403559ba78470bd8c936925cb",
+        "page": 29,
+        "listed": "2020-01-10",
+        "posted": "2020-01-10",
+        "values": [
+          {
+            "month": "2019-12",
+            "day": "2019-12-30",
+            "balance": 405019735,
+            "loan": 373024798,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9210,
+            "matches": true,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201912/t20191206_2406223.htm",
+        "retrieved": "2026-12-16T14:30:59.528845+08:00",
+        "sha256": "681797d35fbd88c7b56ba3d4e64694ef5d8a0ed6f4916a8354929f07763ebae3",
+        "page": 30,
+        "listed": "2019-12-06",
+        "posted": "2019-12-06",
+        "values": [
+          {
+            "month": "2019-11",
+            "day": "2019-11-30",
+            "balance": 401829056,
+            "loan": 367895548,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9156,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201911/t20191111_2398277.htm",
+        "retrieved": "2026-12-16T14:30:59.709242+08:00",
+        "sha256": "786ad62107a3872ffe697f1b8c04bd45d400b63c0008f184a9d9ee42a18d98b4",
+        "page": 30,
+        "listed": "2019-11-11",
+        "posted": "2019-11-11",
+        "values": [
+          {
+            "month": "2019-10",
+            "day": "2019-10-31",
+            "balance": 396685013,
+            "loan": 366516734,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9239,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201910/t20191012_2366611.htm",
+        "retrieved": "2026-12-16T14:31:00.023035+08:00",
+        "sha256": "7e1424575577b89d857a6f28f7da7f4d38068508f5afac25d512d5d6afbbf780",
+        "page": 30,
+        "listed": "2019-10-12",
+        "posted": "2019-10-12",
+        "values": [
+          {
+            "month": "2019-09",
+            "day": "2019-09-30",
+            "balance": 392247828,
+            "loan": 367964761,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9381,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201909/t20190906_2332333.htm",
+        "retrieved": "2026-12-16T14:31:00.384060+08:00",
+        "sha256": "4747cd820d3be661f7e3467c932fca3093d5ded193892c6683741ab2cda3e17b",
+        "page": 30,
+        "listed": "2019-09-06",
+        "posted": "2019-09-06",
+        "values": [
+          {
+            "month": "2019-08",
+            "day": "2019-08-31",
+            "balance": 386106429,
+            "loan": 367591405,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9520,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201908/t20190808_2324103.htm",
+        "retrieved": "2026-12-16T14:31:00.422988+08:00",
+        "sha256": "c81638277fc91c90797483f09854386495a9d6c9685d3e37fd7cebd0a0f944f3",
+        "page": 31,
+        "listed": "2019-08-08",
+        "posted": "2019-08-08",
+        "values": [
+          {
+            "month": "2019-07",
+            "day": "2019-07-31",
+            "balance": 380189865,
+            "loan": 362733744,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9541,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201907/t20190710_2314777.htm",
+        "retrieved": "2026-12-16T14:31:00.558569+08:00",
+        "sha256": "0bb81cc8400e09518492eeb8d8b5adfc2470ca2459bdd096d6a6b6106b33af59",
+        "page": 31,
+        "listed": "2019-07-10",
+        "posted": "2019-07-10",
+        "values": [
+          {
+            "month": "2019-06",
+            "day": "2019-06-30",
+            "balance": 371597466,
+            "loan": 358825278,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9656,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201906/t20190611_2292582.htm",
+        "retrieved": "2026-12-16T14:31:00.901341+08:00",
+        "sha256": "18fb5b78254a7483847c8bf903eba5373061c59f032937e5cefa201928cddcb6",
+        "page": 32,
+        "listed": "2019-06-11",
+        "posted": "2019-06-11",
+        "values": [
+          {
+            "month": "2019-05",
+            "day": "2019-05-31",
+            "balance": 367690636,
+            "loan": 357323294,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9718,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201905/t20190522_2262730.htm",
+        "retrieved": "2026-12-16T14:31:01.311631+08:00",
+        "sha256": "53e10d05bd2e8ce204f25742a6a95b518bffa506e8d28920ad7735e8310e8c60",
+        "page": 32,
+        "listed": "2019-05-22",
+        "posted": "2019-05-22",
+        "values": [
+          {
+            "month": "2019-04",
+            "day": "2019-04-30",
+            "balance": 364388283,
+            "loan": 354844389,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9738,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201904/t20190404_2242061.htm",
+        "retrieved": "2026-12-16T14:31:01.374745+08:00",
+        "sha256": "d339c3de71c75b6169cce432a938765a1235fb1bce6e5ac24ccac82d6b91e5a3",
+        "page": 32,
+        "listed": "2019-04-04",
+        "posted": "2019-04-04",
+        "values": [
+          {
+            "month": "2019-03",
+            "day": "2019-03-31",
+            "balance": 363583721,
+            "loan": 347285383,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9552,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201902/t20190219_2224905.htm",
+        "retrieved": "2026-12-16T14:31:01.381284+08:00",
+        "sha256": "05fc0d70ed9a934495ef2b6923dd0b3820fc2b600ae42e2ce44097e9b4840c75",
+        "page": 32,
+        "listed": "2019-02-19",
+        "posted": "2019-02-19",
+        "values": [
+          {
+            "month": "2019-01",
+            "day": "2019-01-31",
+            "balance": 355380607,
+            "loan": 328976425,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9257,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201901/t20190114_2224902.htm",
+        "retrieved": "2026-12-16T14:31:01.753277+08:00",
+        "sha256": "a7eeb3365631e8d2fc9fd3cffaad0d5e50b91e87cef1941677b30c6048db960f",
+        "page": 33,
+        "listed": "2019-01-14",
+        "posted": "2019-01-14",
+        "values": [
+          {
+            "month": "2018-12",
+            "day": "2018-12-31",
+            "balance": 354000516,
+            "loan": 321421608,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9080,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201812/t20181210_2224900.htm",
+        "retrieved": "2026-12-16T14:31:02.214955+08:00",
+        "sha256": "8240e0072b9bca80c6d7fd6680e23cdd37a989248fefbae1a38fa8fdadb71edb",
+        "page": 33,
+        "listed": "2018-12-10",
+        "posted": "2018-12-10",
+        "values": [
+          {
+            "month": "2018-11",
+            "day": "2018-11-30",
+            "balance": 349499410,
+            "loan": 315081335,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9015,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201811/t20181114_2224897.htm",
+        "retrieved": "2026-12-16T14:31:02.263029+08:00",
+        "sha256": "9dbe5253229db7161bf9e22703b0c2f102b96ed68df15897f499437db8e8518e",
+        "page": 33,
+        "listed": "2018-11-14",
+        "posted": "2018-11-14",
+        "values": [
+          {
+            "month": "2018-10",
+            "day": "2018-10-31",
+            "balance": 344525555,
+            "loan": 308289815,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8948,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201810/t20181017_2224894.htm",
+        "retrieved": "2026-12-16T14:31:02.237596+08:00",
+        "sha256": "a4dc64448cb04cb68a45055ea3843fb3dbcc0c9ff27c5eaaf7c589b47da8c8bb",
+        "page": 33,
+        "listed": "2018-10-17",
+        "posted": "2018-10-17",
+        "values": [
+          {
+            "month": "2018-09",
+            "day": "2018-09-30",
+            "balance": 340636273,
+            "loan": 304709298,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8945,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201809/t20180910_2224888.htm",
+        "retrieved": "2026-12-16T14:31:02.595807+08:00",
+        "sha256": "fcd12f6497fad188fc6709e32656961bfafd51e9c699fc4b9f81128e5a8068c4",
+        "page": 34,
+        "listed": "2018-09-10",
+        "posted": "2018-09-10",
+        "values": [
+          {
+            "month": "2018-08",
+            "day": "2018-08-31",
+            "balance": 336149407,
+            "loan": 298574617,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8882,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201808/t20180809_2224886.htm",
+        "retrieved": "2026-12-16T14:31:03.157751+08:00",
+        "sha256": "564bf1a73cbad6f087ce9a2d39b712a50ad26a94e2cccb8f435b0f779c523542",
+        "page": 34,
+        "listed": "2018-08-09",
+        "posted": "2018-08-09",
+        "values": [
+          {
+            "month": "2018-07",
+            "day": "2018-07-31",
+            "balance": 331621580,
+            "loan": 290648673,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8764,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201807/t20180709_2224885.htm",
+        "retrieved": "2026-12-16T14:31:03.176157+08:00",
+        "sha256": "c67e6641b9f39f7c1db05304b18b48a72607a297e7f974a41b6c720b53a02757",
+        "page": 34,
+        "listed": "2018-07-09",
+        "posted": "2018-07-09",
+        "values": [
+          {
+            "month": "2018-06",
+            "day": "2018-06-30",
+            "balance": 323889741,
+            "loan": 284595743,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8787,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201806/t20180608_2224882.htm",
+        "retrieved": "2026-12-16T14:31:03.195988+08:00",
+        "sha256": "7f312b429481cef1faae32ed98ec2048f95ff722f989924bc376cd9693535809",
+        "page": 35,
+        "listed": "2018-06-08",
+        "posted": "2018-06-08",
+        "values": [
+          {
+            "month": "2018-05",
+            "day": "2018-05-31",
+            "balance": 322022277,
+            "loan": 282271398,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8766,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201805/t20180516_2224880.htm",
+        "retrieved": "2026-12-16T14:31:03.459609+08:00",
+        "sha256": "0d4ccea0a03632b712455d7196ea9cfdb5730eeb65fe1adfcdc8b69d735cd44a",
+        "page": 35,
+        "listed": "2018-05-16",
+        "posted": "2018-05-16",
+        "values": [
+          {
+            "month": "2018-04",
+            "day": "2018-04-30",
+            "balance": 318163957,
+            "loan": 279283289,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8778,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201804/t20180412_2224878.htm",
+        "retrieved": "2026-12-16T14:31:04.042382+08:00",
+        "sha256": "86c5e346a9b3d4096c2cbf3136752aa624b3a06200857804566b2b4dda668cc0",
+        "page": 35,
+        "listed": "2018-04-12",
+        "posted": "2018-04-12",
+        "values": [
+          {
+            "month": "2018-03",
+            "day": "2018-03-31",
+            "balance": 316665284,
+            "loan": 277448281,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8762,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201804/t20180412_2224877.htm",
+        "retrieved": "2026-12-16T14:31:04.084766+08:00",
+        "sha256": "fecbb6738a7875b420b4ea999902a0ce9e9899484cec0f996b314e942f658a1a",
+        "page": 35,
+        "listed": "2018-03-12",
+        "posted": "2018-04-12",
+        "values": [
+          {
+            "month": "2018-02",
+            "day": "2018-02-28",
+            "balance": 314185823,
+            "loan": 276391008,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8797,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201805/t20180504_2224873.htm",
+        "retrieved": "2026-12-16T14:31:04.135471+08:00",
+        "sha256": "b6c7be3caf429fc011b1ed4ed6035b7876d5c7b5e13898105c1e523bf3237240",
+        "page": 35,
+        "listed": "2018-02-12",
+        "posted": "2018-05-04",
+        "values": [
+          {
+            "month": "2018-01",
+            "day": "2018-01-31",
+            "balance": 309625350,
+            "loan": 276172985,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8920,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201801/t20180109_2224870.htm",
+        "retrieved": "2026-12-16T14:31:04.298227+08:00",
+        "sha256": "c7056fc324102f023a577caeed81c3aa53e0b0f595f7e9629feb79b40359cdde",
+        "page": 36,
+        "listed": "2018-01-09",
+        "posted": "2018-01-09",
+        "values": [
+          {
+            "month": "2017-12",
+            "day": "2017-12-31",
+            "balance": 306359752,
+            "loan": 275298627,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8986,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201712/t20171215_2224868.htm",
+        "retrieved": "2026-12-16T14:31:04.926777+08:00",
+        "sha256": "c0a9dd9e5c8eaf6616348e687286a818a3b2e07876302a337af860de8673fc00",
+        "page": 36,
+        "listed": "2017-12-14",
+        "posted": "2017-12-15",
+        "values": [
+          {
+            "month": "2017-11",
+            "day": "2017-11-30",
+            "balance": 301918707,
+            "loan": 274447165,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9090,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201711/t20171106_2224863.htm",
+        "retrieved": "2026-12-16T14:31:04.973378+08:00",
+        "sha256": "3922eeee4293a503c38e851817fc1ac68d20c47d783c5e7fa03da6795bd4b451",
+        "page": 36,
+        "listed": "2017-11-06",
+        "posted": "2017-11-06",
+        "values": [
+          {
+            "month": "2017-10",
+            "day": "2017-10-31",
+            "balance": 297610217,
+            "loan": 272587748,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9159,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201710/t20171011_2224857.htm",
+        "retrieved": "2026-12-16T14:31:05.011486+08:00",
+        "sha256": "7d59217b2508c2811a18be577c15e44401176a0572326da3a13a21c26be2483c",
+        "page": 37,
+        "listed": "2017-10-10",
+        "posted": "2017-10-11",
+        "values": [
+          {
+            "month": "2017-09",
+            "day": "2017-09-30",
+            "balance": 293806856,
+            "loan": 272789423,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9285,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201709/t20170913_2224855.htm",
+        "retrieved": "2026-12-16T14:31:05.211567+08:00",
+        "sha256": "a86f7756be15af66cf23949c39ceea097a0b076a602925127bd0f33eeb921b22",
+        "page": 37,
+        "listed": "2017-09-13",
+        "posted": "2017-09-13",
+        "values": [
+          {
+            "month": "2017-08",
+            "day": "2017-08-31",
+            "balance": 289538462,
+            "loan": 272401360,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9408,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201708/t20170814_2224849.htm",
+        "retrieved": "2026-12-16T14:31:05.817368+08:00",
+        "sha256": "51aa951efd56e67d9b2bbd406fd44dd9d2918c0335a3d2bef6129e903f73ac0b",
+        "page": 38,
+        "listed": "2017-08-11",
+        "posted": "2017-08-14",
+        "values": [
+          {
+            "month": "2017-07",
+            "day": "2017-07-31",
+            "balance": 285429647,
+            "loan": 272149709,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9535,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201707/t20170710_2224848.htm",
+        "retrieved": "2026-12-16T14:31:05.813097+08:00",
+        "sha256": "ef5cb3c74cd4b682737ef63156460bc09dd0fbd9925f5e437c078b4a4149e111",
+        "page": 38,
+        "listed": "2017-07-10",
+        "posted": "2017-07-10",
+        "values": [
+          {
+            "month": "2017-06",
+            "day": "2017-06-30",
+            "balance": 277766630,
+            "loan": 272492886,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9810,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201706/t20170615_2224844.htm",
+        "retrieved": "2026-12-16T14:31:05.890538+08:00",
+        "sha256": "57418494bcad2389a228a36776aa9be133bcba84483793c55d61a7856ebf6a2f",
+        "page": 38,
+        "listed": "2017-06-15",
+        "posted": "2017-06-15",
+        "values": [
+          {
+            "month": "2017-05",
+            "day": "2017-05-31",
+            "balance": 274414183,
+            "loan": 272965371,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9947,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201705/t20170527_2224843.htm",
+        "retrieved": "2026-12-16T14:31:06.064805+08:00",
+        "sha256": "e578e2fc0cd8a1bb9130b829c4e48f669903af21b4298addddb257a418632425",
+        "page": 39,
+        "listed": "2017-05-27",
+        "posted": "2017-05-27",
+        "values": [
+          {
+            "month": "2017-04",
+            "day": "2017-04-30",
+            "balance": 271914804,
+            "loan": 273935744,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10074,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201705/t20170502_2224838.htm",
+        "retrieved": "2026-12-16T14:31:06.669813+08:00",
+        "sha256": "fb86c74743591762a3095fd5c69f895dbaa375d33bb273203c387090176fba0b",
+        "page": 39,
+        "listed": "2017-05-02",
+        "posted": "2017-05-02",
+        "values": [
+          {
+            "month": "2017-03",
+            "day": "2017-03-31",
+            "balance": 270409365,
+            "loan": 275258373,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10179,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224835.htm",
+        "retrieved": "2026-12-16T14:31:06.723332+08:00",
+        "sha256": "f8a00baf0a506561a7f1d0a48ae4205e6ae2cb3cada587fcd5ec4c3738ba90a9",
+        "page": 39,
+        "listed": "2017-02-08",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2017-01",
+            "day": "2017-01-31",
+            "balance": 265528472,
+            "loan": 320415715,
+            "subsidy": 38637169,
+            "mode": "included",
+            "rate_bp": 12067,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224834.htm",
+        "retrieved": "2026-12-16T14:31:06.776279+08:00",
+        "sha256": "89bd8d1ef7e4e19499ebd623943ebcdeddcfd785ac5896c0fa0d20ab9e86a09b",
+        "page": 39,
+        "listed": "2017-02-03",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-12",
+            "day": "2016-12-31",
+            "balance": 263225085,
+            "loan": 320650203,
+            "subsidy": 37582796,
+            "mode": "included",
+            "rate_bp": 12182,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224831.htm",
+        "retrieved": "2026-12-16T14:31:06.908737+08:00",
+        "sha256": "051f41434137f264b81a6c9b1dee9ba0df2a40c7e6a8e60f773b668e8d238f5f",
+        "page": 40,
+        "listed": "2016-12-09",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-11",
+            "day": "2016-11-30",
+            "balance": 260378724,
+            "loan": 320208316,
+            "subsidy": 36786673,
+            "mode": "included",
+            "rate_bp": 12298,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224829.htm",
+        "retrieved": "2026-12-16T14:31:07.553915+08:00",
+        "sha256": "2b7aed84b3e3ac95d9c22d063522ac10b3465cc80046e23e282ef70bc0797f30",
+        "page": 40,
+        "listed": "2016-11-10",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-10",
+            "day": "2016-10-31",
+            "balance": 257419748,
+            "loan": 317514258,
+            "subsidy": 35668799,
+            "mode": "included",
+            "rate_bp": 12334,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224826.htm",
+        "retrieved": "2026-12-16T14:31:07.620614+08:00",
+        "sha256": "90a5dfc73c276ad54522e4803270658ad5d968df55e8637f5de005d8584f72af",
+        "page": 40,
+        "listed": "2016-10-12",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-09",
+            "day": "2016-09-30",
+            "balance": 254503000,
+            "loan": 317100060,
+            "subsidy": 34966239,
+            "mode": "included",
+            "rate_bp": 12460,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224823.htm",
+        "retrieved": "2026-12-16T14:31:07.662045+08:00",
+        "sha256": "e9a7d29b7a832e794690c24b53b41fed4e61c0487be4aa8166aa75d343524704",
+        "page": 41,
+        "listed": "2016-09-21",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-08",
+            "day": "2016-08-31",
+            "balance": 251828782,
+            "loan": 314192704,
+            "subsidy": 33437083,
+            "mode": "included",
+            "rate_bp": 12476,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224822.htm",
+        "retrieved": "2026-12-16T14:31:07.750499+08:00",
+        "sha256": "093831960fc569bb40a5b08f813e55f8f81fb63f712f1867d5f365923e72c2ad",
+        "page": 41,
+        "listed": "2016-08-31",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-07",
+            "day": "2016-07-31",
+            "balance": 249245163,
+            "loan": 307869842,
+            "subsidy": 30635286,
+            "mode": "included",
+            "rate_bp": 12352,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224818.htm",
+        "retrieved": "2026-12-16T14:31:08.406322+08:00",
+        "sha256": "c4a016f2fa2c17cc8f480dc06bf037e658f8aeb94fe57cc5c58cdf5720087a61",
+        "page": 41,
+        "listed": "2016-07-04",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-06",
+            "day": "2016-06-30",
+            "balance": 244467470,
+            "loan": 295542558,
+            "subsidy": 26937522,
+            "mode": "included",
+            "rate_bp": 12089,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224815.htm",
+        "retrieved": "2026-12-16T14:31:08.503659+08:00",
+        "sha256": "c751dce911fa919ddebb3781f75d239aa32d8fb8e194dd3390dd6c919af818b6",
+        "page": 41,
+        "listed": "2016-06-12",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-05",
+            "day": "2016-05-31",
+            "balance": 243021020,
+            "loan": 284317754,
+            "subsidy": 20648783,
+            "mode": "included",
+            "rate_bp": 11699,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224812.htm",
+        "retrieved": "2026-12-16T14:31:08.559127+08:00",
+        "sha256": "2df42775bb7041c859c5ef46dffa8c9cfc327c7b263af1734befc1abf40674c0",
+        "page": 42,
+        "listed": "2016-04-15",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-03",
+            "day": "2016-03-31",
+            "balance": 242898996,
+            "loan": 262764740,
+            "subsidy": 11017318,
+            "mode": "included",
+            "rate_bp": 10818,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224810.htm",
+        "retrieved": "2026-12-16T14:31:08.581162+08:00",
+        "sha256": "f5049e0f2356d97b4337f85aa87847c20a477d515a5db319e8b4f106ef36a2f5",
+        "page": 42,
+        "listed": "2016-03-11",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-02",
+            "day": "2016-02-29",
+            "balance": 241229500,
+            "loan": 254902109,
+            "subsidy": 8423490,
+            "mode": "included",
+            "rate_bp": 10567,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224809.htm",
+        "retrieved": "2026-12-16T14:31:09.340086+08:00",
+        "sha256": "139f8e2a412c81fda8a61578b7dcfbfd29eeaea4d116dad72844a4b4161c5d23",
+        "page": 42,
+        "listed": "2016-02-29",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2016-01",
+            "day": "2016-01-31",
+            "balance": 238095489,
+            "loan": 247803534,
+            "subsidy": 7278673,
+            "mode": "included",
+            "rate_bp": 10408,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224806.htm",
+        "retrieved": "2026-12-16T14:31:09.453910+08:00",
+        "sha256": "7bcdaeb1f0f6cb61091939a2d21ff0fad5d84de2edcfb55f070b1dd662995eb1",
+        "page": 42,
+        "listed": "2016-01-18",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-12",
+            "day": "2015-12-31",
+            "balance": 237013157,
+            "loan": 233406198,
+            "subsidy": 7208211,
+            "mode": "separate",
+            "rate_bp": 10152,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224803.htm",
+        "retrieved": "2026-12-16T14:31:09.444523+08:00",
+        "sha256": "0304cf074ffa1963c6c074773287c13ef7314c51fcb596859f88537dfba1d536",
+        "page": 43,
+        "listed": "2015-12-17",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-11",
+            "day": "2015-11-30",
+            "balance": 234294476,
+            "loan": 223222269,
+            "subsidy": 7248323,
+            "mode": "separate",
+            "rate_bp": 9837,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224801.htm",
+        "retrieved": "2026-12-16T14:31:09.495161+08:00",
+        "sha256": "b84ade2aea5f81e7078f195e36850f208dd30977bd70d21ce9329e1a420dc1db",
+        "page": 43,
+        "listed": "2015-11-25",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-10",
+            "day": "2015-10-31",
+            "balance": 232440367,
+            "loan": 217135154,
+            "subsidy": 7255534,
+            "mode": "separate",
+            "rate_bp": 9654,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224797.htm",
+        "retrieved": "2026-12-16T14:31:10.186290+08:00",
+        "sha256": "31ebdeed3c550d1a07f175e27cdf9730b07d0d4a3ca4376b627afb316129d2b1",
+        "page": 43,
+        "listed": "2015-10-15",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-09",
+            "day": "2015-09-30",
+            "balance": 230366512,
+            "loan": 210204797,
+            "subsidy": 7274856,
+            "mode": "separate",
+            "rate_bp": 9441,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224796.htm",
+        "retrieved": "2026-12-16T14:31:10.305792+08:00",
+        "sha256": "a184207008400b16f8326c64861c8e56862618dacfd8ad1b8ba1de755645f5c2",
+        "page": 43,
+        "listed": "2015-09-16",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-08",
+            "day": "2015-08-31",
+            "balance": 228495894,
+            "loan": 199713526,
+            "subsidy": 7277239,
+            "mode": "separate",
+            "rate_bp": 9059,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224795.htm",
+        "retrieved": "2026-12-16T14:31:10.320994+08:00",
+        "sha256": "4b142759602b76e0bc81a0c2462d5018b1b1f961e6eb1127020febcef6beb357",
+        "page": 43,
+        "listed": "2015-08-25",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-07",
+            "day": "2015-07-31",
+            "balance": 225883426,
+            "loan": 192293662,
+            "subsidy": 7279156,
+            "mode": "separate",
+            "rate_bp": 8835,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224794.htm",
+        "retrieved": "2026-12-16T14:31:10.428027+08:00",
+        "sha256": "3f78146365b840c03a460b33e7c8be485a0088b53ed9534ac516cd877eb1d7ca",
+        "page": 43,
+        "listed": "2015-07-21",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-06",
+            "day": "2015-06-30",
+            "balance": 221605707,
+            "loan": 187714952,
+            "subsidy": 7053363,
+            "mode": "separate",
+            "rate_bp": 8789,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224792.htm",
+        "retrieved": "2026-12-16T14:31:11.033911+08:00",
+        "sha256": "3a5523e003d0e64f1d8004d25d6a6e7beee3aa1a3179a12612bfe8424f9bbc48",
+        "page": 44,
+        "listed": "2015-06-15",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-05",
+            "day": "2015-05-31",
+            "balance": 210181037,
+            "loan": 190496272,
+            "subsidy": 5029134,
+            "mode": "separate",
+            "rate_bp": 8880,
+            "matches": false,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224791.htm",
+        "retrieved": "2026-12-16T14:31:11.178963+08:00",
+        "sha256": "709ef02f304c90d6fe809a09978f4fac33e734e618a685f9372f8b1cd43e27b2",
+        "page": 44,
+        "listed": "2015-05-13",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-04",
+            "day": "2015-04-30",
+            "balance": 218194762,
+            "loan": 190974547,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8752,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224789.htm",
+        "retrieved": "2026-12-16T14:31:11.206885+08:00",
+        "sha256": "f81d7e1431a00568cdb723005a77d90b0877afec9f1e29bdec88ee6133c4907d",
+        "page": 44,
+        "listed": "2015-04-09",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-03",
+            "day": "2015-03-31",
+            "balance": 216228634,
+            "loan": 191620741,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8862,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224788.htm",
+        "retrieved": "2026-12-16T14:31:11.278801+08:00",
+        "sha256": "b9e1d56e06b23bf25fcd56d109e51e10993b6ba77f4a9df1eed4e6c3e8e856a2",
+        "page": 44,
+        "listed": "2015-03-13",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-02",
+            "day": "2015-02-28",
+            "balance": 214500660,
+            "loan": 191726527,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 8938,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224787.htm",
+        "retrieved": "2026-12-16T14:31:11.877644+08:00",
+        "sha256": "f38cca41fc3b196d9a43ecfbe0cf4a9dce35feb9b1511259151b32bb5e573091",
+        "page": 44,
+        "listed": "2015-02-10",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2015-01",
+            "day": "2015-01-31",
+            "balance": 211354777,
+            "loan": 191617774,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9066,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224785.htm",
+        "retrieved": "2026-12-16T14:31:12.134668+08:00",
+        "sha256": "75a475d46bdaab302f290408ac3b6955b353aadc19fc5ec4fbcff1530eaaf5ed",
+        "page": 44,
+        "listed": "2015-01-13",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-12",
+            "day": "2014-12-31",
+            "balance": 209096570,
+            "loan": 191948707,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9180,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224783.htm",
+        "retrieved": "2026-12-16T14:31:12.120198+08:00",
+        "sha256": "68fd81d0b5b82dcae222628ba77151079fd0f5e33e757e42d3e08ad36ac502b1",
+        "page": 45,
+        "listed": "2014-12-15",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-11",
+            "day": "2014-11-30",
+            "balance": 207163949,
+            "loan": 191999546,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9268,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224780.htm",
+        "retrieved": "2026-12-16T14:31:12.218844+08:00",
+        "sha256": "84a30ac3144841da7a72af8c8d68c0124d174c04a89a2439195983090fa92200",
+        "page": 45,
+        "listed": "2014-11-11",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-10",
+            "day": "2014-10-31",
+            "balance": 204777848,
+            "loan": 192254214,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9388,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224779.htm",
+        "retrieved": "2026-12-16T14:31:12.741300+08:00",
+        "sha256": "90e66499ed4c9499354d7660ad595a788f0514df8fab5f08de709ac5d1c91d3e",
+        "page": 45,
+        "listed": "2014-10-23",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-09",
+            "day": "2014-09-30",
+            "balance": 201760102,
+            "loan": 191289284,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9481,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224778.htm",
+        "retrieved": "2026-12-16T14:31:13.001586+08:00",
+        "sha256": "ab26391beab15626a559e19460d9702957dc97f1ef7943d8c19b68c4c4ec937e",
+        "page": 45,
+        "listed": "2014-09-22",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-08",
+            "day": "2014-08-31",
+            "balance": 199315129,
+            "loan": 190661462,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9566,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224777.htm",
+        "retrieved": "2026-12-16T14:31:12.993631+08:00",
+        "sha256": "525ef92e10a7c16e3c13bdee9579bc1db841325f0938de09ff83bd218c720dea",
+        "page": 45,
+        "listed": "2014-08-15",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-07",
+            "day": "2014-07-31",
+            "balance": 196294453,
+            "loan": 189669412,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9662,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224776.htm",
+        "retrieved": "2026-12-16T14:31:13.115189+08:00",
+        "sha256": "7b0b46fc54ff1b59d6fe1e067b4e9fc211510cfa8d95745929e467e604452646",
+        "page": 45,
+        "listed": "2014-07-09",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-06",
+            "day": "2014-06-30",
+            "balance": 189759067,
+            "loan": 188306006,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9923,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224775.htm",
+        "retrieved": "2026-12-16T14:31:13.572326+08:00",
+        "sha256": "d1ebe3a28c067ec835f0a89d46f02455a193fe2f9c9a865697a0d855fb040570",
+        "page": 45,
+        "listed": "2014-06-16",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-05",
+            "day": "2014-05-30",
+            "balance": 187313969,
+            "loan": 188039870,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10039,
+            "matches": true,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224774.htm",
+        "retrieved": "2026-12-16T14:31:13.885279+08:00",
+        "sha256": "04af8de8bcc1e4785b540090ab2c9b21378c1597b403aa625786a7c2dcf4f6c1",
+        "page": 45,
+        "listed": "2014-05-14",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-04",
+            "day": "2014-04-30",
+            "balance": 184710900,
+            "loan": 187027982,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10125,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224772.htm",
+        "retrieved": "2026-12-16T14:31:13.902984+08:00",
+        "sha256": "da0e008b1f7242d28961cadc3b63b5615ffff4c500174d9bb619c5856156e790",
+        "page": 46,
+        "listed": "2014-04-10",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-03",
+            "day": "2014-03-31",
+            "balance": 182485294,
+            "loan": 185781181,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10181,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224770.htm",
+        "retrieved": "2026-12-16T14:31:14.008241+08:00",
+        "sha256": "eb103a839a17dfb82507d8bb98a40df5e3654b83f09def1e9168685f62276092",
+        "page": 46,
+        "listed": "2014-03-10",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-02",
+            "day": "2014-02-28",
+            "balance": 180512470,
+            "loan": 184884475,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10242,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224769.htm",
+        "retrieved": "2026-12-16T14:31:14.439154+08:00",
+        "sha256": "3c7b00349e9be15e3b7ed72f6a2bbbbf8803fb30d1f0830708a4b248126094b2",
+        "page": 46,
+        "listed": "2014-02-19",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2014-01",
+            "day": "2014-01-31",
+            "balance": 177593379,
+            "loan": 180439010,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10160,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224767.htm",
+        "retrieved": "2026-12-16T14:31:14.768833+08:00",
+        "sha256": "d76d5270e1714c0fa47c87409a77ff19130ecebaff767034670bf6c477c0ef39",
+        "page": 46,
+        "listed": "2014-01-07",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2013-12",
+            "day": "2013-12-31",
+            "balance": 174931307,
+            "loan": 176670793,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 10099,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224765.htm",
+        "retrieved": "2026-12-16T14:31:14.802455+08:00",
+        "sha256": "dea5983eec53810c5fecaee59673e3dd03b3d7c2d3f95513768caef67c9f0846",
+        "page": 46,
+        "listed": "2013-12-11",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2013-11",
+            "day": "2013-11-30",
+            "balance": 172613308,
+            "loan": 172232494,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9978,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://gjj.xm.gov.cn/zwgk/tzgg/201703/t20170302_2224764.htm",
+        "retrieved": "2026-12-16T14:31:14.910422+08:00",
+        "sha256": "58efab19e9c0848fe6c596780e2e3fe68924c7679312152cc8f3be4f9beb10f0",
+        "page": 46,
+        "listed": "2013-11-19",
+        "posted": "2017-03-02",
+        "values": [
+          {
+            "month": "2013-10",
+            "day": "2013-10-31",
+            "balance": 170922900,
+            "loan": 167333400,
+            "subsidy": 0,
+            "mode": "plain",
+            "rate_bp": 9790,
+            "matches": true,
+            "eligible": true
+          }
+        ]
+      }
+    ]
+  },
+  "福州": {
+    "pages": [
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/index.htm",
+        "retrieved": "2026-12-16T14:30:54.943253+08:00",
+        "sha256": "c36b464ca1e3b3abb7c38d2396fe190989b11d2a3a848933f77725eb51a26b12"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202609/t20260921_5374404.htm",
+        "retrieved": "2026-12-16T14:32:04.342120+08:00",
+        "sha256": "e6f95c8c30bb6000252e5de6f534a6b1e402405507e1ee42e537c0284339a175",
+        "page": 0,
+        "listed": "2026-09-21",
+        "posted": "2026-09-21",
+        "values": []
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202606/t20260623_5336992.htm",
+        "retrieved": "2026-12-16T14:32:04.318275+08:00",
+        "sha256": "217cc89185b8a2ce063f48bc8445ca770f9d8dfe1c4c97babe26830e30a66078",
+        "page": 0,
+        "listed": "2026-06-23",
+        "posted": "2026-06-23",
+        "values": []
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202603/t20260325_5300484.htm",
+        "retrieved": "2026-12-16T14:30:55.716714+08:00",
+        "sha256": "1ae45babcc294c0a22cd862409fac9ce6a8bf5ec49d2f995db264e3bf88dc273",
+        "page": 0,
+        "listed": "2026-03-25",
+        "posted": "2026-03-25",
+        "values": [
+          {
+            "month": "2026-01",
+            "rate_bp": 7373,
+            "eligible": true
+          },
+          {
+            "month": "2026-02",
+            "rate_bp": 7296,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202601/t20260104_5266316.htm",
+        "retrieved": "2026-12-16T14:32:04.387353+08:00",
+        "sha256": "71db51f9b4e3247e8a8d80058dc7ec3a9b026741f8d59a43265302d3d533dcd2",
+        "page": 0,
+        "listed": "2026-01-04",
+        "posted": "2026-01-04",
+        "values": [
+          {
+            "month": "2025-10",
+            "rate_bp": 7539,
+            "eligible": true
+          },
+          {
+            "month": "2025-11",
+            "rate_bp": 7476,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202510/t20251017_5219510.htm",
+        "retrieved": "2026-12-16T14:32:04.368474+08:00",
+        "sha256": "26a38e2f322f3808ae5f921a619af113397114c0e0f067f7d9576775df1f6dde",
+        "page": 0,
+        "listed": "2025-10-17",
+        "posted": "2025-10-17",
+        "values": [
+          {
+            "month": "2025-07",
+            "rate_bp": 7722,
+            "eligible": true
+          },
+          {
+            "month": "2025-08",
+            "rate_bp": 7670,
+            "eligible": true
+          },
+          {
+            "month": "2025-09",
+            "rate_bp": 7612,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202507/t20250710_5045789.htm",
+        "retrieved": "2026-12-16T14:32:04.998576+08:00",
+        "sha256": "26ed7341dbf49eb1f3889cc32d3775c90ef144ab424a599eeaf87257ef4ff8c8",
+        "page": 0,
+        "listed": "2025-07-10",
+        "posted": "2025-07-10",
+        "values": [
+          {
+            "month": "2025-04",
+            "rate_bp": 8004,
+            "eligible": true
+          },
+          {
+            "month": "2025-05",
+            "rate_bp": 7941,
+            "eligible": true
+          },
+          {
+            "month": "2025-06",
+            "rate_bp": 7876,
+            "eligible": true
+          }
+        ]
+      },
+      {
+        "url": "https://zfgjj.fuzhou.gov.cn/zwgk/zjxx/202503/t20250327_4996002.htm",
+        "retrieved": "2026-12-16T14:32:05.011176+08:00",
+        "sha256": "fa111eb5f87929d0019e50a3d1caeec161a2614ce57b3ade814dcd232c3179c8",
+        "page": 0,
+        "listed": "2025-03-27",
+        "posted": "2025-03-27",
+        "values": [
+          {
+            "month": "2025-01",
+            "rate_bp": 8197,
+            "eligible": true
+          },
+          {
+            "month": "2025-02",
+            "rate_bp": 8087,
+            "eligible": true
+          }
+        ]
+      }
+    ]
+  }
+}

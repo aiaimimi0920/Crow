@@ -1,0 +1,282 @@
+{
+  "terms_years": [
+    1,
+    3,
+    5
+  ],
+  "indexes": [
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/index.html",
+      "retrieved": "2026-12-16T06:42:39+08:00",
+      "sha256": "65d2805a79169f534cc9e52431458725d2b9b387ea37017654c9cdf081140c60"
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/index_1.html",
+      "retrieved": "2026-12-16T06:42:39+08:00",
+      "sha256": "e1c4f00e11414da6474c8119b9acdad68f6694dd8c87b6edf15200d113fb4580"
+    }
+  ],
+  "next_first": "2008-12-23",
+  "records": [
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201010/t20101020_1170160.html",
+      "retrieved": "2026-12-16T06:42:46+08:00",
+      "sha256": "57289ce146c7525d06444fa1f1b88d60900d670282fb8a5ce8c117e43bf80130",
+      "table_day": "2010-10-20",
+      "posted": "2010-10-20",
+      "public_by": "2010-10-20",
+      "bp": [
+        250,
+        385,
+        420
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201012/t20101225_1247523.html",
+      "retrieved": "2026-12-16T06:42:46+08:00",
+      "sha256": "9874416b0b65c08600e1d67a0ef5a84d44b80b765c4542f0eaa85d5a4c446ece",
+      "table_day": "2010-12-26",
+      "posted": "2010-12-26",
+      "public_by": "2010-12-26",
+      "bp": [
+        275,
+        415,
+        455
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201102/t20110208_1291781.html",
+      "retrieved": "2026-12-16T06:42:45+08:00",
+      "sha256": "b02a3cfb8f1aaa553ea361dc4c6e49e30ef60ec479ec6c17b5c71024db91e4ed",
+      "table_day": "2011-02-09",
+      "posted": "2011-02-09",
+      "public_by": "2011-02-09",
+      "bp": [
+        300,
+        450,
+        500
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201104/t20110405_1347155.html",
+      "retrieved": "2026-12-16T06:42:45+08:00",
+      "sha256": "4d21aec9a8d410bbcd9ca06274f95761da3a2fbee9f75f26b4335e398870d704",
+      "table_day": "2011-04-06",
+      "posted": "2011-04-06",
+      "public_by": "2011-04-06",
+      "bp": [
+        325,
+        475,
+        525
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201107/t20110706_1444098.html",
+      "retrieved": "2026-12-16T06:42:45+08:00",
+      "sha256": "77ca38a462802a5467c71c3602f72072a98be1a56b91b5af81d74a851d181d70",
+      "table_day": "2011-07-07",
+      "posted": "2011-07-07",
+      "public_by": "2011-07-07",
+      "bp": [
+        350,
+        500,
+        550
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201206/t20120608_1846662.html",
+      "retrieved": "2026-12-16T06:42:45+08:00",
+      "sha256": "e66bf0491db29e643f24dd3b8d9466b4a2cb427544ec211a1ff20a0a7ee24828",
+      "table_day": "2012-06-08",
+      "posted": "2012-06-08",
+      "public_by": "2012-06-08",
+      "bp": [
+        350,
+        465,
+        510
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201207/t20120705_1887040.html",
+      "retrieved": "2026-12-16T06:42:44+08:00",
+      "sha256": "4e37fe7b01d17b3a275e6bbf75a692ecadadcec0cd91af9e764d04d5035ab6c8",
+      "table_day": "2012-07-06",
+      "posted": "2012-07-06",
+      "public_by": "2012-07-06",
+      "bp": [
+        325,
+        425,
+        475
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201411/t20141121_4184474.html",
+      "retrieved": "2026-12-16T06:42:44+08:00",
+      "sha256": "8ee05b29b624c74dda869a8328f2a3d1be0b6997c3501d82ae04debff803a656",
+      "table_day": "2014-11-22",
+      "posted": "2014-11-22",
+      "public_by": "2014-11-22",
+      "bp": [
+        300,
+        400,
+        425
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201502/t20150228_4678960.html",
+      "retrieved": "2026-12-16T06:42:43+08:00",
+      "sha256": "d1534b4f101e967c37827e2e54afb8f97d949e7b495290185cfe45ef4f50f93a",
+      "table_day": "2015-03-01",
+      "posted": "2015-03-01",
+      "public_by": "2015-03-01",
+      "bp": [
+        275,
+        375,
+        400
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201505/t20150510_5002198.html",
+      "retrieved": "2026-12-16T06:42:43+08:00",
+      "sha256": "c069468b66fcfc14adf06d3da941d94441f440940c3e5e990bed8cff78b5f59f",
+      "table_day": "2015-05-11",
+      "posted": "2015-05-11",
+      "public_by": "2015-05-11",
+      "bp": [
+        250,
+        350,
+        375
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201506/t20150627_5216867.html",
+      "retrieved": "2026-12-16T06:42:43+08:00",
+      "sha256": "feff38a2dbc503f94e896dc9e7223dd8f2a9f0903a05fe67144813a1c01eab7f",
+      "table_day": "2015-06-28",
+      "posted": "2015-06-28",
+      "public_by": "2015-06-28",
+      "bp": [
+        225,
+        325,
+        335
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201508/t20150825_5512289.html",
+      "retrieved": "2026-12-16T06:42:42+08:00",
+      "sha256": "f19d5dd63e89ea7c7273a55c17bffe0f04550ef63c3742cc3c1181e30bd0ab2d",
+      "table_day": "2015-08-26",
+      "posted": "2015-08-26",
+      "public_by": "2015-08-26",
+      "bp": [
+        200,
+        300,
+        305
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/201510/t20151023_5824963.html",
+      "retrieved": "2026-12-16T06:42:41+08:00",
+      "sha256": "d6ec0a983e3d10912f43ed823d9f318561cfb37de2e5e282d6ac30bfc4e00462",
+      "table_day": "2015-10-24",
+      "posted": "2015-10-24",
+      "public_by": "2015-10-24",
+      "bp": [
+        175,
+        275,
+        275
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202209/t20220915_21788988.html",
+      "retrieved": "2026-12-16T06:42:41+08:00",
+      "sha256": "4f7d3d94998f5b4304ec5a80ca3b0de5030765119a47702f77739ea87449e3de",
+      "table_day": "2022-09-15",
+      "posted": "2022-09-15",
+      "public_by": "2022-09-15",
+      "bp": [
+        165,
+        260,
+        265
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202306/t20230608_23194241.html",
+      "retrieved": "2026-12-16T06:42:41+08:00",
+      "sha256": "c3add5576a0bcddcb8c8612fb2606fd2615b8472b0b24f522a42542dec71a190",
+      "table_day": "2023-06-08",
+      "posted": "2023-06-08",
+      "public_by": "2023-06-08",
+      "bp": [
+        165,
+        245,
+        250
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202309/t20230901_23679836.html",
+      "retrieved": "2026-12-16T06:42:41+08:00",
+      "sha256": "1cef5877ab298cfde2ec79fed8f21fa1c893f59269467436bea0e0a2a563951d",
+      "table_day": "2023-09-01",
+      "posted": "2023-09-01",
+      "public_by": "2023-09-01",
+      "bp": [
+        155,
+        220,
+        225
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202312/t20231222_24285701.html",
+      "retrieved": "2026-12-16T06:42:40+08:00",
+      "sha256": "7f318e813a7fda3b368d38c4f1048ba4287987e7578e1829c178263160c3c448",
+      "table_day": "2023-12-22",
+      "posted": "2023-12-22",
+      "public_by": "2023-12-22",
+      "bp": [
+        145,
+        195,
+        200
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202407/t20240725_25118074.html",
+      "retrieved": "2026-12-16T06:42:40+08:00",
+      "sha256": "98348319878a4aa4b9c52454082cb1bcb6fc21b492dbd4034cb5feaa15af3f8d",
+      "table_day": "2024-07-25",
+      "posted": "2024-07-25",
+      "public_by": "2024-07-25",
+      "bp": [
+        135,
+        175,
+        180
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202410/t20241018_25175416.html",
+      "retrieved": "2026-12-16T06:42:40+08:00",
+      "sha256": "46d8bf6aa8321456d77794cf1fbcd7f952040e2f9261fae3335c5eaf81fd4256",
+      "table_day": "2024-10-18",
+      "posted": "2024-10-18",
+      "public_by": "2024-10-18",
+      "bp": [
+        110,
+        150,
+        155
+      ]
+    },
+    {
+      "url": "https://www.bankofchina.com/fimarkets/lilv/fd31/202505/t20250520_25356440.html",
+      "retrieved": "2026-12-16T06:42:40+08:00",
+      "sha256": "50bf5e395a569da757823ea67d77499357e85eb2361338ec4f37e64e8569c884",
+      "table_day": "2025-05-20",
+      "posted": "2025-05-20",
+      "public_by": "2025-05-20",
+      "bp": [
+        95,
+        125,
+        130
+      ]
+    }
+  ]
+}

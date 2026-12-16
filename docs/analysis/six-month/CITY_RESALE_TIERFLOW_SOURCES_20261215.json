@@ -1,0 +1,2741 @@
+{
+  "mapping": {
+    "url": "https://www.stats.gov.cn/sj/sjjd/202304/t20230415_1938659.html",
+    "sha256": "3ca4fda137b68f12baebd794914b13f3062f7d2ddefba0b29b738219509f4701",
+    "retrieved": "2026-12-15T21:39:09.233394+08:00",
+    "by": "2023-04-15",
+    "tiers": {
+      "北京": 1,
+      "广州": 1,
+      "深圳": 1,
+      "天津": 2,
+      "石家庄": 2,
+      "太原": 2,
+      "呼和浩特": 2,
+      "沈阳": 2,
+      "大连": 2,
+      "长春": 2,
+      "哈尔滨": 2,
+      "南京": 2,
+      "杭州": 2,
+      "宁波": 2,
+      "合肥": 2,
+      "福州": 2,
+      "厦门": 2,
+      "南昌": 2,
+      "济南": 2,
+      "青岛": 2,
+      "郑州": 2,
+      "武汉": 2,
+      "长沙": 2,
+      "南宁": 2,
+      "海口": 2,
+      "重庆": 2,
+      "成都": 2,
+      "贵阳": 2,
+      "昆明": 2,
+      "西安": 2,
+      "兰州": 2,
+      "西宁": 2,
+      "银川": 2,
+      "乌鲁木齐": 2,
+      "唐山": 3,
+      "秦皇岛": 3,
+      "包头": 3,
+      "丹东": 3,
+      "锦州": 3,
+      "吉林": 3,
+      "牡丹江": 3,
+      "无锡": 3,
+      "徐州": 3,
+      "扬州": 3,
+      "温州": 3,
+      "蚌埠": 3,
+      "安庆": 3,
+      "泉州": 3,
+      "九江": 3,
+      "赣州": 3,
+      "烟台": 3,
+      "济宁": 3,
+      "洛阳": 3,
+      "平顶山": 3,
+      "宜昌": 3,
+      "襄阳": 3,
+      "岳阳": 3,
+      "常德": 3,
+      "韶关": 3,
+      "湛江": 3,
+      "惠州": 3,
+      "桂林": 3,
+      "北海": 3,
+      "三亚": 3,
+      "泸州": 3,
+      "南充": 3,
+      "遵义": 3,
+      "大理": 3
+    }
+  },
+  "catalogs": [
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2023-07-01&endTime=2023-12-31&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "0d9aeb427dbae9b3307813cd7561c3163fa7017b5028ddac381464d714318f57",
+      "retrieved": "2026-12-15T21:37:09.114086+08:00",
+      "hits": 52
+    },
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2024-01-01&endTime=2024-06-30&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "956c288de808eda9756e12cb988a1e0258bc491ef441909c5efbfdfd5be857cd",
+      "retrieved": "2026-12-15T21:37:09.847059+08:00",
+      "hits": 55
+    },
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2024-07-01&endTime=2024-12-31&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "b133c97a19ccf5d38edf7a50dc576f62621de0bbd204ccb2c2cdad63d9a09bd0",
+      "retrieved": "2026-12-15T21:37:09.880658+08:00",
+      "hits": 52
+    },
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2025-01-01&endTime=2025-06-30&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "48e6f9fb6c47a4e2fd6d9f9442c05d1e4a4a0a4ac608bf10fa3d097b050e4f25",
+      "retrieved": "2026-12-15T21:37:09.896539+08:00",
+      "hits": 45
+    },
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2025-07-01&endTime=2025-09-30&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "8e6dbb5d89274e229a2f40d65b5cec4b7fad3f8e4fdcecd86019b0d87b0332e5",
+      "retrieved": "2026-12-15T21:37:10.451168+08:00",
+      "hits": 26
+    },
+    {
+      "url": "https://reportapi.eastmoney.com/report/list?industryCode=451&pageSize=100&beginTime=2025-10-01&endTime=2026-04-11&pageNo=1&qType=1&orgCode=80000200",
+      "sha256": "6d74a010bbee97007865d360bd5d87a63bc8d9e3139e7b1e0b0b041e675acb60",
+      "retrieved": "2026-12-15T21:31:17.301290+08:00",
+      "hits": 51
+    }
+  ],
+  "reports": [
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202307041592024181",
+      "sha256": "79a1afa01708aabf6cec40ec5097c278b383411220838585e1b7ac93e30aaf19",
+      "retrieved": "2026-12-15T21:37:46.751560+08:00",
+      "id": "AP202307041592024181",
+      "day": "2023-07-04",
+      "entered": "2023-07-04 13:55:55",
+      "link_ms": 1688478955000,
+      "by": "2023-07-04",
+      "week": "26",
+      "cities": 19,
+      "wow": [
+        857,
+        706,
+        431
+      ],
+      "yoy": [
+        82,
+        -37,
+        -139
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202307101592142792",
+      "sha256": "6b09351190f807929044fb022f822928e4f1d7e6cf33feadef7af4cc5fac065d",
+      "retrieved": "2026-12-15T21:37:57.524304+08:00",
+      "id": "AP202307101592142792",
+      "day": "2023-07-10",
+      "entered": "2023-07-10 22:17:19",
+      "link_ms": 1689027439000,
+      "by": "2023-07-11",
+      "week": "27",
+      "cities": 18,
+      "wow": [
+        -400,
+        -230,
+        -136
+      ],
+      "yoy": [
+        -131,
+        -145,
+        45
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202307181592385182",
+      "sha256": "969504d8c468d8f9753fb3146cd16a903d087884629cb75c228e7a09f847247b",
+      "retrieved": "2026-12-15T21:37:57.485069+08:00",
+      "id": "AP202307181592385182",
+      "day": "2023-07-18",
+      "entered": "2023-07-18 16:16:26",
+      "link_ms": 1689696986000,
+      "by": "2023-07-19",
+      "week": "28",
+      "cities": 18,
+      "wow": [
+        61,
+        13,
+        71
+      ],
+      "yoy": [
+        -189,
+        -230,
+        268
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202307241592576674",
+      "sha256": "3c57efdc47f9b65e945e52518096e8bc50d23ab749bfcbc57e781c28be258d43",
+      "retrieved": "2026-12-15T21:37:57.527487+08:00",
+      "id": "AP202307241592576674",
+      "day": "2023-07-24",
+      "entered": "2023-07-24 17:31:42",
+      "link_ms": 1690219902000,
+      "by": "2023-07-25",
+      "week": "29",
+      "cities": 18,
+      "wow": [
+        61,
+        47,
+        -86
+      ],
+      "yoy": [
+        -134,
+        -166,
+        -117
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202308011592988473",
+      "sha256": "78599583cab78c70da8304695c81c1de30082521106d15d6014bac1e91cf92a8",
+      "retrieved": "2026-12-15T21:37:58.333984+08:00",
+      "id": "AP202308011592988473",
+      "day": "2023-08-01",
+      "entered": "2023-08-01 09:31:09",
+      "link_ms": 1690882269000,
+      "by": "2023-08-01",
+      "week": "30",
+      "cities": 18,
+      "wow": [
+        47,
+        -63,
+        -25
+      ],
+      "yoy": [
+        -155,
+        -199,
+        -85
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202308081593496916",
+      "sha256": "a3a5f901d0496fc08d9ce097851e25b591e5f4d44f86cac60105607b2fc30e53",
+      "retrieved": "2026-12-15T21:37:58.324444+08:00",
+      "id": "AP202308081593496916",
+      "day": "2023-08-08",
+      "entered": "2023-08-08 13:16:54",
+      "link_ms": 1691500614000,
+      "by": "2023-08-08",
+      "week": "31",
+      "cities": 18,
+      "wow": [
+        -171,
+        -67,
+        -30
+      ],
+      "yoy": [
+        -251,
+        -145,
+        86
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202308141594378771",
+      "sha256": "325287c6073c136e543c19c82e2f2f0b96617d18eb3ea9fccec3a0159c16753d",
+      "retrieved": "2026-12-15T21:37:58.355054+08:00",
+      "id": "AP202308141594378771",
+      "day": "2023-08-14",
+      "entered": "2023-08-14 21:55:37",
+      "link_ms": 1692050137000,
+      "by": "2023-08-15",
+      "week": "32",
+      "cities": 18,
+      "wow": [
+        63,
+        96,
+        -71
+      ],
+      "yoy": [
+        -165,
+        -10,
+        -87
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202308211595389501",
+      "sha256": "ec3dafc2d584ba174ac1fa8d0c48d98e329e7d08e76b951ab85a393db1536b59",
+      "retrieved": "2026-12-15T21:37:59.278349+08:00",
+      "id": "AP202308211595389501",
+      "day": "2023-08-21",
+      "entered": "2023-08-21 18:52:05",
+      "link_ms": 1692643925000,
+      "by": "2023-08-22",
+      "week": "33",
+      "cities": 18,
+      "wow": [
+        84,
+        -63,
+        180
+      ],
+      "yoy": [
+        -128,
+        -168,
+        495
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202308281595989062",
+      "sha256": "e0ff9a7efd3a5b79d94779ea383cda013e3b3bd5e76ae6adaaa6e0c4ebb1d2ad",
+      "retrieved": "2026-12-15T21:37:59.170419+08:00",
+      "id": "AP202308281595989062",
+      "day": "2023-08-29",
+      "entered": "2023-08-29 10:05:01",
+      "link_ms": 1693303501000,
+      "by": "2023-08-29",
+      "week": "34",
+      "cities": 18,
+      "wow": [
+        34,
+        57,
+        -291
+      ],
+      "yoy": [
+        -149,
+        -106,
+        -301
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202309051597579627",
+      "sha256": "8e94cbd6b1c4267fb1a69a063a677855be4c32378ab886ed2108edc493b48f83",
+      "retrieved": "2026-12-15T21:37:59.214541+08:00",
+      "id": "AP202309051597579627",
+      "day": "2023-09-06",
+      "entered": "2023-09-06 09:06:09",
+      "link_ms": 1693991169000,
+      "by": "2023-09-06",
+      "week": "35",
+      "cities": 18,
+      "wow": [
+        51,
+        -81,
+        114
+      ],
+      "yoy": [
+        -104,
+        -112,
+        180
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202309121598302949",
+      "sha256": "8a71973aceb8940b169a64593657a8dee4dbada9440e4ba55ee20f15cdbe9623",
+      "retrieved": "2026-12-15T21:37:59.945690+08:00",
+      "id": "AP202309121598302949",
+      "day": "2023-09-12",
+      "entered": "2023-09-12 13:05:52",
+      "link_ms": 1694523952000,
+      "by": "2023-09-12",
+      "week": "36",
+      "cities": 18,
+      "wow": [
+        12,
+        -24,
+        -245
+      ],
+      "yoy": [
+        17,
+        -143,
+        308
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202309181599039820",
+      "sha256": "9148d213840dcb0596cfdf58bc57ca47e3158c58071b747b13c40b3bcb8858e8",
+      "retrieved": "2026-12-15T21:38:00.136565+08:00",
+      "id": "AP202309181599039820",
+      "day": "2023-09-18",
+      "entered": "2023-09-18 13:29:03",
+      "link_ms": 1695043743000,
+      "by": "2023-09-18",
+      "week": "37",
+      "cities": 18,
+      "wow": [
+        219,
+        64,
+        79
+      ],
+      "yoy": [
+        343,
+        140,
+        340
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202309251599763700",
+      "sha256": "fb50d22357bd10db9d1792af525925ab3ce0171ee2d4f2fab316a800650a16a2",
+      "retrieved": "2026-12-15T21:38:00.180150+08:00",
+      "id": "AP202309251599763700",
+      "day": "2023-09-25",
+      "entered": "2023-09-25 15:31:14",
+      "link_ms": 1695655874000,
+      "by": "2023-09-25",
+      "week": "38",
+      "cities": 18,
+      "wow": [
+        51,
+        191,
+        55
+      ],
+      "yoy": [
+        61,
+        69,
+        -44
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202310091601115293",
+      "sha256": "78ff0f69460f944f18903feebfcdc448c639101011e624090d3521816a1b79fd",
+      "retrieved": "2026-12-15T21:38:00.712235+08:00",
+      "id": "AP202310091601115293",
+      "day": "2023-10-10",
+      "entered": "2023-10-10 08:29:08",
+      "link_ms": 1696926548000,
+      "by": "2023-10-10",
+      "week": "39-40",
+      "skip": "multiweek"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202310171601747706",
+      "sha256": "c4fa32758a977bbae197444747c63ca55694abf7f52bc63d4cca4aad7a1d779a",
+      "retrieved": "2026-12-15T21:38:01.012979+08:00",
+      "id": "AP202310171601747706",
+      "day": "2023-10-17",
+      "entered": "2023-10-17 09:01:21",
+      "link_ms": 1697533281000,
+      "by": "2023-10-17",
+      "week": "41",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202310231602722737",
+      "sha256": "80b5192d3136abfc9837ec835636d10b29806e0305989b7df181adf9a63bb469",
+      "retrieved": "2026-12-15T21:38:01.057856+08:00",
+      "id": "AP202310231602722737",
+      "day": "2023-10-23",
+      "entered": "2023-10-23 14:46:03",
+      "link_ms": 1698072363000,
+      "by": "2023-10-23",
+      "week": "42",
+      "cities": 18,
+      "wow": [
+        -115,
+        -90,
+        -27
+      ],
+      "yoy": [
+        2,
+        176,
+        538
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202311081609336266",
+      "sha256": "cc9db36ade3a7c22eaae3955762d7129ed809ce9e4401f1bc021957ede1cc334",
+      "retrieved": "2026-12-15T21:38:01.482612+08:00",
+      "id": "AP202311081609336266",
+      "day": "2023-11-08",
+      "entered": "2023-11-08 16:48:13",
+      "link_ms": 1699462093000,
+      "by": "2023-11-09",
+      "week": "44",
+      "cities": 18,
+      "wow": [
+        -52,
+        -46,
+        -35
+      ],
+      "yoy": [
+        -14,
+        330,
+        -1
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202311141610687189",
+      "sha256": "7e6033fa7e566cfb6eba9de6d9766730e850d9223ec57cf17136333a1735346d",
+      "retrieved": "2026-12-15T21:38:01.840828+08:00",
+      "id": "AP202311141610687189",
+      "day": "2023-11-14",
+      "entered": "2023-11-14 08:46:00",
+      "link_ms": 1699951560000,
+      "by": "2023-11-14",
+      "week": "45",
+      "cities": 18,
+      "wow": [
+        -21,
+        -33,
+        -64
+      ],
+      "yoy": [
+        158,
+        187,
+        126
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202311211611749933",
+      "sha256": "72a55e0fb11c887e753acbf0639fcddfa0de682e1ab776fb2624fa6d5d10a2ac",
+      "retrieved": "2026-12-15T21:38:01.871506+08:00",
+      "id": "AP202311211611749933",
+      "day": "2023-11-21",
+      "entered": "2023-11-21 09:12:44",
+      "link_ms": 1700557964000,
+      "by": "2023-11-21",
+      "week": "46",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202311281612484311",
+      "sha256": "9f0dfe66264a74aaa9cb77c0a43770b9ca73a8449cc29c262d088817537f9721",
+      "retrieved": "2026-12-15T21:38:02.278826+08:00",
+      "id": "AP202311281612484311",
+      "day": "2023-11-28",
+      "entered": "2023-11-28 09:56:12",
+      "link_ms": 1701165372000,
+      "by": "2023-11-28",
+      "week": "47",
+      "skip": "scope"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202312051613371136",
+      "sha256": "9390d408923189f55405f408505bbeb6581ddc1320f378b69ee3fd3630bce6a2",
+      "retrieved": "2026-12-15T21:38:03.307843+08:00",
+      "id": "AP202312051613371136",
+      "day": "2023-12-05",
+      "entered": "2023-12-05 13:11:03",
+      "link_ms": 1701797416000,
+      "by": "2023-12-06",
+      "week": "48",
+      "cities": 18,
+      "wow": [
+        18,
+        -55,
+        120
+      ],
+      "yoy": [
+        622,
+        186,
+        576
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202312111613697213",
+      "sha256": "47225aa87106f8f27b491d0ea1da3555dd3cff4a3638f0d095efa19a90b75c35",
+      "retrieved": "2026-12-15T21:38:02.702285+08:00",
+      "id": "AP202312111613697213",
+      "day": "2023-12-11",
+      "entered": "2023-12-11 14:21:22",
+      "link_ms": 1702304482000,
+      "by": "2023-12-11",
+      "week": "49",
+      "cities": 18,
+      "wow": [
+        -99,
+        -42,
+        -119
+      ],
+      "yoy": [
+        504,
+        16,
+        242
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202312191614531887",
+      "sha256": "1db88119a9ecba68c565c7f0376e4788c242a6cf36d39b3daec9614f92e309cb",
+      "retrieved": "2026-12-15T21:38:03.073895+08:00",
+      "id": "AP202312191614531887",
+      "day": "2023-12-19",
+      "entered": "2023-12-19 15:10:47",
+      "link_ms": 1702998647000,
+      "by": "2023-12-19",
+      "week": "50",
+      "cities": 18,
+      "wow": [
+        -93,
+        5,
+        62
+      ],
+      "yoy": [
+        477,
+        31,
+        366
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202312251614897691",
+      "sha256": "95f71ca3283fe0c35d6097094d6b8ee6a68351fbcb2cf4dfaf601e2c38646c22",
+      "retrieved": "2026-12-15T21:37:12.226512+08:00",
+      "id": "AP202312251614897691",
+      "day": "2023-12-26",
+      "entered": "2023-12-26 06:57:15",
+      "link_ms": 1703573835000,
+      "by": "2023-12-26",
+      "week": "51",
+      "cities": 18,
+      "wow": [
+        190,
+        -57,
+        -94
+      ],
+      "yoy": [
+        627,
+        434,
+        896
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202401031616194518",
+      "sha256": "94b5a76e6393613f5d6cd70b25269686642ccd7b9c3badbea33b179d92e3f18f",
+      "retrieved": "2026-12-15T21:38:03.511611+08:00",
+      "id": "AP202401031616194518",
+      "day": "2024-01-03",
+      "entered": "2024-01-03 10:39:26",
+      "link_ms": 1704278366000,
+      "by": "2024-01-03",
+      "week": "52",
+      "cities": 18,
+      "wow": [
+        133,
+        8,
+        67
+      ],
+      "yoy": [
+        195,
+        940,
+        552
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202401081616765089",
+      "sha256": "fde2a845535aca232f861024f317ec99b32fabd003a8d19548ae93e3d3e8b4e4",
+      "retrieved": "2026-12-15T21:38:03.907801+08:00",
+      "id": "AP202401081616765089",
+      "day": "2024-01-08",
+      "entered": "2024-01-08 15:49:48",
+      "link_ms": 1704728988000,
+      "by": "2024-01-08",
+      "week": "1",
+      "cities": 18,
+      "wow": [
+        -220,
+        -262,
+        98
+      ],
+      "yoy": [
+        356,
+        -150,
+        -53
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202401221617924345",
+      "sha256": "6320fc8bcfe7de74b303376807380ddfd8568fa842134449ac1982d52e8f6759",
+      "retrieved": "2026-12-15T21:38:04.149189+08:00",
+      "id": "AP202401221617924345",
+      "day": "2024-01-22",
+      "entered": "2024-01-22 21:54:04",
+      "link_ms": 1705960444000,
+      "by": "2024-01-23",
+      "week": "3",
+      "cities": 18,
+      "wow": [
+        14,
+        -3,
+        -22
+      ],
+      "yoy": [
+        781,
+        377,
+        760
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202401291619284960",
+      "sha256": "332d18d21a9b8a95c6fff2e05dc14c27b04225275a0252a020759d8f73640399",
+      "retrieved": "2026-12-15T21:38:04.407610+08:00",
+      "id": "AP202401291619284960",
+      "day": "2024-01-29",
+      "entered": "2024-01-29 20:08:39",
+      "link_ms": 1706561812000,
+      "by": "2024-01-30",
+      "week": "4",
+      "cities": 18,
+      "wow": [
+        -51,
+        -9,
+        -3
+      ],
+      "yoy": [
+        941138,
+        2249323,
+        39958
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202402271623722669",
+      "sha256": "13fe183ec3aef02ec594ad05516ca7b2293bbd93446de445dbf76b95a5b65563",
+      "retrieved": "2026-12-15T21:38:04.774575+08:00",
+      "id": "AP202402271623722669",
+      "day": "2024-02-27",
+      "entered": "2024-02-27 08:27:21",
+      "link_ms": 1709023990000,
+      "by": "2024-02-27",
+      "week": "8",
+      "cities": 18,
+      "wow": [
+        115051,
+        4033133,
+        192977
+      ],
+      "yoy": [
+        -493,
+        -502,
+        -459
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202403051625483260",
+      "sha256": "249b2719d4b3380a05a1938d63b0547b793c4922f5e3d50d3e1820d1e3b9ba77",
+      "retrieved": "2026-12-15T21:38:05.261124+08:00",
+      "id": "AP202403051625483260",
+      "day": "2024-03-05",
+      "entered": "2024-03-05 10:36:54",
+      "link_ms": 1709644642000,
+      "by": "2024-03-05",
+      "week": "9",
+      "cities": 18,
+      "wow": [
+        467,
+        91,
+        144
+      ],
+      "yoy": [
+        -345,
+        -459,
+        -493
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202403111626213004",
+      "sha256": "24431772bc6681703156f33a4b7f501e6ec108d22402c6fbb5d19a6e1e3c27a8",
+      "retrieved": "2026-12-15T21:38:05.264185+08:00",
+      "id": "AP202403111626213004",
+      "day": "2024-03-11",
+      "entered": "2024-03-11 11:18:59",
+      "link_ms": 1710156775000,
+      "by": "2024-03-11",
+      "week": "10",
+      "cities": 18,
+      "wow": [
+        -25,
+        109,
+        17
+      ],
+      "yoy": [
+        -315,
+        -429,
+        -483
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202403181626984584",
+      "sha256": "4190bbc5fe6a70240358641713535ffee1ffd3ef73302a8604797ae5d6bb0d2e",
+      "retrieved": "2026-12-15T21:38:05.583221+08:00",
+      "id": "AP202403181626984584",
+      "day": "2024-03-18",
+      "entered": "2024-03-18 20:52:59",
+      "link_ms": 1710795179000,
+      "by": "2024-03-19",
+      "week": "11",
+      "cities": 18,
+      "wow": [
+        141,
+        193,
+        218
+      ],
+      "yoy": [
+        -263,
+        -287,
+        -389
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202403281628539834",
+      "sha256": "ebcad051fb1abee91c063135587a2bc8785b36b4e4cbda85160c9b5bef602452",
+      "retrieved": "2026-12-15T21:38:06.319416+08:00",
+      "id": "AP202403281628539834",
+      "day": "2024-03-28",
+      "entered": "2024-03-28 20:51:58",
+      "link_ms": 1766162203000,
+      "by": "2025-12-20",
+      "week": "12",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202404031629690257",
+      "sha256": "70929a4c3b6f46aecb6adc5958f0c494678f07ce058c47ac7f4abba9ccc5dc3e",
+      "retrieved": "2026-12-15T21:38:06.135111+08:00",
+      "id": "AP202404031629690257",
+      "day": "2024-04-03",
+      "entered": "2024-04-03 13:55:37",
+      "link_ms": 1712152537000,
+      "by": "2024-04-03",
+      "week": "13",
+      "cities": 18,
+      "wow": [
+        70,
+        42,
+        -43
+      ],
+      "yoy": [
+        -326,
+        -203,
+        -354
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202404091630075457",
+      "sha256": "511417a02feb2317c56bf91327de5ed69e187f93e8ee6620d3babd74392b8bb1",
+      "retrieved": "2026-12-15T21:38:06.542184+08:00",
+      "id": "AP202404091630075457",
+      "day": "2024-04-09",
+      "entered": "2024-04-09 16:39:12",
+      "link_ms": 1796203895000,
+      "by": "2026-12-02",
+      "week": "14",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202404161630273587",
+      "sha256": "3981345710143197bbadc1d7971fc5cd1848f2774a2f2f427e2fe0495fecece5",
+      "retrieved": "2026-12-15T21:38:06.924914+08:00",
+      "id": "AP202404161630273587",
+      "day": "2024-04-16",
+      "entered": "2024-04-16 14:00:24",
+      "link_ms": 1713276024000,
+      "by": "2024-04-16",
+      "week": "15",
+      "cities": 18,
+      "wow": [
+        654,
+        753,
+        765
+      ],
+      "yoy": [
+        131,
+        -173,
+        -173
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202404231631047430",
+      "sha256": "dd17e4235e29d93a3088ced699cfd2423ce9852600ea9aa0bcdec47b4a32ec4c",
+      "retrieved": "2026-12-15T21:38:07.080126+08:00",
+      "id": "AP202404231631047430",
+      "day": "2024-04-23",
+      "entered": "2024-04-23 16:04:55",
+      "link_ms": 1713888866000,
+      "by": "2024-04-24",
+      "week": "16",
+      "cities": 18,
+      "wow": [
+        -84,
+        -84,
+        -50
+      ],
+      "yoy": [
+        -54,
+        -148,
+        -194
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202404301632055623",
+      "sha256": "c81a156b7c17306eacd3e04700b13115052bd85db5f9c41bbb791e6987b859be",
+      "retrieved": "2026-12-15T21:38:07.316512+08:00",
+      "id": "AP202404301632055623",
+      "day": "2024-04-30",
+      "entered": "2024-04-30 16:36:29",
+      "link_ms": 1714495945000,
+      "by": "2024-05-01",
+      "week": "17",
+      "cities": 18,
+      "wow": [
+        -68,
+        15,
+        -102
+      ],
+      "yoy": [
+        -174,
+        -196,
+        -308
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202405071632547077",
+      "sha256": "4db00b2cde849bc3b5b1ec9b8f295fa7ae46f54ad091700f7245e6f0e541c442",
+      "retrieved": "2026-12-15T21:38:07.654112+08:00",
+      "id": "AP202405071632547077",
+      "day": "2024-05-07",
+      "entered": "2024-05-07 09:29:41",
+      "link_ms": 1715074574000,
+      "by": "2024-05-07",
+      "week": "18",
+      "skip": "no_unique_passage"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202405141633063620",
+      "sha256": "fab29f04c7def59c33be6771e982495f76eb7236b06d9b32e48a41d8e9626aa8",
+      "retrieved": "2026-12-15T21:38:07.848615+08:00",
+      "id": "AP202405141633063620",
+      "day": "2024-05-14",
+      "entered": "2024-05-14 17:05:39",
+      "link_ms": 1796203407000,
+      "by": "2026-12-02",
+      "week": "19",
+      "cities": 18,
+      "wow": [
+        349,
+        672,
+        719
+      ],
+      "yoy": [
+        -176,
+        -289,
+        -280
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202405221634317278",
+      "sha256": "cb2bcd8dacc7d97e1ab8aad5c2b3b0118b30532fbbedcacd57bfa87a594a3b9b",
+      "retrieved": "2026-12-15T21:38:08.124337+08:00",
+      "id": "AP202405221634317278",
+      "day": "2024-05-22",
+      "entered": "2024-05-22 14:02:38",
+      "link_ms": 1716386558000,
+      "by": "2024-05-22",
+      "week": "20",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202405291634812359",
+      "sha256": "f8bdcf9f4b2855b8864deb9e36b98420e058104db92e17a1afb32922d48068e3",
+      "retrieved": "2026-12-15T21:38:08.447575+08:00",
+      "id": "AP202405291634812359",
+      "day": "2024-05-29",
+      "entered": "2024-05-29 16:57:45",
+      "link_ms": 1717001865000,
+      "by": "2024-05-30",
+      "week": "21",
+      "cities": 18,
+      "wow": [
+        -243,
+        -32,
+        -158
+      ],
+      "yoy": [
+        -26,
+        -12,
+        -168
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202406031635253258",
+      "sha256": "bb869267203d702239d656ebee61ea841ed64db36f7e191cf825070438cefccf",
+      "retrieved": "2026-12-15T21:38:08.653241+08:00",
+      "id": "AP202406031635253258",
+      "day": "2024-06-03",
+      "entered": "2024-06-03 14:31:11",
+      "link_ms": 1717425071000,
+      "by": "2024-06-03",
+      "week": "22",
+      "cities": 18,
+      "wow": [
+        245,
+        -24,
+        -118
+      ],
+      "yoy": [
+        252,
+        84,
+        -379
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202406111635965817",
+      "sha256": "d942d4c44df7b4f636305c25089f2dea4caf01ebed50584080411023cf265721",
+      "retrieved": "2026-12-15T21:38:08.945660+08:00",
+      "id": "AP202406111635965817",
+      "day": "2024-06-11",
+      "entered": "2024-06-11 15:28:45",
+      "link_ms": 1718119725000,
+      "by": "2024-06-11",
+      "week": "23",
+      "cities": 18,
+      "wow": [
+        -123,
+        25,
+        -19
+      ],
+      "yoy": [
+        201,
+        220,
+        -184
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202406171636509760",
+      "sha256": "f6a9f2adb25cf3cf9161411a04e3331826846ee409665fbf8be5088f97370798",
+      "retrieved": "2026-12-15T21:38:09.453097+08:00",
+      "id": "AP202406171636509760",
+      "day": "2024-06-17",
+      "entered": "2024-06-17 21:02:16",
+      "link_ms": 1718658136000,
+      "by": "2024-06-18",
+      "week": "24",
+      "cities": 18,
+      "wow": [
+        -174,
+        -278,
+        -87
+      ],
+      "yoy": [
+        133,
+        -309,
+        -223
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202406241636826391",
+      "sha256": "570f1e35ce3dc78c71b6b04d4a240b3958b8eab223506e13603d3bd8a9ed67aa",
+      "retrieved": "2026-12-15T21:37:12.528428+08:00",
+      "id": "AP202406241636826391",
+      "day": "2024-06-24",
+      "entered": "2024-06-24 16:56:46",
+      "link_ms": 1719669466000,
+      "by": "2024-06-29",
+      "week": "25",
+      "cities": 18,
+      "wow": [
+        284,
+        249,
+        102
+      ],
+      "yoy": [
+        1050,
+        371,
+        184
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202407031637503596",
+      "sha256": "11e697724e292fec503e2184f593a44088336c1229838a23d07e4aefa38238a0",
+      "retrieved": "2026-12-15T21:38:09.472856+08:00",
+      "id": "AP202407031637503596",
+      "day": "2024-07-03",
+      "entered": "2024-07-03 15:13:58",
+      "link_ms": 1720034982000,
+      "by": "2024-07-04",
+      "week": "26",
+      "cities": 18,
+      "wow": [
+        66,
+        6,
+        33
+      ],
+      "yoy": [
+        174,
+        -171,
+        -228
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202407081637692478",
+      "sha256": "82a48f6798564854f86f2138b797121128354d08fdab72012857aea46cc55a6d",
+      "retrieved": "2026-12-15T21:38:09.681118+08:00",
+      "id": "AP202407081637692478",
+      "day": "2024-07-09",
+      "entered": "2024-07-09 07:06:55",
+      "link_ms": 1720508815000,
+      "by": "2024-07-09",
+      "week": "27",
+      "cities": 18,
+      "wow": [
+        34,
+        -88,
+        -154
+      ],
+      "yoy": [
+        1027,
+        -10,
+        -85
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202407231638213529",
+      "sha256": "609c6c30ebd241cf418df608a3f2a9f6e9245ef0d19aa5afce1eff0c26280788",
+      "retrieved": "2026-12-15T21:38:10.315472+08:00",
+      "id": "AP202407231638213529",
+      "day": "2024-07-23",
+      "entered": "2024-07-23 11:01:45",
+      "link_ms": 1721732505000,
+      "by": "2024-07-23",
+      "week": "29",
+      "cities": 18,
+      "wow": [
+        24,
+        4,
+        -7
+      ],
+      "yoy": [
+        565,
+        -71,
+        -53
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202407301638463836",
+      "sha256": "79839680fe955346507c9c91edfec555b98ef2fac09c1e16bed3286afac73d2e",
+      "retrieved": "2026-12-15T21:38:10.400796+08:00",
+      "id": "AP202407301638463836",
+      "day": "2024-07-30",
+      "entered": "2024-07-30 13:35:15",
+      "link_ms": 1722346515000,
+      "by": "2024-07-30",
+      "week": "30",
+      "cities": 18,
+      "wow": [
+        -60,
+        -9,
+        7
+      ],
+      "yoy": [
+        405,
+        -36,
+        -77
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202408061639154547",
+      "sha256": "ec25ae4e1a5db78f81941eed21bf1d21b1074feae6932fac728cf482e3081ecf",
+      "retrieved": "2026-12-15T21:38:10.511462+08:00",
+      "id": "AP202408061639154547",
+      "day": "2024-08-06",
+      "entered": "2024-08-06 08:32:34",
+      "link_ms": 1722933154000,
+      "by": "2024-08-06",
+      "week": "31",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202408141639268468",
+      "sha256": "2a6020c1a2295c67dca177f2ac359409d20d1e0eb79c09f8a7ef1112e907ce79",
+      "retrieved": "2026-12-15T21:38:11.155031+08:00",
+      "id": "AP202408141639268468",
+      "day": "2024-08-14",
+      "entered": "2024-08-14 13:05:39",
+      "link_ms": 1723640739000,
+      "by": "2024-08-14",
+      "week": "32",
+      "cities": 18,
+      "wow": [
+        -120,
+        40,
+        3
+      ],
+      "yoy": [
+        404,
+        -183,
+        -223
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202408271639474604",
+      "sha256": "caf8754bdf55a4e940f2a30dd583fb78f11d6173676147ba3282c69839fcacfa",
+      "retrieved": "2026-12-15T21:38:11.287136+08:00",
+      "id": "AP202408271639474604",
+      "day": "2024-08-27",
+      "entered": "2024-08-27 13:07:28",
+      "link_ms": 1724764048000,
+      "by": "2024-08-27",
+      "week": "34",
+      "cities": 18,
+      "wow": [
+        44,
+        -3,
+        28
+      ],
+      "yoy": [
+        384,
+        -241,
+        -88
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202409111639826052",
+      "sha256": "ec8213062976bf4d86e336baec4efbdb7944cbc3182ba3397c44843b97cd0dd9",
+      "retrieved": "2026-12-15T21:38:11.345869+08:00",
+      "id": "AP202409111639826052",
+      "day": "2024-09-11",
+      "entered": "2024-09-11 08:52:21",
+      "link_ms": 1726044741000,
+      "by": "2024-09-11",
+      "week": "36",
+      "cities": 18,
+      "wow": [
+        -111,
+        -71,
+        4
+      ],
+      "yoy": [
+        205,
+        -320,
+        -145
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202409181639918846",
+      "sha256": "e357e7f538ca8f1ca17b28d7e9719f88fc2d078ec0c0d6ff531151b0cd525387",
+      "retrieved": "2026-12-15T21:38:11.964639+08:00",
+      "id": "AP202409181639918846",
+      "day": "2024-09-18",
+      "entered": "2024-09-18 16:16:59",
+      "link_ms": 1726676219000,
+      "by": "2024-09-19",
+      "week": "37",
+      "cities": 18,
+      "wow": [
+        7,
+        67,
+        204
+      ],
+      "yoy": [
+        -4,
+        -190,
+        -98
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202409271640067367",
+      "sha256": "c706e4f39d3dca31dd926938b436d236db8ab4379133312295af0201326f9b2d",
+      "retrieved": "2026-12-15T21:38:12.129498+08:00",
+      "id": "AP202409271640067367",
+      "day": "2024-09-27",
+      "entered": "2024-09-27 08:45:45",
+      "link_ms": 1727428012000,
+      "by": "2024-09-27",
+      "week": "38",
+      "cities": 18,
+      "wow": [
+        -264,
+        -214,
+        -192
+      ],
+      "yoy": [
+        -303,
+        -520,
+        -366
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202410101640245362",
+      "sha256": "d690160a0246b3d599dc5369a5dc7d1835317351ab81ed2773ae0693bc35d7ac",
+      "retrieved": "2026-12-15T21:38:12.199851+08:00",
+      "id": "AP202410101640245362",
+      "day": "2024-10-10",
+      "entered": "2024-10-10 15:52:16",
+      "link_ms": 1728575536000,
+      "by": "2024-10-10",
+      "week": "40",
+      "cities": 18,
+      "wow": [
+        -177,
+        -272,
+        -229
+      ],
+      "yoy": [
+        10228,
+        33750,
+        12750
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202410161640321572",
+      "sha256": "bac5c76c2640e7191764b6224f8e612ef91a40a2f8e2066dd3951241326b7d5f",
+      "retrieved": "2026-12-15T21:38:12.939053+08:00",
+      "id": "AP202410161640321572",
+      "day": "2024-10-16",
+      "entered": "2024-10-16 15:28:25",
+      "link_ms": 1729092505000,
+      "by": "2024-10-16",
+      "week": "41",
+      "cities": 18,
+      "wow": [
+        644,
+        1586,
+        1019
+      ],
+      "yoy": [
+        -78,
+        -447,
+        -394
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202410221640399652",
+      "sha256": "ab47cbeb23c63d875f099ae7299d6a08a74ee5cc36223ab16c255f7f4af6a78e",
+      "retrieved": "2026-12-15T21:38:12.939053+08:00",
+      "id": "AP202410221640399652",
+      "day": "2024-10-22",
+      "entered": "2024-10-22 09:32:21",
+      "link_ms": 1729589541000,
+      "by": "2024-10-22",
+      "week": "42",
+      "cities": 18,
+      "wow": [
+        797,
+        734,
+        471
+      ],
+      "yoy": [
+        871,
+        2,
+        -101
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202410311640634159",
+      "sha256": "78d8cda67de65613ce20893b10173c313b81c866fe35285769eb33a86e0a557b",
+      "retrieved": "2026-12-15T21:38:13.051088+08:00",
+      "id": "AP202410311640634159",
+      "day": "2024-10-31",
+      "entered": "2024-10-31 13:45:40",
+      "link_ms": 1730382340000,
+      "by": "2024-10-31",
+      "week": "43",
+      "cities": 18,
+      "wow": [
+        -42,
+        -44,
+        -7
+      ],
+      "yoy": [
+        703,
+        -93,
+        -93
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202411041640694599",
+      "sha256": "c91fefa2e1f73bdc8271e1751d96a1f3fa5ec80771da8ff740d1b0ca4adeadff",
+      "retrieved": "2026-12-15T21:38:13.775746+08:00",
+      "id": "AP202411041640694599",
+      "day": "2024-11-04",
+      "entered": "2024-11-04 13:39:08",
+      "link_ms": 1730727548000,
+      "by": "2024-11-04",
+      "week": "44",
+      "cities": 18,
+      "wow": [
+        76,
+        55,
+        3
+      ],
+      "yoy": [
+        933,
+        -36,
+        -28
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202411131640856576",
+      "sha256": "046bf60a3e0d82ad3f57507d6d85fbc88437918d90e07ec9e0ea398545d0d9c2",
+      "retrieved": "2026-12-15T21:38:13.723683+08:00",
+      "id": "AP202411131640856576",
+      "day": "2024-11-13",
+      "entered": "2024-11-13 15:41:55",
+      "link_ms": 1731513304000,
+      "by": "2024-11-13",
+      "week": "45",
+      "cities": 18,
+      "wow": [
+        -137,
+        75,
+        75
+      ],
+      "yoy": [
+        703,
+        -61,
+        111
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202411181640944892",
+      "sha256": "7dc21385df23ffebf5f1a6236e93dfa47d7eb9daa2df3fd1262e7db24ae7e34c",
+      "retrieved": "2026-12-15T21:38:13.920776+08:00",
+      "id": "AP202411181640944892",
+      "day": "2024-11-18",
+      "entered": "2024-11-18 20:23:00",
+      "link_ms": 1731961380000,
+      "by": "2024-11-19",
+      "week": "46",
+      "cities": 18,
+      "wow": [
+        -57,
+        -133,
+        -107
+      ],
+      "yoy": [
+        565,
+        -135,
+        -88
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202411261641073332",
+      "sha256": "5791ba0ee8fa38b639b673b4c02139ec8742f4518fee5885661b4f494e71ef32",
+      "retrieved": "2026-12-15T21:38:14.532582+08:00",
+      "id": "AP202411261641073332",
+      "day": "2024-11-26",
+      "entered": "2024-11-26 17:20:11",
+      "link_ms": 1732641611000,
+      "by": "2024-11-27",
+      "week": "47",
+      "cities": 18,
+      "wow": [
+        -13,
+        -66,
+        -267
+      ],
+      "yoy": [
+        495,
+        -169,
+        -165
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202412031641160082",
+      "sha256": "37d0cddafa199d5338457282cccc15b1c6c280d760f30a6822c94048155b1f4a",
+      "retrieved": "2026-12-15T21:38:14.583984+08:00",
+      "id": "AP202412031641160082",
+      "day": "2024-12-03",
+      "entered": "2024-12-03 15:45:31",
+      "link_ms": 1733240731000,
+      "by": "2024-12-03",
+      "week": "48",
+      "cities": 18,
+      "wow": [
+        212,
+        2,
+        77
+      ],
+      "yoy": [
+        779,
+        -128,
+        -151
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202412101641242738",
+      "sha256": "85736f802f108533f3336282f2535debcf10a1c7b8f189d388d2e3c44992f07e",
+      "retrieved": "2026-12-15T21:38:14.684339+08:00",
+      "id": "AP202412101641242738",
+      "day": "2024-12-10",
+      "entered": "2024-12-10 15:59:54",
+      "link_ms": 1733846394000,
+      "by": "2024-12-10",
+      "week": "49",
+      "cities": 18,
+      "wow": [
+        165,
+        509,
+        523
+      ],
+      "yoy": [
+        1302,
+        424,
+        181
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202412171641325559",
+      "sha256": "8dd75c692e33c72c7f621cfa39e385e6e0260b5a01bfb4f5400b53a01fbf8ce3",
+      "retrieved": "2026-12-15T21:38:15.382314+08:00",
+      "id": "AP202412171641325559",
+      "day": "2024-12-17",
+      "entered": "2024-12-17 09:29:16",
+      "link_ms": 1734427756000,
+      "by": "2024-12-17",
+      "week": "50",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202412241641411213",
+      "sha256": "aa6d052181c28175d1c3d0005d7eaa8912548fd169e1acad7952bbd6ee7a4aae",
+      "retrieved": "2026-12-15T21:38:15.435714+08:00",
+      "id": "AP202412241641411213",
+      "day": "2024-12-24",
+      "entered": "2024-12-24 13:06:07",
+      "link_ms": 1735045567000,
+      "by": "2024-12-24",
+      "week": "51",
+      "cities": 18,
+      "wow": [
+        -65,
+        -126,
+        50
+      ],
+      "yoy": [
+        861,
+        91,
+        299
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202412311641484780",
+      "sha256": "0e2614b736e3a007256f219dd2ffcc1ad98ed69dd1400204ff3d271147325672",
+      "retrieved": "2026-12-15T21:37:13.006030+08:00",
+      "id": "AP202412311641484780",
+      "day": "2024-12-31",
+      "entered": "2024-12-31 09:11:23",
+      "link_ms": 1735636283000,
+      "by": "2024-12-31",
+      "week": "52",
+      "cities": 18,
+      "wow": [
+        -24,
+        77,
+        -186
+      ],
+      "yoy": [
+        604,
+        241,
+        83
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202501081641849252",
+      "sha256": "264d7d21adf46a6d1ec1d50ba3a953654d4b5cc4734d5136a465434209dd3359",
+      "retrieved": "2026-12-15T21:38:15.478514+08:00",
+      "id": "AP202501081641849252",
+      "day": "2025-01-08",
+      "entered": "2025-01-08 09:58:17",
+      "link_ms": 1736330297000,
+      "by": "2025-01-08",
+      "week": "1",
+      "cities": 18,
+      "wow": [
+        -168,
+        -275,
+        -243
+      ],
+      "yoy": [
+        711,
+        254,
+        -46
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202501141641914313",
+      "sha256": "d2b82cc3741b213be7d6f2e95a5deb101f3c11a39a9e40498c168621e5b6c439",
+      "retrieved": "2026-12-15T21:38:16.193923+08:00",
+      "id": "AP202501141641914313",
+      "day": "2025-01-14",
+      "entered": "2025-01-14 10:39:10",
+      "link_ms": 1736851150000,
+      "by": "2025-01-14",
+      "week": "2",
+      "cities": 18,
+      "wow": [
+        58,
+        208,
+        199
+      ],
+      "yoy": [
+        602,
+        30,
+        -79
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202501211642407701",
+      "sha256": "62e677c198a7dda25afc70b3cdbea9dfe3b612743d185459be10a06a2e916892",
+      "retrieved": "2026-12-15T21:38:16.270917+08:00",
+      "id": "AP202501211642407701",
+      "day": "2025-01-21",
+      "entered": "2025-01-21 17:36:44",
+      "link_ms": 1737481004000,
+      "by": "2025-01-22",
+      "week": "3",
+      "cities": 18,
+      "wow": [
+        -98,
+        -31,
+        65
+      ],
+      "yoy": [
+        425,
+        -76,
+        -90
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202501271642604485",
+      "sha256": "a57a103f2fc2e4af253eca231004b07771b7250d2989a74d964b601543402245",
+      "retrieved": "2026-12-15T21:38:16.284915+08:00",
+      "id": "AP202501271642604485",
+      "day": "2025-01-27",
+      "entered": "2025-01-27 22:00:44",
+      "link_ms": 1738015244000,
+      "by": "2025-01-28",
+      "week": "4",
+      "cities": 18,
+      "wow": [
+        -213,
+        -194,
+        -172
+      ],
+      "yoy": [
+        181,
+        -245,
+        -85
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202502131643046308",
+      "sha256": "5ac8e79170a098d21bf12878e47619bb33088698deee5bf01f1f2781017f293d",
+      "retrieved": "2026-12-15T21:38:17.023661+08:00",
+      "id": "AP202502131643046308",
+      "day": "2025-02-13",
+      "entered": "2025-02-13 14:33:55",
+      "link_ms": 1739479396000,
+      "by": "2025-02-14",
+      "week": "5-6",
+      "skip": "multiweek"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202502171643163550",
+      "sha256": "9aa5079a3260eeef1f9b05d231a9a7c7e5327e3305e20f6a4e498049eced044a",
+      "retrieved": "2026-12-15T21:38:17.223041+08:00",
+      "id": "AP202502171643163550",
+      "day": "2025-02-17",
+      "entered": "2025-02-17 15:10:13",
+      "link_ms": 1739807992000,
+      "by": "2025-02-17",
+      "week": "7",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202502281643603977",
+      "sha256": "d75f71ac1e5ef898c084dc555a3caaf6e7e3ac932996cb32f23a20bd45bab61e",
+      "retrieved": "2026-12-15T21:38:17.155210+08:00",
+      "id": "AP202502281643603977",
+      "day": "2025-02-28",
+      "entered": "2025-02-28 15:15:48",
+      "link_ms": 1740755748000,
+      "by": "2025-02-28",
+      "week": "8",
+      "cities": 18,
+      "wow": [
+        81,
+        165,
+        169
+      ],
+      "yoy": [
+        943,
+        146,
+        192
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202503031644011650",
+      "sha256": "23d31fd213ccc382b92d408b4f1aa20c0cb5241e0058920b5df472e750217454",
+      "retrieved": "2026-12-15T21:38:17.794457+08:00",
+      "id": "AP202503031644011650",
+      "day": "2025-03-03",
+      "entered": "2025-03-03 20:48:15",
+      "link_ms": 1741034895000,
+      "by": "2025-03-04",
+      "week": "9",
+      "cities": 18,
+      "wow": [
+        234,
+        210,
+        -14
+      ],
+      "yoy": [
+        635,
+        167,
+        335
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202503121644311435",
+      "sha256": "652c4cd7a508efd76ef7bac8191f09bbbd7ac8a26d1a1d7340fb4740331f4713",
+      "retrieved": "2026-12-15T21:38:17.979169+08:00",
+      "id": "AP202503121644311435",
+      "day": "2025-03-12",
+      "entered": "2025-03-12 21:53:13",
+      "link_ms": 1741816393000,
+      "by": "2025-03-13",
+      "week": "10",
+      "cities": 18,
+      "wow": [
+        -110,
+        -34,
+        429
+      ],
+      "yoy": [
+        492,
+        49,
+        1039
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202503171644457364",
+      "sha256": "4e4c237ccab0fa0336b4396523fdf75c4231d2fcc52842744cafe30a2d928e9e",
+      "retrieved": "2026-12-15T21:38:18.021953+08:00",
+      "id": "AP202503171644457364",
+      "day": "2025-03-17",
+      "entered": "2025-03-17 20:31:31",
+      "link_ms": 1742243491000,
+      "by": "2025-03-18",
+      "week": "11",
+      "cities": 18,
+      "wow": [
+        119,
+        149,
+        -236
+      ],
+      "yoy": [
+        463,
+        -6,
+        87
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202503261647633314",
+      "sha256": "2d91fab30b17f4542715189dffe48f8a5b0c1b8704bff074ead6107c99db5fed",
+      "retrieved": "2026-12-15T21:38:18.612753+08:00",
+      "id": "AP202503261647633314",
+      "day": "2025-03-26",
+      "entered": "2025-03-26 09:38:55",
+      "link_ms": 1742981935000,
+      "by": "2025-03-26",
+      "week": "12",
+      "cities": 18,
+      "wow": [
+        22,
+        -10,
+        129
+      ],
+      "yoy": [
+        373,
+        -114,
+        -1
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202504021650216033",
+      "sha256": "7d26d266f3b147fef76cda926ed44199901bb22804d3ffa0fbed5104f44fae23",
+      "retrieved": "2026-12-15T21:38:18.784091+08:00",
+      "id": "AP202504021650216033",
+      "day": "2025-04-02",
+      "entered": "2025-04-02 10:44:04",
+      "link_ms": 1743590644000,
+      "by": "2025-04-02",
+      "week": "13",
+      "cities": 18,
+      "wow": [
+        13,
+        41,
+        -3
+      ],
+      "yoy": [
+        300,
+        -143,
+        91
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202504081653143335",
+      "sha256": "bb1da0d05b70d2dde6afde8bb6addf55c82cc7b71d7791dd045e1339195b9691",
+      "retrieved": "2026-12-15T21:38:19.041284+08:00",
+      "id": "AP202504081653143335",
+      "day": "2025-04-08",
+      "entered": "2025-04-08 10:47:34",
+      "link_ms": 1744109254000,
+      "by": "2025-04-08",
+      "week": "14",
+      "cities": 18,
+      "wow": [
+        -109,
+        -307,
+        -273
+      ],
+      "yoy": [
+        922,
+        -68,
+        386
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202504141656372769",
+      "sha256": "4d8b9238b33f13d7cb967e3029097635c3e92623cccb329e639e9e5c8e45544e",
+      "retrieved": "2026-12-15T21:38:19.349162+08:00",
+      "id": "AP202504141656372769",
+      "day": "2025-04-14",
+      "entered": "2025-04-14 16:30:49",
+      "link_ms": 1744648249000,
+      "by": "2025-04-15",
+      "week": "15",
+      "cities": 18,
+      "wow": [
+        -42,
+        273,
+        313
+      ],
+      "yoy": [
+        113,
+        -329,
+        -147
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202504201659567979",
+      "sha256": "a3586d34bf8d54fec2647be004bd538aa1f0d09176ac15f93ab6f919ff70567a",
+      "retrieved": "2026-12-15T21:38:19.578652+08:00",
+      "id": "AP202504201659567979",
+      "day": "2025-04-21",
+      "entered": "2025-04-21 07:26:49",
+      "link_ms": 1745220409000,
+      "by": "2025-04-21",
+      "week": "16",
+      "cities": 18,
+      "wow": [
+        20,
+        44,
+        -22
+      ],
+      "yoy": [
+        239,
+        -246,
+        -30
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202504291664346104",
+      "sha256": "516ef1cf257d6fcd48a5979e6508dbe79118f16ad0527ce5e6fe11b97d7330f4",
+      "retrieved": "2026-12-15T21:38:19.841878+08:00",
+      "id": "AP202504291664346104",
+      "day": "2025-04-29",
+      "entered": "2025-04-29 11:31:21",
+      "link_ms": 1745926281000,
+      "by": "2025-04-29",
+      "week": "17",
+      "cities": 18,
+      "wow": [
+        -13,
+        21,
+        -105
+      ],
+      "yoy": [
+        311,
+        -281,
+        -30
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202505061668519663",
+      "sha256": "9af4f46b20c41ec42a21768377a22788a2c8c9a7ec200650d9bfe94a49a29263",
+      "retrieved": "2026-12-15T21:38:20.133034+08:00",
+      "id": "AP202505061668519663",
+      "day": "2025-05-06",
+      "entered": "2025-05-06 22:59:03",
+      "link_ms": 1746572343000,
+      "by": "2025-05-07",
+      "week": "18",
+      "cities": 18,
+      "wow": [
+        -236,
+        -369,
+        -173
+      ],
+      "yoy": [
+        452,
+        -57,
+        616
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202505121671713919",
+      "sha256": "ba19d55614fb38f32b85402e53e1ffa11caa26b4f67c23ab201e956810fe999b",
+      "retrieved": "2026-12-15T21:38:20.368832+08:00",
+      "id": "AP202505121671713919",
+      "day": "2025-05-12",
+      "entered": "2025-05-12 19:28:54",
+      "link_ms": 1747078134000,
+      "by": "2025-05-13",
+      "week": "19",
+      "cities": 18,
+      "wow": [
+        -183,
+        54,
+        -350
+      ],
+      "yoy": [
+        -121,
+        -381,
+        -594
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202505201676114628",
+      "sha256": "e16446464273a43543fd0598e0da50d6f43baa220cd2b6df5a63f1a0a34b74bd",
+      "retrieved": "2026-12-15T21:38:20.683161+08:00",
+      "id": "AP202505201676114628",
+      "day": "2025-05-20",
+      "entered": "2025-05-20 20:37:49",
+      "link_ms": 1747773469000,
+      "by": "2025-05-21",
+      "week": "20",
+      "cities": 18,
+      "wow": [
+        697,
+        330,
+        449
+      ],
+      "yoy": [
+        124,
+        -232,
+        -345
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202505271680190146",
+      "sha256": "6daf129dee7bb4dd28b3891578ef7d007646f4d15954bcd06e3e6709e17a9959",
+      "retrieved": "2026-12-15T21:38:20.953312+08:00",
+      "id": "AP202505271680190146",
+      "day": "2025-05-27",
+      "entered": "2025-05-27 21:16:06",
+      "link_ms": 1748380566000,
+      "by": "2025-05-28",
+      "week": "21",
+      "cities": 18,
+      "wow": [
+        -48,
+        68,
+        79
+      ],
+      "yoy": [
+        414,
+        -264,
+        -183
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202506051685101826",
+      "sha256": "3ab836038acef3513e60309e72f2250cd1605ad79a0ace035d5ae5904fb88e20",
+      "retrieved": "2026-12-15T21:38:21.167322+08:00",
+      "id": "AP202506051685101826",
+      "day": "2025-06-05",
+      "entered": "2025-06-05 08:50:55",
+      "link_ms": 1749113455000,
+      "by": "2025-06-05",
+      "week": "22",
+      "cities": 18,
+      "wow": [
+        37,
+        -174,
+        -90
+      ],
+      "yoy": [
+        178,
+        -333,
+        -12
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202506091687684614",
+      "sha256": "d282f33f30e59f033871ec4367c4133fd9b456db375a8ed1dfd5f00071b0db4d",
+      "retrieved": "2026-12-15T21:38:21.505201+08:00",
+      "id": "AP202506091687684614",
+      "day": "2025-06-09",
+      "entered": "2025-06-09 17:00:44",
+      "link_ms": 1749489935000,
+      "by": "2025-06-10",
+      "week": "23",
+      "cities": 18,
+      "wow": [
+        -347,
+        -197,
+        -223
+      ],
+      "yoy": [
+        -123,
+        -545,
+        -205
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202506161692021065",
+      "sha256": "5cd0021ba3678fa1412a5cb71e9e396ae701b677cfce6ab2eca469a86c27e1ae",
+      "retrieved": "2026-12-15T21:38:21.757012+08:00",
+      "id": "AP202506161692021065",
+      "day": "2025-06-16",
+      "entered": "2025-06-16 16:52:52",
+      "link_ms": 1750191641000,
+      "by": "2025-06-18",
+      "week": "24",
+      "cities": 18,
+      "wow": [
+        414,
+        294,
+        211
+      ],
+      "yoy": [
+        315,
+        97,
+        -58
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202506241696660144",
+      "sha256": "ac9f10a172b0267e6f09dcab960404e6a6b5991b8d9863571e7d92d5d5d87dcd",
+      "retrieved": "2026-12-15T21:37:13.035436+08:00",
+      "id": "AP202506241696660144",
+      "day": "2025-06-24",
+      "entered": "2025-06-24 12:13:58",
+      "link_ms": 1750771797000,
+      "by": "2025-06-24",
+      "week": "25",
+      "cities": 18,
+      "wow": [
+        -16,
+        58,
+        52
+      ],
+      "yoy": [
+        8,
+        -49,
+        -32
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202507011700984766",
+      "sha256": "9556fff04f31e738ad67783a51c69168b7fb0090ef7d91c860f6f16c6bd7ecf1",
+      "retrieved": "2026-12-15T21:38:21.945314+08:00",
+      "id": "AP202507011700984766",
+      "day": "2025-07-01",
+      "entered": "2025-07-01 15:35:57",
+      "link_ms": 1751446871000,
+      "by": "2025-07-02",
+      "week": "26",
+      "cities": 18,
+      "wow": [
+        57,
+        -39,
+        -91
+      ],
+      "yoy": [
+        -1,
+        -34,
+        35
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202507081705162955",
+      "sha256": "dae342bcd77189b5551f04bad8f27f87d8cc9d643db9d09ef8750078dc842e8e",
+      "retrieved": "2026-12-15T21:38:22.268876+08:00",
+      "id": "AP202507081705162955",
+      "day": "2025-07-08",
+      "entered": "2025-07-08 15:21:14",
+      "link_ms": 1751993417000,
+      "by": "2025-07-09",
+      "week": "27",
+      "cities": 18,
+      "wow": [
+        -66,
+        -155,
+        -44
+      ],
+      "yoy": [
+        -97,
+        -72,
+        -152
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202507151709179320",
+      "sha256": "87dcfdc0bb702d78cbc224f904ba89de406ac8e46a1b4123899a0daa8ce7bf06",
+      "retrieved": "2026-12-15T21:38:22.609433+08:00",
+      "id": "AP202507151709179320",
+      "day": "2025-07-15",
+      "entered": "2025-07-15 09:38:25",
+      "link_ms": 1752577627000,
+      "by": "2025-07-15",
+      "week": "28",
+      "cities": 18,
+      "wow": [
+        -168,
+        -29,
+        -43
+      ],
+      "yoy": [
+        -117,
+        -284,
+        -98
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202507221713433678",
+      "sha256": "8fd8999de04bb48a282c93eee1af3c574d438de29962c0e3deaefcfe3d147c77",
+      "retrieved": "2026-12-15T21:38:22.811229+08:00",
+      "id": "AP202507221713433678",
+      "day": "2025-07-22",
+      "entered": "2025-07-22 09:39:21",
+      "link_ms": 1753179230000,
+      "by": "2025-07-22",
+      "week": "29",
+      "cities": 18,
+      "wow": [
+        -4,
+        116,
+        -13
+      ],
+      "yoy": [
+        -142,
+        -160,
+        -82
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202507291717640796",
+      "sha256": "6fa76c8edfadfe679e525c8be453e2858973bd321f0ef7e9a0f65d1368df4096",
+      "retrieved": "2026-12-15T21:38:23.135809+08:00",
+      "id": "AP202507291717640796",
+      "day": "2025-07-29",
+      "entered": "2025-07-29 11:28:53",
+      "link_ms": 1753871028000,
+      "by": "2025-07-30",
+      "week": "30",
+      "cities": 18,
+      "wow": [
+        11,
+        -18,
+        -70
+      ],
+      "yoy": [
+        -77,
+        -149,
+        -107
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202508061722451824",
+      "sha256": "df14f1f439a267269aa2cc34ccad402cb3939e486e63b7191cbb87dfe81dbfb8",
+      "retrieved": "2026-12-15T21:38:23.515608+08:00",
+      "id": "AP202508061722451824",
+      "day": "2025-08-06",
+      "entered": "2025-08-06 12:58:45",
+      "link_ms": 1754663835000,
+      "by": "2025-08-08",
+      "week": "31",
+      "cities": 18,
+      "wow": [
+        44,
+        -78,
+        -56
+      ],
+      "yoy": [
+        -39,
+        57,
+        -63
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202508111725484185",
+      "sha256": "92b4f2a5d21f7c5b4bfff981acd5ffc981c4e3df7da7f6769e5f2242afe06f14",
+      "retrieved": "2026-12-15T21:38:23.715838+08:00",
+      "id": "AP202508111725484185",
+      "day": "2025-08-11",
+      "entered": "2025-08-11 14:44:40",
+      "link_ms": 1755017173000,
+      "by": "2025-08-13",
+      "week": "32",
+      "cities": 18,
+      "wow": [
+        -141,
+        -32,
+        -66
+      ],
+      "yoy": [
+        -61,
+        -82,
+        63
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202508191730325058",
+      "sha256": "7ff3dcddc6a1308d2de43733f1a82dbeba55d16b4ea3e0398dc928a0e41510e0",
+      "retrieved": "2026-12-15T21:38:24.008193+08:00",
+      "id": "AP202508191730325058",
+      "day": "2025-08-19",
+      "entered": "2025-08-19 11:02:24",
+      "link_ms": 1755764730000,
+      "by": "2025-08-21",
+      "week": "33",
+      "cities": 18,
+      "wow": [
+        167,
+        -50,
+        -7
+      ],
+      "yoy": [
+        34,
+        -32,
+        -81
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202508261734693499",
+      "sha256": "3595d1beba814f14b6826aa092b19fa9525eb593810de8ffc82316dbcca3163d",
+      "retrieved": "2026-12-15T21:38:24.326076+08:00",
+      "id": "AP202508261734693499",
+      "day": "2025-08-26",
+      "entered": "2025-08-26 13:12:01",
+      "link_ms": 1756215333000,
+      "by": "2025-08-26",
+      "week": "34",
+      "cities": 18,
+      "wow": [
+        70,
+        143,
+        -77
+      ],
+      "yoy": [
+        60,
+        118,
+        -98
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202509111741655519",
+      "sha256": "12609af15d5e730552f3f296a95139b3f7281c84d5a28764276d3eb1d31cd6b2",
+      "retrieved": "2026-12-15T21:38:24.574987+08:00",
+      "id": "AP202509111741655519",
+      "day": "2025-09-11",
+      "entered": "2025-09-11 13:39:02",
+      "link_ms": 1757687462000,
+      "by": "2025-09-12",
+      "week": "36",
+      "cities": 18,
+      "wow": [
+        -92,
+        -128,
+        -99
+      ],
+      "yoy": [
+        6,
+        171,
+        45
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202509161744721739",
+      "sha256": "a9fe4805aa77a35b8ae1f31685d51865a6f45572914ee10c46fd466486d5f2d4",
+      "retrieved": "2026-12-15T21:37:13.253681+08:00",
+      "id": "AP202509161744721739",
+      "day": "2025-09-16",
+      "entered": "2025-09-16 13:51:02",
+      "link_ms": 1758030662000,
+      "by": "2025-09-16",
+      "week": "37",
+      "cities": 18,
+      "wow": [
+        -98,
+        219,
+        -127
+      ],
+      "yoy": [
+        -99,
+        339,
+        -357
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202510151762592231",
+      "sha256": "6bfa58fd0927db06a5834f2af274d91c7d3cfc20c55582f5b34495f006776b81",
+      "retrieved": "2026-12-15T21:33:16.560274+08:00",
+      "id": "AP202510151762592231",
+      "day": "2025-10-15",
+      "entered": "2025-10-15 15:45:41",
+      "link_ms": 1760543141000,
+      "by": "2025-10-15",
+      "week": "40-41",
+      "skip": "multiweek"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202510211766328458",
+      "sha256": "fbe0beb306aafb100de97af9ae206e9682513394ec331aa5eebb5e06a23afcd2",
+      "retrieved": "2026-12-15T21:38:24.881367+08:00",
+      "id": "AP202510211766328458",
+      "day": "2025-10-21",
+      "entered": "2025-10-21 17:20:46",
+      "link_ms": 1761067246000,
+      "by": "2025-10-22",
+      "week": "42",
+      "cities": 18,
+      "wow": [
+        2417,
+        1767,
+        1687
+      ],
+      "yoy": [
+        -251,
+        -369,
+        -328
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202510291771122657",
+      "sha256": "5db0094dfecd6b50624767a5b095f37ea45f65d2d70189a1aba3db093a8b7315",
+      "retrieved": "2026-12-15T21:38:25.206886+08:00",
+      "id": "AP202510291771122657",
+      "day": "2025-10-29",
+      "entered": "2025-10-29 10:15:15",
+      "link_ms": 1761733003000,
+      "by": "2025-10-29",
+      "week": "43",
+      "cities": 18,
+      "wow": [
+        -50,
+        -37,
+        -27
+      ],
+      "yoy": [
+        -257,
+        -325,
+        -168
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202511041774875499",
+      "sha256": "aab5b29173f2271ba05b1146ec63a2968db35433dfe9809664dda1bdf595f98c",
+      "retrieved": "2026-12-15T21:38:25.372383+08:00",
+      "id": "AP202511041774875499",
+      "day": "2025-11-04",
+      "entered": "2025-11-04 11:08:26",
+      "link_ms": 1762254506000,
+      "by": "2025-11-04",
+      "week": "44",
+      "cities": 18,
+      "wow": [
+        44,
+        -154,
+        -4
+      ],
+      "yoy": [
+        -280,
+        -372,
+        -225
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202511111779167188",
+      "sha256": "0473ae983c0a0034c2ec3186f818de38a7962f3ad2af4aa7ed085f16dbce7d5f",
+      "retrieved": "2026-12-15T21:38:25.738367+08:00",
+      "id": "AP202511111779167188",
+      "day": "2025-11-11",
+      "entered": "2025-11-11 10:10:34",
+      "link_ms": 1762855834000,
+      "by": "2025-11-11",
+      "week": "45",
+      "cities": 18,
+      "wow": [
+        -156,
+        2,
+        -109
+      ],
+      "yoy": [
+        -295,
+        -344,
+        -319
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202511181783476417",
+      "sha256": "f5678f715a56891c441af01629bdec5ef4367224494c77cf0c939ebc654a3f90",
+      "retrieved": "2026-12-15T21:38:26.061311+08:00",
+      "id": "AP202511181783476417",
+      "day": "2025-11-18",
+      "entered": "2025-11-18 08:15:26",
+      "link_ms": 1763453726000,
+      "by": "2025-11-18",
+      "week": "46",
+      "cities": 18,
+      "wow": [
+        119,
+        53,
+        -5
+      ],
+      "yoy": [
+        -164,
+        -275,
+        -276
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202511251788092110",
+      "sha256": "aa3fcca28e4a1cd01b6ae487023ae550842550a553cc3a329114094aabc94e6b",
+      "retrieved": "2026-12-15T21:38:26.174424+08:00",
+      "id": "AP202511251788092110",
+      "day": "2025-11-25",
+      "entered": "2025-11-25 16:43:20",
+      "link_ms": 1764089000000,
+      "by": "2025-11-26",
+      "week": "47",
+      "cities": 18,
+      "wow": [
+        -47,
+        34,
+        151
+      ],
+      "yoy": [
+        -192,
+        -248,
+        63
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202512031793190511",
+      "sha256": "3d58e7c0f45f08c1afb369c5fcad27e3635ed71c222f1a17fbac3d8d62a3322e",
+      "retrieved": "2026-12-15T21:38:26.569149+08:00",
+      "id": "AP202512031793190511",
+      "day": "2025-12-03",
+      "entered": "2025-12-03 16:48:17",
+      "link_ms": 1764780497000,
+      "by": "2025-12-04",
+      "week": "48",
+      "cities": 18,
+      "wow": [
+        40,
+        -75,
+        -60
+      ],
+      "yoy": [
+        -306,
+        -242,
+        -149
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202512121798840509",
+      "sha256": "515dc6ac5d81a1a9f127d0120c4302cb332e9083f93f2ee786ec5dcec1454a8b",
+      "retrieved": "2026-12-15T21:38:26.992337+08:00",
+      "id": "AP202512121798840509",
+      "day": "2025-12-12",
+      "entered": "2025-12-12 11:21:02",
+      "link_ms": 1765538462000,
+      "by": "2025-12-12",
+      "week": "49",
+      "cities": 18,
+      "wow": [
+        -78,
+        -65,
+        16
+      ],
+      "yoy": [
+        -429,
+        -535,
+        -319
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202512161801462704",
+      "sha256": "d7da859be24c8a286061960fc41eda225fecd8ffd46a6f148c73e5e8999dbd2f",
+      "retrieved": "2026-12-15T21:38:26.983538+08:00",
+      "id": "AP202512161801462704",
+      "day": "2025-12-16",
+      "entered": "2025-12-16 08:16:44",
+      "link_ms": 1765873004000,
+      "by": "2025-12-16",
+      "week": "50",
+      "cities": 18,
+      "wow": [
+        -15,
+        42,
+        -52
+      ],
+      "yoy": [
+        -397,
+        -474,
+        -253
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202512231806450758",
+      "sha256": "89b5dd3a674055adb3ec505540232adc1ff0b0bf01579d88928e4bae75689c62",
+      "retrieved": "2026-12-15T21:38:27.396533+08:00",
+      "id": "AP202512231806450758",
+      "day": "2025-12-23",
+      "entered": "2025-12-23 13:55:20",
+      "link_ms": 1766499336000,
+      "by": "2025-12-23",
+      "week": "51",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202512301811084631",
+      "sha256": "993fa58f2c67a9458db23d0b3dc2dccbcb01f3e580690acb0999913982dc124e",
+      "retrieved": "2026-12-15T21:38:27.845643+08:00",
+      "id": "AP202512301811084631",
+      "day": "2025-12-30",
+      "entered": "2025-12-30 08:25:55",
+      "link_ms": 1767083155000,
+      "by": "2025-12-30",
+      "week": "52",
+      "cities": 18,
+      "wow": [
+        162,
+        -17,
+        203
+      ],
+      "yoy": [
+        -262,
+        -399,
+        -173
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202601051815349019",
+      "sha256": "711e09e4f03145e781d395fbdbd57bc87e767f4fe55521a8d80394ca6575f7ef",
+      "retrieved": "2026-12-15T21:38:27.791155+08:00",
+      "id": "AP202601051815349019",
+      "day": "2026-01-05",
+      "entered": "2026-01-05 14:55:58",
+      "link_ms": 1767624958000,
+      "by": "2026-01-05",
+      "week": "1",
+      "cities": 18,
+      "wow": [
+        -200,
+        -228,
+        -467
+      ],
+      "yoy": [
+        -261,
+        -55,
+        -111
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202601131816964120",
+      "sha256": "c32f63b065e1abf4026e9d99e1474c8668f22a268da6ee2c7923c0e03a3e389c",
+      "retrieved": "2026-12-15T21:38:28.186017+08:00",
+      "id": "AP202601131816964120",
+      "day": "2026-01-13",
+      "entered": "2026-01-13 07:59:50",
+      "link_ms": 1768291190000,
+      "by": "2026-01-13",
+      "week": "2",
+      "cities": 18,
+      "wow": [
+        97,
+        453,
+        484
+      ],
+      "yoy": [
+        -233,
+        -217,
+        -168
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202601211818209000",
+      "sha256": "3be21085753bc016cc6f90dc09549b3f8630d8411cfbc035a5c4aee3e5f9891b",
+      "retrieved": "2026-12-15T21:38:28.579247+08:00",
+      "id": "AP202601211818209000",
+      "day": "2026-01-21",
+      "entered": "2026-01-21 17:15:19",
+      "link_ms": 1769015719000,
+      "by": "2026-01-22",
+      "week": "3",
+      "skip": "columns"
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202601271818448089",
+      "sha256": "3a15931e08a5163d7d237c95db18887a2ada32646b77f40efb19d1895c03ce86",
+      "retrieved": "2026-12-15T21:33:16.518274+08:00",
+      "id": "AP202601271818448089",
+      "day": "2026-01-27",
+      "entered": "2026-01-27 07:56:19",
+      "link_ms": 1769500579000,
+      "by": "2026-01-27",
+      "week": "4",
+      "cities": 18,
+      "wow": [
+        126,
+        41,
+        -40
+      ],
+      "yoy": [
+        287,
+        114,
+        100
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202602031819626810",
+      "sha256": "0bbf603b449dc318f663a7388706d6a2e3d93cc3af829585e6d6ae9389ef5915",
+      "retrieved": "2026-12-15T21:38:28.631984+08:00",
+      "id": "AP202602031819626810",
+      "day": "2026-02-03",
+      "entered": "2026-02-03 17:21:36",
+      "link_ms": 1770139296000,
+      "by": "2026-02-04",
+      "week": "5",
+      "cities": 18,
+      "wow": [
+        -6,
+        -74,
+        -69
+      ],
+      "yoy": [
+        11214,
+        8649,
+        3594
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202602161819940595",
+      "sha256": "dc11b04c069429ff90faae2d443695586d96b82b6203a5aa5d1578eaaea33f06",
+      "retrieved": "2026-12-15T21:38:28.966729+08:00",
+      "id": "AP202602161819940595",
+      "day": "2026-02-16",
+      "entered": "2026-02-16 10:15:08",
+      "link_ms": 1771355414000,
+      "by": "2026-02-18",
+      "week": "7",
+      "cities": 18,
+      "wow": [
+        -292,
+        -259,
+        -218
+      ],
+      "yoy": [
+        -263,
+        134,
+        68
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202603101820441410",
+      "sha256": "fdd6ad3b92fe3754fda13ddef3769b48cd9020cbdb4bf80458eaa9516519f607",
+      "retrieved": "2026-12-15T21:38:29.438286+08:00",
+      "id": "AP202603101820441410",
+      "day": "2026-03-10",
+      "entered": "2026-03-10 10:36:53",
+      "link_ms": 1773139013000,
+      "by": "2026-03-10",
+      "week": "10",
+      "cities": 18,
+      "wow": [
+        1046,
+        692,
+        684
+      ],
+      "yoy": [
+        -141,
+        -369,
+        -551
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202603191820643122",
+      "sha256": "6c70cb3a1d60316044aa328fb3610e2ee326c89521c99b03b7661225bebfb54d",
+      "retrieved": "2026-12-15T21:38:29.737883+08:00",
+      "id": "AP202603191820643122",
+      "day": "2026-03-19",
+      "entered": "2026-03-19 15:20:01",
+      "link_ms": 1773933601000,
+      "by": "2026-03-19",
+      "week": "11",
+      "cities": 18,
+      "wow": [
+        48,
+        203,
+        90
+      ],
+      "yoy": [
+        -196,
+        -302,
+        -265
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202603311820897181",
+      "sha256": "849c4d278014ba521137b853a72e470026dc14075ef623a3fbc763bfd75dc961",
+      "retrieved": "2026-12-15T21:38:29.802964+08:00",
+      "id": "AP202603311820897181",
+      "day": "2026-03-31",
+      "entered": "2026-03-31 10:15:17",
+      "link_ms": 1774952117000,
+      "by": "2026-03-31",
+      "week": "13",
+      "cities": 23,
+      "wow": [
+        98,
+        91,
+        101
+      ],
+      "yoy": [
+        68,
+        -88,
+        37
+      ]
+    },
+    {
+      "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202604071821040631",
+      "sha256": "5816b5c15e88c3bef53f0ff7bce9ecbc75c4075a7dc70b4b9131c01cafb00aaf",
+      "retrieved": "2026-12-15T21:33:16.517265+08:00",
+      "id": "AP202604071821040631",
+      "day": "2026-04-07",
+      "entered": "2026-04-07 15:09:41",
+      "link_ms": 1775574581000,
+      "by": "2026-04-07",
+      "week": "14",
+      "cities": 23,
+      "wow": [
+        -17,
+        -44,
+        -103
+      ],
+      "yoy": [
+        209,
+        251,
+        292
+      ]
+    }
+  ],
+  "extracted_at": "2026-12-15T21:43:09.892522+08:00"
+}

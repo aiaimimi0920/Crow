@@ -1,0 +1,1018 @@
+{
+  "2010Q3": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2010年第三季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "e746e4895854173ab4b99ef29989ae631f308e80d015b2d7919d70e578ce1e4c",
+    "strict": "2010-11-02",
+    "retrieved": "2026-12-15T06:27:45+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "43",
+        "nominal_pct": "10.5",
+        "excerpt": "城镇居民家庭人均可支配收入为14334元，同比增长10.5%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2010Q4": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2010年第四季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "f5f7c56b01e84d67ff87cf352776d5353be97e414c5aa651cd52924121ab58b6",
+    "strict": "2011-01-30",
+    "retrieved": "2026-12-15T06:27:45+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "41",
+        "nominal_pct": "11.3",
+        "excerpt": "城镇居民家庭人均可支配收入19109元，同比增长11.3％",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2011Q1": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2011年一季度中国货币政策执行报告(2).pdf",
+    "pdf_sha256": "db3471ad95b75496edba14f4fd7148f30d85da4b44c2979aaeb91a8e549846b8",
+    "strict": "2011-05-03",
+    "retrieved": "2026-12-15T06:27:47+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "42",
+        "nominal_pct": "12.3",
+        "excerpt": "城镇居民家庭人均可支配收入5963元，同比增长12.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2011Q2": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/zhengcehuobisi/upload/File/2011年第二季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "e93775e220314b4c13d47cc8803782675d2c53bc3118c1f66ce7d1c3107b8b03",
+    "strict": "2011-08-17",
+    "retrieved": "2026-12-15T06:27:48+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "43",
+        "nominal_pct": "13.2",
+        "excerpt": "城镇居民家庭人均可支配收入11041元，同比增长13.2%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2011Q3": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2011年第三季度中国货币政策执行报告(1).pdf",
+    "pdf_sha256": "7968abdabeadab24ba97b1b13ed5655dbc39716b4bc3a9b30dc326d022db3ffd",
+    "strict": "2011-11-16",
+    "retrieved": "2026-12-15T06:27:50+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "43",
+        "nominal_pct": "13.7",
+        "excerpt": "城镇居民家庭人均可支配收入为16301元，同比增长13.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2011Q4": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2011年第四季度中国货币政策执行报告20120215.pdf",
+    "pdf_sha256": "fa5818d55277cfa1f493974a8ae8f86ce8ebc041fb93aa8023406434fcfe5332",
+    "strict": "2012-03-06",
+    "retrieved": "2026-12-15T06:27:52+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "43",
+        "nominal_pct": "14.1",
+        "excerpt": "城镇居民家庭人均可支配收入为21810元，比上年增长14.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2012Q1": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第一季度中国货币政策执行报告(1).pdf",
+    "pdf_sha256": "3d85ee86bc0dab2483f7440fbf9052b9ece94ff0a7476e938a52d3419032fbd4",
+    "strict": "2012-05-10",
+    "retrieved": "2026-12-15T06:27:53+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "41",
+        "nominal_pct": "14",
+        "excerpt": "城镇居民家庭人均可支配收入6796元，同比增长14%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2012Q2": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第二季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "2c222f4693e23316a353a631e823683857a3da40726db8ba786c75bde2af270e",
+    "strict": "2012-08-02",
+    "retrieved": "2026-12-15T06:27:51+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "41",
+        "nominal_pct": "13.3",
+        "excerpt": "城镇居民家庭人均可支配收入12509元，同比增长13.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2012Q3": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第三季度货币政策执行报告.pdf",
+    "pdf_sha256": "10b549f57e1f9b9b5909ca790d8acf4ec995d3363ec62bc7160f8cb741285700",
+    "strict": "2012-11-02",
+    "retrieved": "2026-12-15T06:27:53+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "42",
+        "nominal_pct": "13.0",
+        "excerpt": "城镇居民家庭人均可支配收入1.8万元，同比增长13.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2012Q4": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第四季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "1d8c664a3db9f1bc2d90611029d016654eff5fbf97cca81aaa7f975b01714372",
+    "strict": "2013-02-06",
+    "retrieved": "2026-12-15T06:27:53+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "46",
+        "nominal_pct": "12.6",
+        "excerpt": "城镇居民家庭人均可支配收入2.5万元，比上年增长12.6%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2013Q1": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2013年第一季度货币政策执行报告.pdf",
+    "pdf_sha256": "b6455bc76237015cfdbf0605878f0ae5b9646b05110270fb096e29f267f6927b",
+    "strict": "2013-05-09",
+    "retrieved": "2026-12-15T06:27:56+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "40",
+        "nominal_pct": "9.3",
+        "excerpt": "城镇居民人均可支配收入7427元，同比名义增长9.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2013Q2": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2013年第二季度货币政策执行报告.pdf",
+    "pdf_sha256": "fb59ac6f2e469512abaf5bd20275f0e87e0f8b9514b1c4c371e5a79367fb2623",
+    "strict": "2013-08-02",
+    "retrieved": "2026-12-15T06:27:57+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "45",
+        "nominal_pct": "9.1",
+        "excerpt": "城镇居民家庭人均可支配收入13649元，同比增长9.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2013Q3": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2013%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E8%B4%A7%E6%94%BF%E6%8A%A5%E5%91%8A.pdf",
+    "pdf_sha256": "fc1c749a828b941a629a430a80617920773c41115ea683538f0517b6971a7a17",
+    "strict": "2013-11-05",
+    "retrieved": "2026-12-15T06:27:55+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "42",
+        "nominal_pct": "9.5",
+        "excerpt": "城镇居民人均可支配收入20169元，同比增长9.5%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2013Q4": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/zhengcehuobisi/upload/File/2013年第四季度中国货币政策执行报告(1).pdf",
+    "pdf_sha256": "dc7afb59a92ca6b03f329d40991e583765390262dd08dc1594d2b3336fed5969",
+    "strict": "2014-02-10",
+    "retrieved": "2026-12-15T06:27:56+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "48",
+        "nominal_pct": "9.7",
+        "excerpt": "城镇居民人均可支配收入26955元，比上年增长9.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2014Q1": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第一季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "b8cfc8259daa450fb84605019efdde0c399ce409efff96c6b9012737d4ed4bbf",
+    "strict": "2014-05-06",
+    "retrieved": "2026-12-15T06:27:56+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "41",
+        "nominal_pct": "9.8",
+        "excerpt": "城镇居民人均可支配收入8155元，同比增长9.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2014Q2": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第二季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "77e262baf3774d46eefce313243b501898e34907102c1dbbd2e643855ce22f58",
+    "strict": "2014-08-01",
+    "retrieved": "2026-12-15T06:27:58+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "43",
+        "nominal_pct": "9.6",
+        "excerpt": "城镇居民人均可支配收入14959元，同比增长9.6%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2014Q3": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第三季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "c540d9aafa1320ca68a81cb65d834ffb669de5893dafd424c6879a9b306661ad",
+    "strict": "2014-11-06",
+    "retrieved": "2026-12-15T06:27:59+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "45",
+        "nominal_pct": "9.3",
+        "excerpt": "城镇居民人均可支配收入22044元，同比名义增长9.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2014Q4": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第四季度中国货币政策执行报告.pdf",
+    "pdf_sha256": "4c9801c3338c5e42c6e0b72c45af573630e78e60db24d8c5a43cebbf55ad1a2c",
+    "strict": "2015-02-10",
+    "retrieved": "2026-12-15T06:27:59+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "48",
+        "nominal_pct": "9.0",
+        "excerpt": "城镇居民人均可支配收入28844元，比上年增长9.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2015Q1": {
+    "pdf": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2015年第一季度中国货币政策执行报告（定稿）.pdf",
+    "pdf_sha256": "9521b3cbeb5acf00853b5b4968a045bffd66ddd9a8bedcbd83a7a41ac30bceb1",
+    "strict": "2015-05-08",
+    "retrieved": "2026-12-15T06:28:00+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "49",
+        "nominal_pct": "8.3",
+        "excerpt": "城镇居民人均可支配收入8572元，同比名义增长8.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2015Q2": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212542928587/2015081010063854823.pdf",
+    "pdf_sha256": "561eb7a91634f11285ce7827f65d585c80bc63a0dad9cd6125dc6a55c5aa1bdb",
+    "strict": "2025-09-22",
+    "retrieved": "2026-12-15T06:28:00+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "45",
+        "nominal_pct": "8.1",
+        "excerpt": "城镇居民人均可支配收入15699元，同比名义增长8.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2015Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/4e34b7dafed8490d8612a70b893f479f/2015110619161324598.pdf",
+    "pdf_sha256": "d7cb2c71ed91a1e87fb5fb14f39868da66d3ad94a3033152fc85f832e1d47900",
+    "strict": "2015-11-06",
+    "retrieved": "2026-12-15T06:28:01+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "46",
+        "nominal_pct": "8.4",
+        "excerpt": "城镇居民人均可支配收入23512元，同比名义增长8.4%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2015Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/07e374fc36eb4328a61ce40bc4bf5a92/2016020614180047455.pdf",
+    "pdf_sha256": "0b2c9718e12adb7a6caa080587d3e8e6366f49c12f262fee1630cb7e85770c1a",
+    "strict": "2016-02-06",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "53",
+        "nominal_pct": "8.2",
+        "excerpt": "城镇居民人均可支配收入31195元，比上年增长8.2%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2016Q1": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/attachDir/2026/02/2026021219242718411.pdf",
+    "pdf_sha256": "e3f4ea2e00e7dc0730909262531a376444f2bce9bf0081419e8b32604071bb66",
+    "strict": "2026-02-12",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "46",
+        "nominal_pct": "8.0",
+        "excerpt": "城镇居民人均可支配收入9255元，同比增长8.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2016Q2": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/attachDir/2026/02/2026021219263577781.pdf",
+    "pdf_sha256": "be6a9cf1deefbc9d6f8a0e2e083b7c133653b30d02fca774f5ad00929b8e7b31",
+    "strict": "2026-02-12",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "49",
+        "nominal_pct": "8.0",
+        "excerpt": "城镇居民人均可支配收入16957元，同比名义增长8.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2016Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3066656/61ed5a0548c542428584bccc244c9d5c/2016110818532756152.pdf",
+    "pdf_sha256": "cc8f3dbd284d00474d1442a00690a62c03ea85a2f6d1877bce515d8d71eb6479",
+    "strict": "2016-11-08",
+    "retrieved": "2026-12-15T06:28:03+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "45",
+        "nominal_pct": "7.8",
+        "excerpt": "城镇居民人均可支配收入为25337元，同比名义增长7.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2016Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3066656/9f140965cb464e3bbd1904a84e5d7cde/2017021719463365852.pdf",
+    "pdf_sha256": "6bb454ecfcf07cc0bae457c30bc6b2cdebf8a95960cdb958d61540952268969d",
+    "strict": "2017-02-17",
+    "retrieved": "2026-12-15T06:28:04+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "50",
+        "nominal_pct": "7.8",
+        "excerpt": "城镇居民人均可支配收入为33616元，增长7.8%",
+        "implicit": false,
+        "page_split": false
+      },
+      "national": {
+        "scope": "national",
+        "page": "50",
+        "nominal_pct": "8.4",
+        "excerpt": "全国居民人均可支配收入为23821元，比上年增长8.4%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2017Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/f0b7f194d7a64548be1fa3aafbd5afd2/2017051310260490469.pdf",
+    "pdf_sha256": "bcb48a254c79d4f6f2d0f7d7dba424bd117def88a96c48f327168564050db171",
+    "strict": "2017-05-13",
+    "retrieved": "2026-12-15T06:28:04+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "45",
+        "nominal_pct": "7.9",
+        "excerpt": "城镇和农村居民人均可支配收入同比分别增长7.9%",
+        "implicit": false,
+        "page_split": false
+      },
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "8.5",
+        "excerpt": "全国居民人均可支配收入7184元，同比增长8.5%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2017Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/9bc9c93da8bb484ca0c0e6c5f6b340ac/2017081120382279077.pdf",
+    "pdf_sha256": "a96e1b6eedd482d70beee24e2dc6c11f42955be2d5668ebfc8356b46e073fdc7",
+    "strict": "2017-08-11",
+    "retrieved": "2026-12-15T06:28:04+08:00",
+    "income": {
+      "urban": {
+        "scope": "urban",
+        "page": "46",
+        "nominal_pct": "8.1",
+        "excerpt": "城镇居民人均可支配收入18322元，同比增长8.1%",
+        "implicit": false,
+        "page_split": false
+      },
+      "national": {
+        "scope": "national",
+        "page": "46",
+        "nominal_pct": "8.8",
+        "excerpt": "全国居民人均可支配收入12932元，同比增长8.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2017Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/276b9e82b6be48838149ecb311300ffe/2017111722303484177.pdf",
+    "pdf_sha256": "3e4662bd54f69f61b62c061dbe4dfa80493be36cb34547a0b657d4b315f99303",
+    "strict": "2017-11-17",
+    "retrieved": "2026-12-15T06:28:05+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "44",
+        "nominal_pct": "9.1",
+        "excerpt": "全国居民人均可支配收入19342元，同比名义增长9.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2017Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/4fb4583e076a4347bea80eee7da3dc92/2018021417311593282.pdf",
+    "pdf_sha256": "12c53e3bbc027b70beff838cb3381122aad1b8a64c2f335c5f27398c740a50fd",
+    "strict": "2018-02-14",
+    "retrieved": "2026-12-15T06:28:05+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "53-54",
+        "nominal_pct": "9.0",
+        "excerpt": "全国居民人均可支配收入25974元，同比增长9.0%",
+        "implicit": false,
+        "page_split": true
+      }
+    }
+  },
+  "2018Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/53003f83ca094cbbab9a5c6440dd148e/2018051717143540409.pdf",
+    "pdf_sha256": "2198ecbc7871f7539fd21f53fdfe18f535c2b0fadba9a66be6d63cbc848493a5",
+    "strict": "2018-05-17",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "8.8",
+        "excerpt": "全国居民人均可支配收入7815元，同比名义增长8.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2018Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/5dad7896c1c945c5be61518cb4a06605/2018081021363898908.pdf",
+    "pdf_sha256": "805c74a9fb8248b06a63872348d2361e0f0ea709551fd4beafd8ec7e9bbaee2a",
+    "strict": "2018-08-10",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "47",
+        "nominal_pct": "8.7",
+        "excerpt": "全国居民人均可支配收入14063元，同比增长8.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2018Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/2f27ca9be95f415ab75e6f597b93e167/2018110922231961722.pdf",
+    "pdf_sha256": "afa5fe5cfe20f4efd491c70e72ff9e32325a6a404e682cbe562bc9d98e005e92",
+    "strict": "2018-11-09",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "48",
+        "nominal_pct": "8.8",
+        "excerpt": "全国居民人均可支配收入21035元，同比名义增长8.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2018Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/f8d2bf5c14f940bcb7c8bf81df786d89/2019022119340790088.pdf",
+    "pdf_sha256": "31c9431a70f90bcdda609425e6fa78cd15081037fdc295881084273597eef406",
+    "strict": "2019-02-21",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "53",
+        "nominal_pct": "8.7",
+        "excerpt": "2018年居民人均可支配收入为28228元，比上年名义增长8.7%",
+        "implicit": true,
+        "page_split": false
+      }
+    }
+  },
+  "2019Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/e0d70bbde6d34378bde1fcc3713126ec/2019051720074058265.pdf",
+    "pdf_sha256": "aa18fa8ed4bf330475816864b08ff65f27e9a68c7ba72b0ae5cde261ad4ec563",
+    "strict": "2019-05-17",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "49",
+        "nominal_pct": "8.7",
+        "excerpt": "第一季度，居民人均可支配收入为8493元，同比名义增长8.7%",
+        "implicit": true,
+        "page_split": false
+      }
+    }
+  },
+  "2019Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/51f3cba3238746d6bce56101159d931e/2019080921013757815.pdf",
+    "pdf_sha256": "542cc6789a326549a584f1820986117707cf842657cf5f2c8b2110247c32046d",
+    "strict": "2019-08-09",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "49",
+        "nominal_pct": "8.8",
+        "excerpt": "全国居民人均可支配收入15294元，同比增长8.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2019Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/ed13cc6378964d7eb67a85649b922cd4/2019111521260575804.pdf",
+    "pdf_sha256": "13158a5878bdf0cc317118decefb61b31686010f73ee391c55932db9ba00cf16",
+    "strict": "2019-11-16",
+    "retrieved": "2026-12-15T06:28:08+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "8.8",
+        "excerpt": "全国居民人均可支配收入22882元，同比名义增长8.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2019Q4": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/3974306/2020021915550328541.pdf",
+    "pdf_sha256": "e5df0ac4843a17a2e686514a764b8c0be7e33c9664b085ca69e847f7c7a6f825",
+    "strict": "2020-04-29",
+    "retrieved": "2026-12-15T06:29:12+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "8.9",
+        "excerpt": "全国居民人均可支配收入30733元，比上年名义增长8.9%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2020Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/bf7154524a46409f866ef725fabee702/2020050922062289404.pdf",
+    "pdf_sha256": "8fa2bb148ab854961dc6d54cb3ea32b0f0ce6ad8ad88e8a254ee9ab7e7ea1034",
+    "strict": "2020-05-10",
+    "retrieved": "2026-12-15T06:28:09+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "0.8",
+        "excerpt": "全国居民人均可支配收入同比名义增长0.8%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2020Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/c4d5506cdc934984b4507cce3a9d6ae4/2020080617373334147.pdf",
+    "pdf_sha256": "cc1dd16690d87e34051e3265cb5bdf1ae8da6d534b90f18170ca4a8402a0c128",
+    "strict": "2020-08-06",
+    "retrieved": "2026-12-15T06:28:09+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "2.4",
+        "excerpt": "全国居民人均可支配收入15666元，同比名义增长2.4%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2020Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/d929ef3e77c149d5adf1c87316825101/2020112615473038246.pdf",
+    "pdf_sha256": "a1d75d96fe0dfc0ec26fdb039ad60739fa3835037d903e75a1f5b4b75edb7c0f",
+    "strict": "2020-11-26",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "47",
+        "nominal_pct": "3.9",
+        "excerpt": "全国居民人均可支配收入23781元，同比名义增长3.9%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2020Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/8d39aa9d730046c896289d17c09346d2/2021020821282167078.pdf",
+    "pdf_sha256": "54c3215d99b1a07c59115182e5ae630857936d367b2c397805fbe23ca8aaf295",
+    "strict": "2021-02-08",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "49",
+        "nominal_pct": "4.7",
+        "excerpt": "全国居民人均可支配收入32189元，比上年名义增长4.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2021Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/f13557ddebc344d2951a8c6b24a1ad1b/2021051118023165538.pdf",
+    "pdf_sha256": "647831f08e3308dfa159d6b2c533db3c68f878779dfce13507b3e74b99f7e7b0",
+    "strict": "2021-05-11",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "41",
+        "nominal_pct": "13.7",
+        "excerpt": "全国居民人均可支配收入同比名义增长13.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2021Q2": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/fileDir/resource/cms/2021/08/2021081015495988989.pdf",
+    "pdf_sha256": "ab88c6ebd9448b079d84e34b07e3e278e59b4d2d3c6fc5da26a5b6ccd8f45fa6",
+    "strict": "2021-08-10",
+    "retrieved": "2026-12-15T06:28:11+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "46",
+        "nominal_pct": "12.6",
+        "excerpt": "全国居民人均可支配收入名义增长12.6%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2021Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/a44fb8cdcea94ddbaa661a88938b5337/2021111919371343936.pdf",
+    "pdf_sha256": "5060c4377a5ea71f3993a54c5cb4bbcb77b801b8c67dab7575bbe17f2acfa20a",
+    "strict": "2021-11-19",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "10.4",
+        "excerpt": "全国居民人均可支配收入26265元，同比名义增长10.4%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2021Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/75d90372c9174bde9287c2c30935b477/2022021119311841777.pdf",
+    "pdf_sha256": "357a207ab30677ae9dab439d44a3b1207a681895f93f30a0b71902ed1604e050",
+    "strict": "2022-02-12",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "52",
+        "nominal_pct": "9.1",
+        "excerpt": "全国居民人均可支配收入35128元，比上年名义增长9.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2022Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/b455ea168faa400199173a3f02bd2db1/2022050917023223026.pdf",
+    "pdf_sha256": "ab7d65c04b398fcada79677485cec9cf5a5416b05a1df506319c427fac7549e5",
+    "strict": "2022-05-10",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "6.3",
+        "excerpt": "全国居民人均可支配收入10345元，同比名义增长6.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2022Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/2605ad0a2ae24eae961851ce56cce8f9/2022081019122441515.pdf",
+    "pdf_sha256": "aec3cfd9f85e070d4a9a5357e88d348051a2b67a26f10d4aee28090ca3339bb6",
+    "strict": "2022-08-10",
+    "retrieved": "2026-12-15T06:28:13+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "4.7",
+        "excerpt": "全国居民人均可支配收入18463元，同比名义增长4.7%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2022Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/41e6caf3396f4e96b37f400bfa148b6d/2022111619490056498.pdf",
+    "pdf_sha256": "80709b6c4572a78351347a7553207a5a8283d76965c2e3ef7c8048712a7f9c0b",
+    "strict": "2022-11-16",
+    "retrieved": "2026-12-15T06:28:13+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "46",
+        "nominal_pct": "5.3",
+        "excerpt": "全国居民人均可支配收入27650元，同比名义增长5.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2022Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/d7e45aa7d98c4664a9a6c2393d16787d/2023022418125754970.pdf",
+    "pdf_sha256": "4a72a20428f8cf29dc76ccab5420d910a59f236d209ad55c3f9ecc01faa9afe7",
+    "strict": "2023-02-24",
+    "retrieved": "2026-12-15T06:28:14+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "49",
+        "nominal_pct": "5.0",
+        "excerpt": "全国居民人均可支配收入36883元，同比名义增长5.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2023Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/487332be0c8c434aa096b8f5b8c9d66d/2023051516242315765.pdf",
+    "pdf_sha256": "8dbf9088eb5e9c22d0dfe037deaf0979dd7c57c3683fa593f4832c3b210aca9d",
+    "strict": "2023-05-15",
+    "retrieved": "2026-12-15T06:28:14+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "41",
+        "nominal_pct": "5.1",
+        "excerpt": "全国居民人均可支配收入10870元，同比名义增长5.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2023Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/e6dc129d48d9474cb6455691eee05766/2023081717054357626.pdf",
+    "pdf_sha256": "2429b7cc003fcea3aacf1b107529e0c37c10cde4c6b08cfa92354df09e9198fa",
+    "strict": "2023-08-17",
+    "retrieved": "2026-12-15T06:28:15+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "42",
+        "nominal_pct": "6.5",
+        "excerpt": "全国居民人均可支配收入19672元，同比名义增长6.5%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2023Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/1f14dbe28ec4408cbf45cee06f86808a/2023112817393565251.pdf",
+    "pdf_sha256": "60ad3e29e905a9f405e70733cb1ddeffa41fdcc6b9dcbe962e462b2422a2d455",
+    "strict": "2023-11-28",
+    "retrieved": "2026-12-15T06:28:15+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "44",
+        "nominal_pct": "6.3",
+        "excerpt": "全国居民人均可支配收入29398元，同比名义增长6.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2023Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/cd2196ad2fdf454a9207100c4acff45e/2024030610591528512.pdf",
+    "pdf_sha256": "c34996250367ae9535c0bb0992f5a048c81e3bc42976ae445950fadde77b6969",
+    "strict": "2024-03-06",
+    "retrieved": "2026-12-15T06:28:16+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "49",
+        "nominal_pct": "6.3",
+        "excerpt": "全国居民人均可支配收入39218元，同比名义增长6.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2024Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/5347949/4fcccad1c1b342c18c1832aa7469cac1/2024051109091110942.pdf",
+    "pdf_sha256": "47f20faeab5f882c80cd1f2b8219faf09f7d0c35e86c7218c0d85c219d61d5d9",
+    "strict": "2024-05-11",
+    "retrieved": "2026-12-15T06:28:16+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "42",
+        "nominal_pct": "6.2",
+        "excerpt": "全国居民人均可支配收入11539元，同比名义增长6.2%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2024Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/5347949/2025100917195573922/2025081217013923839.pdf",
+    "pdf_sha256": "5dd608c82394892c32a5d0d1d78fef401f3595e8122d6a0d6cfe4652c17101d2",
+    "strict": "2025-10-09",
+    "retrieved": "2026-12-15T06:28:17+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "5.4",
+        "excerpt": "全国居民人均可支配收入20733元，同比名义增长5.4%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2024Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/5347949/afbfa5df25ee45889d916a2819b60a43/2024110815410752868.pdf",
+    "pdf_sha256": "f8ee17abecc3b628f99c8d87b7867a6eb355f55c4e646854b2472b397da95481",
+    "strict": "2024-11-08",
+    "retrieved": "2026-12-15T06:28:17+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "5.2",
+        "excerpt": "全国居民人均可支配收入30941元，同比名义增长5.2%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2024Q4": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/5347949/ad0bc3efe0234fed8cc6260a134a6e95/2025022618190099812.pdf",
+    "pdf_sha256": "1a642956b21b758c04ae002a2eda12e12d64a4c00ff7a2e39201e75e9ba73ea3",
+    "strict": "2025-02-26",
+    "retrieved": "2026-12-15T06:28:18+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "46",
+        "nominal_pct": "5.3",
+        "excerpt": "全国居民人均可支配收入4.13万元，同比名义增长5.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2025Q1": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/f5c4690f2cbd40918bf24c2d39ac58af/2025091218344076234/2025081517321679368.pdf",
+    "pdf_sha256": "ca0d0af85241dbde98f21bc9442120fe2c4bd944999555ac27668c4277d26408",
+    "strict": "2025-09-12",
+    "retrieved": "2026-12-15T06:28:18+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "43",
+        "nominal_pct": "5.5",
+        "excerpt": "全国居民人均可支配收入1.2万元，同比名义增长5.5%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2025Q2": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/f5c4690f2cbd40918bf24c2d39ac58af/b3e8c1a2b07d4facb38f4a7426415252/2025081819132397368.pdf",
+    "pdf_sha256": "6c456ec683bb622c61eafbad95da6125739f739a0432e31156f61dbdbaea7fb2",
+    "strict": "2025-08-18",
+    "retrieved": "2026-12-15T06:28:19+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "45",
+        "nominal_pct": "5.3",
+        "excerpt": "全国居民人均可支配收入2.2万元，同比名义增长5.3%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2025Q3": {
+    "pdf": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/f5c4690f2cbd40918bf24c2d39ac58af/2025111413250965929/2025111111175096136.pdf",
+    "pdf_sha256": "9dcadcf181f1c8333e6493151d6893fcf8da50b03e5fa2bf195336b8dd8637b0",
+    "strict": "2025-11-14",
+    "retrieved": "2026-12-15T06:28:19+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "41",
+        "nominal_pct": "5.1",
+        "excerpt": "全国居民人均可支配收入3.3万元，同比名义增长5.1%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  },
+  "2025Q4": {
+    "pdf": "https://www.pbc.gov.cn/goutongjiaoliu/attachDir/2026/02/2026021019001885059.pdf",
+    "pdf_sha256": "1406e9f5aee0667643dd7fadb9b88a3fc98a38eb4b49ad9bca2bb3d1b1ccf751",
+    "strict": "2026-04-08",
+    "retrieved": "2026-12-15T06:28:19+08:00",
+    "income": {
+      "national": {
+        "scope": "national",
+        "page": "50",
+        "nominal_pct": "5.0",
+        "excerpt": "全国居民人均可支配收入4.3万元，同比名义增长5.0%",
+        "implicit": false,
+        "page_split": false
+      }
+    }
+  }
+}

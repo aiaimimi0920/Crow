@@ -1,0 +1,524 @@
+{
+  "4001471": {
+    "url": "https://www.chinanews.com.cn/house/2012/07-02/4001471.shtml",
+    "published": "2012-07-02",
+    "retrieved": "2026-12-16T12:56:56.365438+08:00",
+    "sha256": "227f3de35189f9fe332cbc90bdecc678fd9a872f8b1a8dff23d7280d791a1448",
+    "volume": [
+      "2012-06",
+      31,
+      "general",
+      "6月份北京个贷交易量大涨，环比5月份增长31%"
+    ]
+  },
+  "4155879": {
+    "url": "https://www.chinanews.com.cn/house/2012/09-04/4155879.shtml",
+    "published": "2012-09-04",
+    "retrieved": "2026-12-16T12:56:55.472354+08:00",
+    "sha256": "2ef435c567725f1a482e0c53f252a5d490d0abb9529f5aea9f8fb50d9a479e8a",
+    "volume": [
+      "2012-08",
+      -13,
+      "home",
+      "放贷笔数环比7月份下降13%"
+    ]
+  },
+  "4923648": {
+    "url": "https://www.chinanews.com.cn/house/2013/06-13/4923648.shtml",
+    "published": "2013-06-13",
+    "retrieved": "2026-12-16T12:54:32.952748+08:00",
+    "sha256": "cade735e674dc28b8163730e040c243e23ce0340426eca8c6a431bb9649e220c",
+    "speed": [
+      -1,
+      "放款时间也被一再拉长"
+    ]
+  },
+  "5012602": {
+    "url": "https://www.chinanews.com.cn/house/2013/07-08/5012602.shtml",
+    "published": "2013-07-08",
+    "retrieved": "2026-12-16T12:56:52.097315+08:00",
+    "sha256": "d48ce02d307072ae6ab8823bc5c89d5ac1955baa46380f80118617472da2e8e5",
+    "volume": [
+      "2013-06",
+      -15,
+      "general",
+      "环比5月下降15%"
+    ]
+  },
+  "5218909": {
+    "url": "https://www.chinanews.com.cn/cj/2013/08-29/5218909.shtml",
+    "published": "2013-08-29",
+    "retrieved": "2026-12-16T12:54:32.440826+08:00",
+    "sha256": "1f3d05b48232a700a18c85535eaa924352c806066f52d798a93f8d43b6e43638",
+    "speed": [
+      -1,
+      "部分银行放款时间已拉长"
+    ]
+  },
+  "5230841": {
+    "url": "https://www.chinanews.com.cn/fortune/2013/09-02/5230841.shtml",
+    "published": "2013-09-02",
+    "retrieved": "2026-12-16T12:56:52.071452+08:00",
+    "sha256": "566e20c02384671fc9be390a009c21c7f169dc2721da566bff928db65fb24646",
+    "volume": [
+      "2013-08",
+      13,
+      "general",
+      "8月个贷市场交易量环比上月增长13%"
+    ]
+  },
+  "5231124": {
+    "url": "https://www.chinanews.com.cn/house/2013/09-02/5231124.shtml",
+    "published": "2013-09-02",
+    "retrieved": "2026-12-16T12:56:27.422422+08:00",
+    "sha256": "5697aba5fad930d0cb76607d94c4cffdf3d7087346b3b51eb19cf50ef920767e",
+    "speed": [
+      -1,
+      "各大银行放款速度减慢"
+    ]
+  },
+  "5327987": {
+    "url": "https://www.chinanews.com.cn/cj/2013/09-27/5327987.shtml",
+    "published": "2013-09-27",
+    "retrieved": "2026-12-16T12:54:26.002100+08:00",
+    "sha256": "b32af8d431f69c5ff2d99349e07244f015d18276b6125769f2cd0adfd5e81a3b",
+    "speed": [
+      -1,
+      "相比年初延长了很多"
+    ]
+  },
+  "5360576": {
+    "url": "https://www.chinanews.com.cn/house/2013/10-10/5360576.shtml",
+    "published": "2013-10-10",
+    "retrieved": "2026-12-16T12:56:50.400154+08:00",
+    "sha256": "03b72d5b1fe5aa667ca548585b87fede6698dbc8d98b870732781817e982e71f",
+    "volume": [
+      "2013-09",
+      20,
+      "general",
+      "9月京城个贷市场交易量增幅明显，环比上月涨幅20%"
+    ]
+  },
+  "5542567": {
+    "url": "https://www.chinanews.com.cn/house/2013/11-25/5542567.shtml",
+    "published": "2013-11-25",
+    "retrieved": "2026-12-16T12:56:11.515281+08:00",
+    "sha256": "96676d0de8b9c1a96560df95df091420f6d54f088c139dab315858e02cb93b6c",
+    "speed": [
+      -1,
+      "放款周期的普遍拉长"
+    ]
+  },
+  "5588807": {
+    "url": "https://www.chinanews.com.cn/house/2013/12-06/5588807.shtml",
+    "published": "2013-12-06",
+    "retrieved": "2026-12-16T12:56:50.325064+08:00",
+    "sha256": "aae3f5f6db5028ce01c71aa209ca2d756bb95196caa08feab4a95a5aa07e4ad9",
+    "volume": [
+      "2013-11",
+      -30,
+      "general",
+      "环比10月个贷交易量跌幅在30%"
+    ]
+  },
+  "5653944": {
+    "url": "https://www.chinanews.com.cn/house/2013/12-24/5653944.shtml",
+    "published": "2013-12-24",
+    "retrieved": "2026-12-16T12:54:23.457538+08:00",
+    "sha256": "d46f85766802364cc565ab0bc53498e9d6af7ab0bc266ef8d170c7b989240b28",
+    "speed": [
+      -1,
+      "银行的放款周期逐步拉长"
+    ]
+  },
+  "5676496": {
+    "url": "https://www.chinanews.com.cn/house/2013/12-30/5676496.shtml",
+    "published": "2013-12-30",
+    "retrieved": "2026-12-16T12:56:49.536927+08:00",
+    "sha256": "0501c6db79abce5f90b9616f6bf8380e9305415be695000e5ef80b4660110202",
+    "volume": [
+      "2013-12",
+      -20,
+      "home",
+      "12月京房贷市场交易量环比11月跌幅在20%"
+    ]
+  },
+  "5899951": {
+    "url": "https://www.chinanews.com.cn/cj/2014/03-03/5899951.shtml",
+    "published": "2014-03-03",
+    "retrieved": "2026-12-16T12:53:30.052803+08:00",
+    "sha256": "4f55176bbfc4b0e34366c238404c25f2893784bc4d90c6b7f46ab3ae6018ea8c",
+    "volume": [
+      "2014-02",
+      -40,
+      "home",
+      "2月京城房贷市场交易量环比跌幅40%"
+    ]
+  },
+  "5921558": {
+    "url": "https://www.chinanews.com.cn/house/2014/03-07/5921558.shtml",
+    "published": "2014-03-07",
+    "retrieved": "2026-12-16T12:56:27.418653+08:00",
+    "sha256": "2357c8878d261f9461f26bb0c8a0ca6565b522b4ee4f68dba729fe4a9d355ea9",
+    "speed": [
+      -1,
+      "放款速度放慢"
+    ]
+  },
+  "5956877": {
+    "url": "https://www.chinanews.com.cn/house/2014/03-17/5956877.shtml",
+    "published": "2014-03-17",
+    "retrieved": "2026-12-16T12:54:23.354610+08:00",
+    "sha256": "ceccc671b1b4cc630cc3dc702aa93d5ec5ead80a55c59b95450c2bcdd37cd2c2",
+    "speed": [
+      -1,
+      "批贷和放款周期均有所延长"
+    ]
+  },
+  "6130784": {
+    "url": "https://www.chinanews.com.cn/house/2014/05-05/6130784.shtml",
+    "published": "2014-05-05",
+    "retrieved": "2026-12-16T12:56:49.471150+08:00",
+    "sha256": "72fd8da087dad631e691355eb81a1a93365d4a265da9aae271b670baee7d645c",
+    "volume": [
+      "2014-04",
+      -35,
+      "general",
+      "4月北京个贷市场的交易量环比上月下降35%"
+    ]
+  },
+  "6144560": {
+    "url": "https://www.chinanews.com.cn/house/2014/05-07/6144560.shtml",
+    "published": "2014-05-07",
+    "retrieved": "2026-12-16T12:54:31.203984+08:00",
+    "sha256": "a841164b16c37735dc4c7bd8ae3d3f8d9972d787e00647887afae94583d73cc7",
+    "speed": [
+      1,
+      "多家银行的放款时间加快"
+    ]
+  },
+  "6150934": {
+    "url": "https://www.chinanews.com.cn/house/2014/05-09/6150934.shtml",
+    "published": "2014-05-09",
+    "retrieved": "2026-12-16T12:54:22.634463+08:00",
+    "sha256": "222c52b2573500847d4e675928e2bcb756b8520aad5fe0fb7567cd72e302ffef",
+    "speed": [
+      0,
+      "多家银行房贷利率和放款周期都未变化"
+    ]
+  },
+  "6176564": {
+    "url": "https://www.chinanews.com.cn/cj/2014/05-16/6176564.shtml",
+    "published": "2014-05-16",
+    "retrieved": "2026-12-16T12:54:30.409432+08:00",
+    "sha256": "67855957bd46a69704353bedb2439ffe4c57092538f6b3fef91e8c47925c78f0",
+    "speed": [
+      -1,
+      "相比往年拉长一个月以上"
+    ]
+  },
+  "6241123": {
+    "url": "https://www.chinanews.com.cn/house/2014/06-04/6241123.shtml",
+    "published": "2014-06-04",
+    "retrieved": "2026-12-16T12:56:26.915008+08:00",
+    "sha256": "88f395c26654c170d077133f3ae137f89eec3be991251ff3d3fc0ddfec5bb788",
+    "volume": [
+      "2014-05",
+      -10,
+      "home",
+      "5月京城房贷市场的成交量较上月同期下降了10%"
+    ]
+  },
+  "6251435": {
+    "url": "https://www.chinanews.com.cn/cj/2014/06-06/6251435.shtml",
+    "published": "2014-06-06",
+    "retrieved": "2026-12-16T12:53:28.322124+08:00",
+    "sha256": "fe23299213a0730e2ccfa26047107568d46d10c22f425fab5a9edccc27d5be35",
+    "speed": [
+      0,
+      "放款时间仍较长，与4月份相比没有明显变化"
+    ]
+  },
+  "6349695": {
+    "url": "https://www.chinanews.com.cn/house/2014/07-04/6349695.shtml",
+    "published": "2014-07-04",
+    "retrieved": "2026-12-16T12:56:26.578665+08:00",
+    "sha256": "101fdce27d7b7e17e7bea726f08bddf2474bf3cb63f2885da5f105e5e5aae1be",
+    "speed": [
+      1,
+      "放款速度也有明显加快"
+    ]
+  },
+  "6448626": {
+    "url": "https://www.chinanews.com.cn/house/2014/08-01/6448626.shtml",
+    "published": "2014-08-01",
+    "retrieved": "2026-12-16T12:56:28.787808+08:00",
+    "sha256": "bc49d3e363c42998dcbc64f2d4a1348d05414350b623f5475cc88da88c933ddb",
+    "speed": [
+      1,
+      "银行放款提速"
+    ]
+  },
+  "6491676": {
+    "url": "https://www.chinanews.com.cn/house/2014/08-14/6491676.shtml",
+    "published": "2014-08-14",
+    "retrieved": "2026-12-16T12:56:48.677276+08:00",
+    "sha256": "68c473340f51658c0568989f3ed92325b4638d768a6f3edfd46ee67716b66972",
+    "volume": [
+      "2014-07",
+      15,
+      "home",
+      "7月京房贷市场成交量环比6月出现上涨趋势，涨幅为15%"
+    ]
+  },
+  "6502946": {
+    "url": "https://www.chinanews.com.cn/house/2014/08-18/6502946.shtml",
+    "published": "2014-08-18",
+    "retrieved": "2026-12-16T12:56:26.497910+08:00",
+    "sha256": "4133ff47ed8220a1194c6bf424b346c1cd70db30b5fd9598fe7132399dd75ae0",
+    "speed": [
+      1,
+      "最近放款速度加快了"
+    ]
+  },
+  "6756722": {
+    "url": "https://www.chinanews.com.cn/fortune/2014/11-06/6756722.shtml",
+    "published": "2014-11-06",
+    "retrieved": "2026-12-16T12:56:46.988398+08:00",
+    "sha256": "4f06b49a27bbeed239a3420b22e1716f807301514ff3c57a74f98d440511822c",
+    "volume": [
+      "2014-10",
+      30,
+      "home",
+      "10月京城住房贷款市场交易量环比上月涨幅30%"
+    ]
+  },
+  "7028457": {
+    "url": "https://www.chinanews.com.cn/house/2015/02-03/7028457.shtml",
+    "published": "2015-02-03",
+    "retrieved": "2026-12-16T12:56:46.188404+08:00",
+    "sha256": "9d335bceffed0b7ac07de00770cf29cfb21c22d08a8f0164a500aff9399dc75c",
+    "volume": [
+      "2015-01",
+      15,
+      "home",
+      "1月京城房贷市场交易量环比涨幅15%"
+    ]
+  },
+  "7244216": {
+    "url": "https://www.chinanews.com.cn/house/2015/04-30/7244216.shtml",
+    "published": "2015-04-30",
+    "retrieved": "2026-12-16T12:56:10.283959+08:00",
+    "sha256": "3dff95bb68258918275feb79be63ca9101497f352632fb0342bec778590f745b",
+    "volume": [
+      "2015-04",
+      15,
+      "general",
+      "4月北京个贷市场交易量环比上月上涨15%"
+    ]
+  },
+  "7354202": {
+    "url": "https://www.chinanews.com.cn/house/2015/06-19/7354202.shtml",
+    "published": "2015-06-19",
+    "retrieved": "2026-12-16T12:56:44.531411+08:00",
+    "sha256": "4fc709b3ab90fffc66f6712a8d3e583fcd15e09deb1d8576ba6185b4660f2d95",
+    "volume": [
+      "2015-05",
+      12,
+      "general",
+      "5月北京个贷市场成交量环比上涨12%"
+    ]
+  },
+  "7500698": {
+    "url": "https://www.chinanews.com.cn/fortune/2015/09-01/7500698.shtml",
+    "published": "2015-09-01",
+    "retrieved": "2026-12-16T12:54:28.585549+08:00",
+    "sha256": "998594b927ebc8696cfbfd7ce327dfe9422699f141f19fb0141c655c3faea5a2",
+    "volume": [
+      "2015-08",
+      -10,
+      "general",
+      "环比7月京个贷交易量下降10%"
+    ],
+    "speed": [
+      -1,
+      "放款时间拉长"
+    ]
+  },
+  "7602343": {
+    "url": "https://www.chinanews.com.cn/house/2015/11-03/7602343.shtml",
+    "published": "2015-11-03",
+    "retrieved": "2026-12-16T12:56:42.924851+08:00",
+    "sha256": "de1273f8015ad2a0c2ab4cf33c469fa781d16d4219b9a7acbd9220ba57c7d3e4",
+    "volume": [
+      "2015-10",
+      -10,
+      "general",
+      "10月京城个贷市场交易量环比9月同期跌幅10%"
+    ]
+  },
+  "7650147": {
+    "url": "https://www.chinanews.com.cn/house/2015/12-01/7650147.shtml",
+    "published": "2015-12-01",
+    "retrieved": "2026-12-16T12:54:21.545855+08:00",
+    "sha256": "5c37cb8ab03219fa7970741515230dc35fee161c1752a2d04d836438c99c0a45",
+    "volume": [
+      "2015-11",
+      8,
+      "general",
+      "11月北京个贷市场交易量环比上涨8%"
+    ],
+    "speed": [
+      -1,
+      "放款周期却普遍延长"
+    ]
+  },
+  "8084901": {
+    "url": "https://www.chinanews.com.cn/fortune/2016/12-06/8084901.shtml",
+    "published": "2016-12-06",
+    "retrieved": "2026-12-16T12:54:28.266035+08:00",
+    "sha256": "d18a6cee85d7c431912bf3415ddd273d15ff7b5aac6e0b42449e607e75b5ffef",
+    "volume": [
+      "2016-11",
+      -10,
+      "general",
+      "11月份北京个贷市场交易量环比前一个月小幅下跌10%"
+    ],
+    "speed": [
+      -1,
+      "放款速度已经开始趋缓"
+    ]
+  },
+  "8164246": {
+    "url": "https://www.chinanews.com.cn/house/2017/03-03/8164246.shtml",
+    "published": "2017-03-03",
+    "retrieved": "2026-12-16T12:56:42.151609+08:00",
+    "sha256": "ea4ee7def6d3b924ca452593f113cc0e7e4669104212799daf97b03bdfbd36e0",
+    "volume": [
+      "2017-02",
+      -22,
+      "home",
+      "2月北京房地产个贷市场交易量和上月相比继续呈现下滑态势，环比下滑22%"
+    ]
+  },
+  "8174017": {
+    "url": "https://www.chinanews.com.cn/house/2017/03-15/8174017.shtml",
+    "published": "2017-03-15",
+    "retrieved": "2026-12-16T12:56:09.869220+08:00",
+    "sha256": "b0ae46a739d50549c737ccd83bde1f61e7b70fdf19b8ef1c9fd00f5ea9e4965c",
+    "speed": [
+      -1,
+      "房贷整体放款的速度开始放慢"
+    ]
+  },
+  "8214117": {
+    "url": "https://www.chinanews.com.cn/cj/2017/05-03/8214117.shtml",
+    "published": "2017-05-03",
+    "retrieved": "2026-12-16T12:54:20.091356+08:00",
+    "sha256": "60563f09bc3bc0eb6f0905dab853f52dc6a2ea2c1f79615e19e865242364ee71",
+    "speed": [
+      -1,
+      "各家银行的放贷时间也普遍延长"
+    ]
+  },
+  "8249987": {
+    "url": "https://www.chinanews.com.cn/cj/2017/06-14/8249987.shtml",
+    "published": "2017-06-14",
+    "retrieved": "2026-12-16T12:54:20.085991+08:00",
+    "sha256": "bae78c1d1b4c5ef9d4fd98e2fca4d8eb73564291ac0866707412544055f49ba5",
+    "speed": [
+      -1,
+      "房贷放款周期相比之前出现了延长"
+    ]
+  },
+  "8282835": {
+    "url": "https://www.chinanews.com.cn/house/2017/07-20/8282835.shtml",
+    "published": "2017-07-20",
+    "retrieved": "2026-12-16T12:56:22.438987+08:00",
+    "sha256": "e2dccaee487f456d72148f7bb8040c735ef8777cebe9b58e88f42156b7c89160",
+    "speed": [
+      -1,
+      "银行放款速度却放慢了"
+    ]
+  },
+  "8304783": {
+    "url": "https://www.chinanews.com.cn/cj/2017/08-15/8304783.shtml",
+    "published": "2017-08-15",
+    "retrieved": "2026-12-16T12:56:22.361002+08:00",
+    "sha256": "0dd20ba5ab8d196b6f240a4d2d298d94568cdebec33e5039f74f32682b12277a",
+    "speed": [
+      1,
+      "房贷放款速度有所加快"
+    ]
+  },
+  "8335849": {
+    "url": "https://www.chinanews.com.cn/house/2017/09-20/8335849.shtml",
+    "published": "2017-09-20",
+    "retrieved": "2026-12-16T12:56:15.810570+08:00",
+    "sha256": "cdb2947e54811508f8ca2f8d6e501d4aeeeb7d6dfc9e8e6ddf1d9a55819e302d",
+    "speed": [
+      -1,
+      "各家银行房贷放款的时间继续拉长"
+    ]
+  },
+  "8456784": {
+    "url": "https://www.chinanews.com.cn/cj/2018/03-01/8456784.shtml",
+    "published": "2018-03-01",
+    "retrieved": "2026-12-16T12:56:21.907365+08:00",
+    "sha256": "574fe098f1e0e10c5bfa483133e089e0e7e2016240aa26e7dffdb805666d35f6",
+    "speed": [
+      1,
+      "放款速度较年前有所提高"
+    ]
+  },
+  "8489055": {
+    "url": "https://www.chinanews.com.cn/business/2018/04-12/8489055.shtml",
+    "published": "2018-04-12",
+    "retrieved": "2026-12-16T12:56:28.333977+08:00",
+    "sha256": "2a8127a56f07bad08d07f37bca6812f9f272b3a49918cba5084181e800d5962b",
+    "speed": [
+      -1,
+      "放贷周期延长"
+    ]
+  },
+  "8493178": {
+    "url": "https://www.chinanews.com.cn/house/2018/04-17/8493178.shtml",
+    "published": "2018-04-17",
+    "retrieved": "2026-12-16T12:56:09.687760+08:00",
+    "sha256": "1134bb7b2f423489e218e3b217a4e41220561c2f0e2238ef5ff91eb0d93d9dcd",
+    "speed": [
+      1,
+      "各银行的放款速度明显快了不少"
+    ]
+  },
+  "8583381": {
+    "url": "https://www.chinanews.com.cn/house/2018/07-30/8583381.shtml",
+    "published": "2018-07-30",
+    "retrieved": "2026-12-16T12:56:09.506678+08:00",
+    "sha256": "7bcdb2c2a60312a44adc9196754121a64acf298f218c484474340a4035a8a4df",
+    "speed": [
+      -1,
+      "放款速度变缓"
+    ]
+  },
+  "8802781": {
+    "url": "https://www.chinanews.com.cn/house/2019/04-08/8802781.shtml",
+    "published": "2019-04-08",
+    "retrieved": "2026-12-16T12:53:43.292944+08:00",
+    "sha256": "583fd5bc3b97e0a8e3ccac2167c3943d1a2620a28ae1866340357ae134549e7a",
+    "speed": [
+      1,
+      "放款速度也明显加快"
+    ]
+  },
+  "9975768": {
+    "url": "https://www.chinanews.com.cn/cj/2023/03-21/9975768.shtml",
+    "published": "2023-03-21",
+    "retrieved": "2026-12-16T12:55:56.172459+08:00",
+    "sha256": "5813f17c5988702a53ad62e13aba7ffc1b66c86235e4b882bf5d435d4dd3b15c",
+    "speed": [
+      1,
+      "二手房贷款放款周期明显缩短"
+    ]
+  }
+}

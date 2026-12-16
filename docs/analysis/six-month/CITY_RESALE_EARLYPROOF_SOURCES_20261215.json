@@ -1,0 +1,202 @@
+{
+  "archive_sha256": "21394cfc1936dfc690e5ee591dafdb10ec0c487db8f0b15cf3922ca86c49e738",
+  "sources": {
+    "jan.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919242.html",
+      "retrieved": "2026-12-15T07:41:45.412883+08:00",
+      "sha256": "df5fcc13c57235099e666b93ddd679808c0516f94d5c209461609fb122f15bb8"
+    },
+    "feb.html": {
+      "url": "https://www.stats.gov.cn/english/NewsEvents/201103/t20110322_26431.html",
+      "retrieved": "2026-12-15T07:41:47.230903+08:00",
+      "sha256": "b7746f503f428290084b563afb222a3d24b1d714712d601acc8b4695a9591770"
+    },
+    "mar.html": {
+      "url": "https://news.sina.com.cn/c/2011-04-18/104622312147.shtml",
+      "retrieved": "2026-12-15T07:40:45.782576+08:00",
+      "sha256": "1473c7ccab50338751964c43d1d0cfca41cfdd1c625f98ba999e8315db70b683"
+    },
+    "mar.jpeg": {
+      "url": "https://i3.sinaimg.cn/dy/2011/0418/U2107P1DT20110418104359.jpeg",
+      "retrieved": "2026-12-15T07:40:47.887334+08:00",
+      "sha256": "dca17db2d18cedfb30d152053a3ce9b844c8e79b5fdf9a50372882d49129ecc4"
+    },
+    "bosi.html": {
+      "url": "https://www.bosidata.com/fangdichanshuju1105/157198496C.html",
+      "retrieved": "2026-12-15T07:40:48.822398+08:00",
+      "sha256": "792587502650f8d6c35b4ac8a2f9e4703e9664b3a511858343e2e7cfa93187a3"
+    },
+    "apr.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919262.html",
+      "retrieved": "2026-12-15T07:41:48.520027+08:00",
+      "sha256": "11b47dd5fb11a72f3657ad8cd694c17418aa9243f0b942234dcac40745503170"
+    },
+    "may.html": {
+      "url": "https://finance.sina.com.cn/roll/20110618/100810012022.shtml",
+      "retrieved": "2026-12-15T07:40:46.987310+08:00",
+      "sha256": "34d2a02a6ec352c62d71ac4831f0624a634a8d6cc04e3acb0b855c9915cf5af7"
+    },
+    "cns.html": {
+      "url": "https://www.chinanews.com.cn/estate/2011/06-18/3120278.shtml",
+      "retrieved": "2026-12-15T07:41:39.740051+08:00",
+      "sha256": "11abe48a21264c4dd3e2c0752cb5a5cfdeeadd97df17710d937b7f45c13319bd"
+    }
+  },
+  "verified": {
+    "2011-01": {
+      "sources": [
+        "jan.html"
+      ],
+      "public_by_day": "2011-02-18",
+      "retrieved_by": "2026-12-15T07:41:45.412883+08:00",
+      "ticks": {
+        "北京": 1003,
+        "温州": 1021,
+        "武汉": 1004,
+        "宜昌": 1004
+      }
+    },
+    "2011-02": {
+      "sources": [
+        "feb.html"
+      ],
+      "public_by_day": "2011-03-22",
+      "retrieved_by": "2026-12-15T07:41:47.230903+08:00",
+      "ticks": {
+        "北京": 1004,
+        "温州": 1009,
+        "武汉": 1002,
+        "宜昌": 1001
+      }
+    },
+    "2011-03": {
+      "sources": [
+        "mar.html",
+        "bosi.html",
+        "mar.jpeg"
+      ],
+      "public_by_day": "2011-05-21",
+      "retrieved_by": "2026-12-15T07:40:48.822398+08:00",
+      "ticks": {
+        "北京": 999,
+        "温州": 998,
+        "武汉": 998,
+        "宜昌": 1001
+      }
+    },
+    "2011-04": {
+      "sources": [
+        "apr.html"
+      ],
+      "public_by_day": "2011-05-18",
+      "retrieved_by": "2026-12-15T07:41:48.520027+08:00",
+      "ticks": {
+        "北京": 1001,
+        "温州": 995,
+        "武汉": 1002,
+        "宜昌": 1000
+      }
+    }
+  },
+  "march_visual_3_columns": {
+    "北京": [
+      999,
+      1019,
+      1014
+    ],
+    "武汉": [
+      998,
+      1031,
+      1020
+    ],
+    "温州": [
+      998,
+      1172,
+      1093
+    ],
+    "宜昌": [
+      1001,
+      1015,
+      1019
+    ]
+  },
+  "unconfirmed": {
+    "2011-05": {
+      "numeric_only": {
+        "北京": 998,
+        "温州": 995,
+        "武汉": 999,
+        "宜昌": 1002
+      },
+      "listed_as_falling": {
+        "北京": true,
+        "武汉": true,
+        "温州": true,
+        "宜昌": false
+      },
+      "public_by_day": null,
+      "reason": "second_source_not_numeric"
+    }
+  },
+  "prior_sha256": "cc8887b0e49fea235494e2cb09b24518b32a0a49be9a5794496be8ef67992aeb",
+  "gaps": {
+    "2011-05": {
+      "initial_unavailable": [
+        "2011-03"
+      ],
+      "revision_unavailable": [
+        "2011-03"
+      ],
+      "revision_by": "2011-05-18",
+      "continuity_gaps": [
+        "2011-05"
+      ]
+    },
+    "2011-06": {
+      "initial_unavailable": [],
+      "revision_unavailable": [
+        "2011-05"
+      ],
+      "revision_by": null,
+      "continuity_gaps": [
+        "2011-05"
+      ]
+    },
+    "2011-07": {
+      "initial_unavailable": [
+        "2011-05"
+      ],
+      "revision_unavailable": [
+        "2011-05"
+      ],
+      "revision_by": "2011-07-18",
+      "continuity_gaps": [
+        "2011-05"
+      ]
+    },
+    "2011-08": {
+      "initial_unavailable": [
+        "2011-05"
+      ],
+      "revision_unavailable": [
+        "2011-05"
+      ],
+      "revision_by": "2011-08-18",
+      "continuity_gaps": [
+        "2011-05"
+      ]
+    },
+    "2011-09": {
+      "initial_unavailable": [
+        "2011-05"
+      ],
+      "revision_unavailable": [],
+      "revision_by": "2011-09-18",
+      "continuity_gaps": [
+        "2011-05"
+      ]
+    }
+  },
+  "new_paired_origins": [],
+  "verified_forecast_accuracy": null
+}

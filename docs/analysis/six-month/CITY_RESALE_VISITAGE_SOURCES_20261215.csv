@@ -1,0 +1,7 @@
+id,city,month,kind,side,quote,published,url,sha256
+4299439,北京,2012-10,M,1,带领客户看房量增加了近二成,2012-11-03,https://www.chinanews.com.cn/house/2012/11-03/4299439.shtml,efe31109f18845613a3e9e88e94caa5e2aedf464527d2a16ff251955df872a83
+6467086,北京,2014-07,D,1,7月份日均新增看房量与6月相比上升了18.4%,2014-08-07,https://www.chinanews.com.cn/house/2014/08-07/6467086.shtml,40560787a68cf7e234b51c08d5065f25f46d4e074af7de3972b0738979e06219
+8167348,北京,2017-02,M,1,看房量和实际签约量都比1月份有所上涨,2017-03-07,https://www.chinanews.com.cn/sh/2017/03-07/8167348.shtml,c894145748d546a949b7cb1f207c89d3a5300c86130353b152355bc2a5417d08
+8671105,北京,2018-10,M,-1,10月新增带看客源量环比下滑1.3%,2018-11-08,https://www.chinanews.com.cn/house/2018/11-08/8671105.shtml,70e8b00d26bdea092e2da090c2707e22ebd8e397461b47228873d505b0425388
+8974704,北京,2019-09,X,-1,北京市9月份带看次数为37.62万次，环比8月份的42.13万次，更是直接下跌了10.7%,2019-10-10,https://www.chinanews.com.cn/cj/2019/10-10/8974704.shtml,568008502a6f25f38c57ec6691917390ba7b67b8d218bc85e6d7ead100f5297e
+9253778,北京,2020-07,M,1,7月带客户看房量环比增长34%,2020-08-01,https://www.chinanews.com.cn/cj/2020/08-01/9253778.shtml,d41ef9b00d66ca581d5c5a35655d97d2760c4af02b3ddfade67be18907fb44ba

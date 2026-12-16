@@ -1,0 +1,110 @@
+[
+  {
+    "city": "济南",
+    "month": "2022-05",
+    "years": 0,
+    "kind": "shift",
+    "scope": "二手房持证满两年改网签满两年持证",
+    "marker": "规定二手房的限售条件由取得不动产权证满2年，调整为限购区域内住房网签满2年持证交易",
+    "url": "https://www.chinanews.com.cn/cj/2022/05-26/9763923.shtml",
+    "posted": "2022-05-26",
+    "retrieved": "2026-12-16T13:59:52.432522+08:00",
+    "sha256": "d799f5b603acc1d37a63c55620ce6245eeccdc9915116d13e621fb1c4dcd5407"
+  },
+  {
+    "city": "厦门",
+    "month": "2023-04",
+    "years": 0,
+    "kind": "shift",
+    "scope": "取报道月，不推断执行日",
+    "marker": "限售政策由之前的取得不动产权证日期之日起2年限售，改为网签之日起2年限售",
+    "url": "https://www.chinanews.com.cn/cj/2023/04-07/9985605.shtml",
+    "posted": "2023-04-07",
+    "retrieved": "2026-12-16T13:59:59.110566+08:00",
+    "sha256": "73f62a24fd501f5f48a95524718de334906a6012f837171b91c7cb6bf65a4d2e"
+  },
+  {
+    "city": "济南",
+    "month": "2023-09",
+    "years": 0,
+    "kind": "open",
+    "scope": "商品住房持证可上市",
+    "marker": "商品住房取得《不动产权证书》后即可上市交易",
+    "url": "https://www.chinanews.com.cn/cj/2023/09-12/10076221.shtml",
+    "posted": "2023-09-12",
+    "retrieved": "2026-12-16T13:59:43.211457+08:00",
+    "sha256": "6769663fa93edc4de25e33b6f0a13449bc915988d6bea76076434625b75026de"
+  },
+  {
+    "city": "青岛",
+    "month": "2023-09",
+    "years": 0,
+    "kind": "open",
+    "scope": "全市商品住房持证可上市",
+    "marker": "在本市范围内，商品住房取得《不动产权证书》可上市交易",
+    "url": "https://www.chinanews.com.cn/cj/2023/09-12/10076221.shtml",
+    "posted": "2023-09-12",
+    "retrieved": "2026-12-16T13:59:43.211457+08:00",
+    "sha256": "6769663fa93edc4de25e33b6f0a13449bc915988d6bea76076434625b75026de"
+  },
+  {
+    "city": "大连",
+    "month": "2023-09",
+    "years": 0,
+    "kind": "open",
+    "scope": "全域取消限售",
+    "marker": "大连全市域进行房屋交易均不再受限购限售政策影响",
+    "url": "https://www.chinanews.com.cn/cj/2023/09-18/10079631.shtml",
+    "posted": "2023-09-18",
+    "retrieved": "2026-12-16T13:59:46.541946+08:00",
+    "sha256": "40ec025476c7736e70f85d032660160c07f918568c1ad2e1ebac0dc15c10b6b5"
+  },
+  {
+    "city": "昆明",
+    "month": "2023-11",
+    "years": 0,
+    "kind": "open",
+    "scope": "废止2017和2018年相关政策",
+    "marker": "昆明市宣布废止2017年、2018年出台的相关房地产政策",
+    "url": "https://www.chinanews.com.cn/cj/2023/11-16/10112707.shtml",
+    "posted": "2023-11-16",
+    "retrieved": "2026-12-16T13:59:40.728985+08:00",
+    "sha256": "5a56d1d6c12b4ae452bb006edef4538316a301005649e325b9adb866bae58362"
+  },
+  {
+    "city": "广州",
+    "month": "2024-07",
+    "years": 0,
+    "kind": "open",
+    "scope": "回顾新政，取报道月，不提前",
+    "marker": "楼市新政取消限售、首付和利率下降、二手住宅挂牌量增加",
+    "url": "https://www.chinanews.com.cn/cj/2024/07-04/10245675.shtml",
+    "posted": "2024-07-04",
+    "retrieved": "2026-12-16T14:00:02.078618+08:00",
+    "sha256": "a816b9d2be5ee0b6478625c0f62843b0ef9ccdb80c29b18e395decd4403c2655"
+  },
+  {
+    "city": "深圳",
+    "month": "2024-10",
+    "years": 0,
+    "kind": "open",
+    "scope": "商品住房转让限制",
+    "marker": "取消商品住房和商务公寓转让限制，商品住房和商务公寓取得不动产权登记证书后可上市交易",
+    "url": "https://www.chinanews.com.cn/cj/2024/09-30/10295309.shtml",
+    "posted": "2024-09-30",
+    "retrieved": "2026-12-16T14:00:01.643100+08:00",
+    "sha256": "a97287462e8450b50d3f8d3dfbc6f490be80b3ba56a33d1b239025568e2a8988"
+  },
+  {
+    "city": "无锡",
+    "month": "2025-04",
+    "years": 0,
+    "kind": "open",
+    "scope": "报道上月取消限售",
+    "marker": "无锡取消限售并暂停市区新建商品住房销售价格备案",
+    "url": "https://www.chinanews.com.cn/cj/2025/05-01/10409276.shtml",
+    "posted": "2025-05-01",
+    "retrieved": "2026-12-16T13:59:41.543819+08:00",
+    "sha256": "b176edb444e6217d90c25544729fa37d99f5f44da63014a948ab7ff42c320a3a"
+  }
+]

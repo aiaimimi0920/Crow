@@ -1,0 +1,638 @@
+{
+  "index": [
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20220101&toDate=20220630&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "5ff585424945f88ac8fd3cf8e13f45fcfbafa26eb4f91d1cd6aa116236792b20",
+      "retrieved": "2026-12-16T15:02:20.273959+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20220701&toDate=20221231&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "01bb3659ea146eaaf648d8ec46b8671052ea27aaa128d8dcb24292dacb8cefa4",
+      "retrieved": "2026-12-16T15:02:23.680644+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20230101&toDate=20230630&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "166e9bb67dadcd66289857c8b7d0cd8862c2c85ed3514b1a5741394d8b276766",
+      "retrieved": "2026-12-16T15:02:20.338120+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20230701&toDate=20231231&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "16e09c6ba89e4ec1a605d704f4d30f51ae95e00cf970785f696bf03b3335e497",
+      "retrieved": "2026-12-16T15:02:23.717066+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20240101&toDate=20240630&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "023486f783baa6fb5f7eece0ba540588f4faa0f4a9c6cb356581f53cef4d50d5",
+      "retrieved": "2026-12-16T15:02:20.311348+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20240701&toDate=20241231&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "1dec730e0ff08ac53b0a34e13dd1b6c19ea43578e720b3c40840fb759ef7ac0d",
+      "retrieved": "2026-12-16T15:02:25.436773+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20250101&toDate=20250630&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "73fde76870ffaa6c8cf3167419877aef28be19b13b1078284612f83512fd413b",
+      "retrieved": "2026-12-16T15:02:21.280725+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20250701&toDate=20251231&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "1c06aeb5cab7d98cdf1bcdbce806743e1ab4bb83545d2b51b114103e1b99d930",
+      "retrieved": "2026-12-16T15:02:25.041659+08:00"
+    },
+    {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000152418&documentType=-1&fromDate=20260101&toDate=20260430&title=&searchType=0&lang=EN&rowRange=200",
+      "sha256": "67a883b192f4ac049d1ab5098cef934966f739f357c9b147b0fdf417badeb9c0",
+      "retrieved": "2026-12-16T15:02:22.708752+08:00"
+    }
+  ],
+  "quarters": {
+    "2022Q1": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0531/2022053101019.pdf",
+      "sha256": "ad3f179ea8cc9629164ef075eb3fff5bb8c231849a3509688e2e5a52be524be7",
+      "retrieved": "2026-12-16T15:02:27.264015+08:00",
+      "listed": "2022-05-31T18:00:00+08:00",
+      "title": "KE HOLDINGS INC. ANNOUNCES FIRST QUARTER 2022 UNAUDITED\nFINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          2017,
+          3450
+        ],
+        "network": [
+          1724,
+          3284
+        ],
+        "existing": [
+          3741,
+          -445
+        ],
+        "new": [
+          1927,
+          -439
+        ]
+      }
+    },
+    "2022Q2": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0823/2022082300545.pdf",
+      "sha256": "102a79f73907678092b1645e542fcb7ace180aa90bccf61abe96a12ab57dfd22",
+      "retrieved": "2026-12-16T15:02:27.166744+08:00",
+      "listed": "2022-08-23T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES SECOND QUARTER 2022 UNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1635,
+          3095
+        ],
+        "network": [
+          2299,
+          3425
+        ],
+        "existing": [
+          3935,
+          -396
+        ],
+        "new": [
+          2227,
+          -553
+        ]
+      }
+    },
+    "2022Q3": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1130/2022113001030.pdf",
+      "sha256": "834faf059d82ce22a343e57b4070c63686a88657397b089b6e5a961c302582d3",
+      "retrieved": "2026-12-16T15:02:27.198869+08:00",
+      "listed": "2022-11-30T18:01:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES THIRD QUARTER 2022 UNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          2197,
+          1853
+        ],
+        "network": [
+          2293,
+          1929
+        ],
+        "existing": [
+          4490,
+          187
+        ],
+        "new": [
+          2615,
+          -362
+        ]
+      }
+    },
+    "2022Q4": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0316/2023031600830.pdf",
+      "sha256": "d218f1254a30271698416176f564a9ad4945809c1c681a5a904d3e8f468b7f7b",
+      "retrieved": "2026-12-16T15:02:27.376263+08:00",
+      "listed": "2023-03-16T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES FOURTH QUARTER AND\nFISCAL YEAR 2022 UNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1614,
+          1949
+        ],
+        "network": [
+          1985,
+          1597
+        ],
+        "existing": [
+          3599,
+          15
+        ],
+        "new": [
+          2635,
+          -261
+        ]
+      }
+    },
+    "2023Q1": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0518/2023051800601.pdf",
+      "sha256": "e1af39b3464f95fd74365423b306e2bd0e383965f60f25093c37efdddc9680c7",
+      "retrieved": "2026-12-16T15:02:28.952956+08:00",
+      "listed": "2023-05-18T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES FIRST QUARTER 2023 UNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          2888,
+          2017
+        ],
+        "network": [
+          3755,
+          1724
+        ],
+        "existing": [
+          6643,
+          776
+        ],
+        "new": [
+          2779,
+          442
+        ]
+      }
+    },
+    "2023Q2": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0831/2023083101088.pdf",
+      "sha256": "06dc1beba3f4c3627dd1abea6382080db5cb6c2696cc4202adb446b11bb6c197",
+      "retrieved": "2026-12-16T15:02:28.975655+08:00",
+      "listed": "2023-08-31T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES SECOND QUARTER 2023 UNAUDITED FINANCIAL RESULTS, UPSIZING AND EXTENSION OF SHARE REPURCHASE PROGRAM AND A SPECIAL CASH DIVIDEND",
+      "values": {
+        "lianjia": [
+          1794,
+          1635
+        ],
+        "network": [
+          2771,
+          2299
+        ],
+        "existing": [
+          4565,
+          160
+        ],
+        "new": [
+          2950,
+          324
+        ]
+      }
+    },
+    "2023Q3": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1108/2023110800703.pdf",
+      "sha256": "f249771a6b88de75df6c4bc6ae980b164e8a923aadd78d566017bedce51d8d46",
+      "retrieved": "2026-12-16T15:02:29.107855+08:00",
+      "listed": "2023-11-08T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES THIRD QUARTER 2023\nUNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1912,
+          2197
+        ],
+        "network": [
+          2478,
+          2293
+        ],
+        "existing": [
+          4390,
+          -22
+        ],
+        "new": [
+          1921,
+          -265
+        ]
+      }
+    },
+    "2023Q4": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0314/2024031400923.pdf",
+      "sha256": "7ca2f08f95de61511962f3e6a869f0c896eecfb97ac42c93fc590fc45215200b",
+      "retrieved": "2026-12-16T15:02:29.189102+08:00",
+      "listed": "2024-03-14T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES FOURTH QUARTER AND\nFISCAL YEAR 2023 UNAUDITED FINANCIAL RESULTS\nAND\nA FINAL CASH DIVIDEND",
+      "values": {
+        "lianjia": [
+          1881,
+          1614
+        ],
+        "network": [
+          2800,
+          1985
+        ],
+        "existing": [
+          4681,
+          301
+        ],
+        "new": [
+          2380,
+          -97
+        ]
+      }
+    },
+    "2024Q1": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301009.pdf",
+      "sha256": "e5079c62c6960d867a8d7e9dc533c22653ed12e7f9b3185820854b66ee2ab82f",
+      "retrieved": "2026-12-16T15:02:30.755863+08:00",
+      "listed": "2024-05-23T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES FIRST QUARTER\n2024 UNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1792,
+          2888
+        ],
+        "network": [
+          2740,
+          3755
+        ],
+        "existing": [
+          4532,
+          -318
+        ],
+        "new": [
+          1518,
+          -454
+        ]
+      }
+    },
+    "2024Q2": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0812/2024081200792.pdf",
+      "sha256": "b9696a1e8cb019ed09c95ae042759097471ad9340ae0e6cc50abe86e1d779fd6",
+      "retrieved": "2026-12-16T15:02:30.835605+08:00",
+      "listed": "2024-08-12T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES SECOND QUARTER 2024 UNAUDITED FINANCIAL RESULTS AND UPSIZING AND EXTENSION OF SHARE REPURCHASE PROGRAM",
+      "values": {
+        "lianjia": [
+          2332,
+          1794
+        ],
+        "network": [
+          3375,
+          2771
+        ],
+        "existing": [
+          5707,
+          250
+        ],
+        "new": [
+          2353,
+          -202
+        ]
+      }
+    },
+    "2024Q3": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1121/2024112100813.pdf",
+      "sha256": "48f3baac34146fd63d6f716fb7f0eaf4a9feb5ce512066480caa623d4dd88b15",
+      "retrieved": "2026-12-16T15:02:30.835605+08:00",
+      "listed": "2024-11-21T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES THIRD QUARTER 2024\nUNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1945,
+          1912
+        ],
+        "network": [
+          2833,
+          2478
+        ],
+        "existing": [
+          4778,
+          88
+        ],
+        "new": [
+          2276,
+          184
+        ]
+      }
+    },
+    "2024Q4": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0318/2025031801191.pdf",
+      "sha256": "5a56d7700f59c0a56f656b1db9fba5a874204236cb762c0f6c717407ad9ddf87",
+      "retrieved": "2026-12-16T15:02:30.847114+08:00",
+      "listed": "2025-03-18T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES FOURTH QUARTER AND FISCAL YEAR 2024 UNAUDITED FINANCIAL RESULTS AND A FINAL CASH DIVIDEND",
+      "values": {
+        "lianjia": [
+          3117,
+          1881
+        ],
+        "network": [
+          4332,
+          2800
+        ],
+        "existing": [
+          7448,
+          591
+        ],
+        "new": [
+          3553,
+          493
+        ]
+      }
+    },
+    "2025Q1": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0515/2025051500873.pdf",
+      "sha256": "72e9c91b5dbaeb59bdce0bba32c38aa492166db618c333a9ad383e9f4431001f",
+      "retrieved": "2026-12-16T15:02:33.118303+08:00",
+      "listed": "2025-05-15T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES FIRST QUARTER 2025\nUNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          2214,
+          1792
+        ],
+        "network": [
+          3589,
+          2740
+        ],
+        "existing": [
+          5803,
+          281
+        ],
+        "new": [
+          2322,
+          530
+        ]
+      }
+    },
+    "2025Q2": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0826/2025082600972.pdf",
+      "sha256": "58788552efff8d4b243aa5fc86a73f1181984ddbc4d9f486b3710b17b05b2715",
+      "retrieved": "2026-12-16T15:02:33.165273+08:00",
+      "listed": "2025-08-26T18:04:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES SECOND QUARTER 2025 UNAUDITED FINANCIAL RESULTS AND UPSIZING AND EXTENSION OF SHARE REPURCHASE PROGRAM",
+      "values": {
+        "lianjia": [
+          2131,
+          2332
+        ],
+        "network": [
+          3704,
+          3375
+        ],
+        "existing": [
+          5835,
+          22
+        ],
+        "new": [
+          2554,
+          85
+        ]
+      }
+    },
+    "2025Q3": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1110/2025111000729.pdf",
+      "sha256": "45f4e08ebdbb500942284db4283d157c9b2fa955ad311f76aed8af0f625b7654",
+      "retrieved": "2026-12-16T15:02:33.225433+08:00",
+      "listed": "2025-11-10T18:00:00+08:00",
+      "title": "INSIDE INFORMATION\nKE HOLDINGS INC. ANNOUNCES THIRD QUARTER 2025\nUNAUDITED FINANCIAL RESULTS",
+      "values": {
+        "lianjia": [
+          1900,
+          1945
+        ],
+        "network": [
+          3156,
+          2833
+        ],
+        "existing": [
+          5056,
+          58
+        ],
+        "new": [
+          1963,
+          -137
+        ]
+      }
+    },
+    "2025Q4": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031601178.pdf",
+      "sha256": "22d3262364feb854520a8c9cc3709e06028709ac3ba7103b89366f6de5aa3b69",
+      "retrieved": "2026-12-16T15:02:33.048319+08:00",
+      "listed": "2026-03-16T18:00:00+08:00",
+      "title": "INSIDE INFORMATION KE HOLDINGS INC. ANNOUNCES FOURTH QUARTER AND FISCAL YEAR 2025 UNAUDITED FINANCIAL RESULTS AND A FINAL CASH DIVIDEND",
+      "values": {
+        "lianjia": [
+          1776,
+          3117
+        ],
+        "network": [
+          3045,
+          4332
+        ],
+        "existing": [
+          4820,
+          -353
+        ],
+        "new": [
+          2070,
+          -417
+        ]
+      }
+    }
+  },
+  "local": {
+    "2023Q2": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-08-25/1217635631.PDF",
+      "sha256": "aac87bda522fb7c5f3f9075e93464c0182f2fc54f53ae897af534e394cb5c8c4",
+      "retrieved": "2026-12-16T14:59:50.400950+08:00",
+      "listed": "2023-08-25",
+      "pages": [
+        11,
+        11
+      ],
+      "agency_tenths_yoy": null,
+      "cities": {
+        "北京": {
+          "units": 38772,
+          "yoy": 140,
+          "evidence": "二季度38,772套，同比增加14.0%"
+        }
+      }
+    },
+    "2024Q1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-04-26/1219818079.PDF",
+      "sha256": "660bce2365a0b66ee1ef672b6efa566634cd4c7de5c3b893e2455ed899b24ca0",
+      "retrieved": "2026-12-16T14:59:46.946027+08:00",
+      "listed": "2024-04-26",
+      "pages": [
+        6,
+        6
+      ],
+      "agency_tenths_yoy": null,
+      "cities": {
+        "北京": {
+          "units": 33299,
+          "yoy": -277,
+          "evidence": "北京一季度二手房网签量约为33,299套，同比下降27.7%"
+        },
+        "杭州": {
+          "units": 16088,
+          "yoy": -151,
+          "evidence": "杭州约为16,088套，同比下降15.1%"
+        }
+      }
+    },
+    "2024Q2": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-08-31/1221079902.PDF",
+      "sha256": "07c8262ffb8dfc0698b4209c99c9a8ba4c61ac3873a46ecda96719e762bfb76f",
+      "retrieved": "2026-12-16T14:59:50.601513+08:00",
+      "listed": "2024-08-31",
+      "pages": [
+        11,
+        11
+      ],
+      "agency_tenths_yoy": null,
+      "cities": {
+        "北京": {
+          "units": null,
+          "yoy": 84,
+          "evidence": "北京、上海、杭州二手房网签量分别同比+8.4%"
+        },
+        "杭州": {
+          "units": null,
+          "yoy": 297,
+          "evidence": "+8.4%、+23.7%、+29.7%"
+        }
+      }
+    },
+    "2024Q3": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221568981.PDF",
+      "sha256": "0247a0dbed5aef7d94bf928d439a2d8797fd91d0e1ede07339ed35935fafae62",
+      "retrieved": "2026-12-16T14:59:48.747838+08:00",
+      "listed": "2024-10-31",
+      "pages": [
+        6,
+        8
+      ],
+      "agency_tenths_yoy": [
+        4870,
+        3
+      ],
+      "cities": {
+        "北京": {
+          "units": 43476,
+          "yoy": 235,
+          "evidence": "北京三季度二手房网签量约为43,476套，环比+3.5%，同比+23.5%"
+        },
+        "杭州": {
+          "units": 18808,
+          "yoy": 463,
+          "evidence": "杭州三季度二手房网签量约为18,808套，环比-21.0%，同比+46.3%"
+        }
+      }
+    },
+    "2025Q1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223404758.PDF",
+      "sha256": "9f59f1862feefac9b31940867c4b6ed108d2952e6ee63ac73815795697ac4533",
+      "retrieved": "2026-12-16T14:55:03.548194+08:00",
+      "listed": "2025-04-30",
+      "pages": [
+        5,
+        5
+      ],
+      "agency_tenths_yoy": [
+        5679,
+        352
+      ],
+      "cities": {
+        "北京": {
+          "units": 43700,
+          "yoy": 313,
+          "evidence": "4.37万套、5.83万套、2.77万套、1.57万套、2.36万套，分别同比+31.3%"
+        },
+        "广州": {
+          "units": 27700,
+          "yoy": 225,
+          "evidence": "+31.3%、+45.3%、+22.5%"
+        },
+        "深圳": {
+          "units": 15700,
+          "yoy": 543,
+          "evidence": "+22.5%、+54.3%"
+        },
+        "杭州": {
+          "units": 23600,
+          "yoy": 468,
+          "evidence": "+54.3%、+46.8%"
+        }
+      }
+    },
+    "2025Q2": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-27/1224575162.PDF",
+      "sha256": "ea9d32d73dc91d9aa012d864affaf2c0841931b08d6aa28e4eb177ba27fe1227",
+      "retrieved": "2026-12-16T14:59:50.689489+08:00",
+      "listed": "2025-08-27",
+      "pages": [
+        11,
+        12
+      ],
+      "agency_tenths_yoy": null,
+      "cities": {
+        "北京": {
+          "units": null,
+          "yoy": 72,
+          "evidence": "+7.2%、+2.3%"
+        },
+        "广州": {
+          "units": null,
+          "yoy": 42,
+          "evidence": "+2.3%、+4.2%"
+        },
+        "深圳": {
+          "units": null,
+          "yoy": 205,
+          "evidence": "+4.2%、+20.5%"
+        },
+        "杭州": {
+          "units": null,
+          "yoy": -41,
+          "evidence": "+20.5%、-4.1%"
+        }
+      }
+    },
+    "2025Q3": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-30/1224757663.PDF",
+      "sha256": "71594bb293c7487760c65b22d56e74f8c796ad303c8e4ce692874a2447b765cc",
+      "retrieved": "2026-12-16T14:59:48.716375+08:00",
+      "listed": "2025-10-30",
+      "pages": [
+        5,
+        7
+      ],
+      "agency_tenths_yoy": [
+        4580,
+        -60
+      ],
+      "cities": {
+        "北京": {
+          "units": 42013,
+          "yoy": -34,
+          "evidence": "北京第三季度二手房网签量约为42,013套，环比今年二季度下降6.7%，相对去年同期下降3.4%"
+        },
+        "杭州": {
+          "units": 18711,
+          "yoy": -5,
+          "evidence": "杭州第三季度二手房网签量约为18,711套，环比-18.1%，同比-0.5%"
+        }
+      }
+    }
+  }
+}

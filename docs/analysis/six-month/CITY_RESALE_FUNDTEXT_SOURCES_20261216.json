@@ -1,0 +1,590 @@
+{
+  "8909879": {
+    "url": "https://www.chinanews.com.cn/cj/2019/07-29/8909879.shtml",
+    "published": "2019-07-29",
+    "retrieved": "2026-12-16T12:56:14.930402+08:00",
+    "sha256": "7a8d49116a7535d9dc2c9dd46a6dbef35e6a7ec08f71f448131845bdce1a1248"
+  },
+  "8937354": {
+    "url": "https://www.chinanews.com.cn/cj/2019/08-25/8937354.shtml",
+    "published": "2019-08-25",
+    "retrieved": "2026-12-16T12:56:09.005986+08:00",
+    "sha256": "500fec0d3b42f42762b27a47aa7027ae46136635578a93ffc6589c31abf5c1d2"
+  },
+  "8937367": {
+    "url": "https://www.chinanews.com.cn/cj/2019/08-26/8937367.shtml",
+    "published": "2019-08-26",
+    "retrieved": "2026-12-16T12:56:08.971675+08:00",
+    "sha256": "25edd22fa80d3096f8fbaf306c65421e5c88000948b6fcf7fe0c3079540d488f"
+  },
+  "8937394": {
+    "url": "https://www.chinanews.com.cn/cj/2019/08-26/8937394.shtml",
+    "published": "2019-08-26",
+    "retrieved": "2026-12-16T12:56:08.878750+08:00",
+    "sha256": "27aeabf8df0af9626873b1ea057fa02be0e6c47a3b8416299156fcac8c479c1c"
+  },
+  "8937475": {
+    "url": "https://www.chinanews.com.cn/cj/2019/08-26/8937475.shtml",
+    "published": "2019-08-26",
+    "retrieved": "2026-12-16T12:56:08.693650+08:00",
+    "sha256": "edbc6441234e445acb6c33bda25d72228934b439cff12df81925908e3e2cc83a"
+  },
+  "8951249": {
+    "url": "https://www.chinanews.com.cn/cj/2019/09-09/8951249.shtml",
+    "published": "2019-09-09",
+    "retrieved": "2026-12-16T12:56:08.159123+08:00",
+    "sha256": "96bd0df56cc6e1eb5331b0095e6604629e63fc83620c007b356aeb09dd7fe3bf"
+  },
+  "8961097": {
+    "url": "https://www.chinanews.com.cn/cj/2019/09-20/8961097.shtml",
+    "published": "2019-09-20",
+    "retrieved": "2026-12-16T12:56:14.926547+08:00",
+    "sha256": "d42580c518382e698dea98ecefe8a7e40b1354158f94e49d19b99a7ec807cac0"
+  },
+  "8974288": {
+    "url": "https://www.chinanews.com.cn/cj/2019/10-09/8974288.shtml",
+    "published": "2019-10-09",
+    "retrieved": "2026-12-16T12:56:14.602203+08:00",
+    "sha256": "05a7598e94b2a1d884abf71f1422c73e145a979c8dd30f475cb30e57e05a6583"
+  },
+  "9018644": {
+    "url": "https://www.chinanews.com.cn/cj/2019/11-27/9018644.shtml",
+    "published": "2019-11-27",
+    "retrieved": "2026-12-16T12:56:08.112887+08:00",
+    "sha256": "6ee6fea1545c9dc87029c7c3301ec409026d1757bb34aebf09f85259edbe56e6"
+  },
+  "9141528": {
+    "url": "https://www.chinanews.com.cn/cj/2020/03-30/9141528.shtml",
+    "published": "2020-03-30",
+    "retrieved": "2026-12-16T12:56:21.077992+08:00",
+    "sha256": "d0a305477a7cadcc33e697a281da0fbcb3d3d3d85e4b38aba4edb9c02c80d1fa"
+  },
+  "9178723": {
+    "url": "https://www.chinanews.com.cn/house/2020/05-08/9178723.shtml",
+    "published": "2020-05-08",
+    "retrieved": "2026-12-16T12:54:18.439223+08:00",
+    "sha256": "f83cbbd577c83e487720547cc49e13d0af6882590abe018f8c539a261518bc27"
+  },
+  "9181884": {
+    "url": "https://www.chinanews.com.cn/cj/2020/05-12/9181884.shtml",
+    "published": "2020-05-12",
+    "retrieved": "2026-12-16T12:56:20.732778+08:00",
+    "sha256": "6ef786e0dfe5c384115e34999a74f1899e3722af91f8d72f73598bbe1622ab75"
+  },
+  "9216403": {
+    "url": "https://www.chinanews.com.cn/cj/2020/06-19/9216403.shtml",
+    "published": "2020-06-19",
+    "retrieved": "2026-12-16T12:56:20.626489+08:00",
+    "sha256": "2083fa1f6aa5adaac0f2d2fd26f1eefe0a8ad5139978f1ec8eb2e39836d6f51b"
+  },
+  "9228060": {
+    "url": "https://www.chinanews.com.cn/house/2020/07-03/9228060.shtml",
+    "published": "2020-07-03",
+    "retrieved": "2026-12-16T12:54:18.422483+08:00",
+    "sha256": "30b5fefdf3f9f9ce17ac23a45e38f2a23bcf200e96d443853b3804b2d80af261"
+  },
+  "9296171": {
+    "url": "https://www.chinanews.com.cn/house/2020/09-21/9296171.shtml",
+    "published": "2020-09-21",
+    "retrieved": "2026-12-16T12:56:08.048691+08:00",
+    "sha256": "e6576a2c6562f39a26135914642d71ad89b3432d4a29dba013bea13f07b80777"
+  },
+  "9296683": {
+    "url": "https://www.chinanews.com.cn/cj/2020/09-22/9296683.shtml",
+    "published": "2020-09-22",
+    "retrieved": "2026-12-16T12:56:07.856798+08:00",
+    "sha256": "5830c8e17844e6a20326bd93975fb73f6ff7f938483073734c06e8a545e3ca16"
+  },
+  "9296782": {
+    "url": "https://www.chinanews.com.cn/cj/2020/09-22/9296782.shtml",
+    "published": "2020-09-22",
+    "retrieved": "2026-12-16T12:56:14.409657+08:00",
+    "sha256": "9f22b9d0cd34e553e55d3225aaf29c1aa1ae2497b56405eec0bc6bdc953eaedf"
+  },
+  "9314062": {
+    "url": "https://www.chinanews.com.cn/house/2020/10-16/9314062.shtml",
+    "published": "2020-10-16",
+    "retrieved": "2026-12-16T12:54:18.356931+08:00",
+    "sha256": "494dd82eb30291b2bd1201d80335bb3f60c249da8d67499e443740d25ee1c9ed",
+    "speed": [
+      0,
+      "当前放款周期持续稳定在30天"
+    ]
+  },
+  "9317819": {
+    "url": "https://www.chinanews.com.cn/house/2020/10-20/9317819.shtml",
+    "published": "2020-10-20",
+    "retrieved": "2026-12-16T12:56:07.329918+08:00",
+    "sha256": "7c94757d01ed0ea621fadac09508f318d6b9bbb338f87b50501d22ecbeb41131"
+  },
+  "9322469": {
+    "url": "https://www.chinanews.com.cn/cj/2020/10-26/9322469.shtml",
+    "published": "2020-10-26",
+    "retrieved": "2026-12-16T12:56:14.106235+08:00",
+    "sha256": "20cfc8ce27c18e9db3492e64c75323c0be12f1c76c0407d824a02ccc5c81fae9"
+  },
+  "9343180": {
+    "url": "https://www.chinanews.com.cn/cj/2020/11-20/9343180.shtml",
+    "published": "2020-11-20",
+    "retrieved": "2026-12-16T12:56:07.257239+08:00",
+    "sha256": "843bcc7e579faaf4d2f7cc80ba6607470d63c4ffe215282bb45e599bf3848b1f"
+  },
+  "9361966": {
+    "url": "https://www.chinanews.com.cn/house/2020/12-14/9361966.shtml",
+    "published": "2020-12-14",
+    "retrieved": "2026-12-16T12:54:17.637737+08:00",
+    "sha256": "a65d5c08cbb644e5af2d544f2294129270035d652c71a47047014116dc34eafa"
+  },
+  "9367720": {
+    "url": "https://www.chinanews.com.cn/cj/2020/12-21/9367720.shtml",
+    "published": "2020-12-21",
+    "retrieved": "2026-12-16T12:56:07.205028+08:00",
+    "sha256": "0fc26a9f6afc4bc4b78f39fb212617498d30b7cbdfc30c161cc2c10cdbc7445c"
+  },
+  "9387038": {
+    "url": "https://www.chinanews.com.cn/cj/2021/01-14/9387038.shtml",
+    "published": "2021-01-14",
+    "retrieved": "2026-12-16T12:56:14.096649+08:00",
+    "sha256": "d9ccd39b6815eec8219dc7bf22c957fb7dcddad80b602c0953cbe6f051d21dff",
+    "speed": [
+      1,
+      "银行发放纯商业按揭贷款的速度反而明显加快"
+    ]
+  },
+  "9391866": {
+    "url": "https://www.chinanews.com.cn/cj/2021/01-20/9391866.shtml",
+    "published": "2021-01-20",
+    "retrieved": "2026-12-16T12:56:07.052178+08:00",
+    "sha256": "a6bb9f0f8dbab2d5ae01a98270553cfb66f0bf66275a4d8cb0d0753556e046c5"
+  },
+  "9399046": {
+    "url": "https://www.chinanews.com.cn/cj/2021/01-28/9399046.shtml",
+    "published": "2021-01-28",
+    "retrieved": "2026-12-16T12:56:06.479734+08:00",
+    "sha256": "3b46b552968c5f3f79ca3553a28322b7e9c3b3d65c9689f6d71309330594c7f0",
+    "speed": [
+      0,
+      "目前房贷额度、放款周期基本没有变化"
+    ]
+  },
+  "9399224": {
+    "url": "https://www.chinanews.com.cn/house/2021/01-29/9399224.shtml",
+    "published": "2021-01-29",
+    "retrieved": "2026-12-16T12:56:06.379207+08:00",
+    "sha256": "57800fda6c5dbdd573db67c87022c7cd615875d7bef84efa6377472e449d9dec",
+    "speed": [
+      0,
+      "放款时间也没有明显延长"
+    ]
+  },
+  "9400449": {
+    "url": "https://www.chinanews.com.cn/cj/2021/01-30/9400449.shtml",
+    "published": "2021-01-30",
+    "retrieved": "2026-12-16T12:56:06.419171+08:00",
+    "sha256": "1cdfe41e92a8d5c970295de18f93140f294446c61c52a11e4936fdd1814eba8d"
+  },
+  "9415187": {
+    "url": "https://www.chinanews.com.cn/cj/2021/02-20/9415187.shtml",
+    "published": "2021-02-20",
+    "retrieved": "2026-12-16T12:56:05.622772+08:00",
+    "sha256": "fad411dfd9d39e889df455664c6f334205ea30ef16259e9795c6d1d6a5668986"
+  },
+  "9429623": {
+    "url": "https://www.chinanews.com.cn/house/2021/03-11/9429623.shtml",
+    "published": "2021-03-11",
+    "retrieved": "2026-12-16T12:56:13.785070+08:00",
+    "sha256": "c2ce12e8c4ab49d17317261273b1db23dda3ad5056a50b63ca27aaa8351fdb2f"
+  },
+  "9437751": {
+    "url": "https://www.chinanews.com.cn/cj/2021/03-22/9437751.shtml",
+    "published": "2021-03-22",
+    "retrieved": "2026-12-16T12:56:05.571995+08:00",
+    "sha256": "bcba7fb40e602a2136268d7e05a70b06f5797ec84327e77fbe8781955bfaddda"
+  },
+  "9466757": {
+    "url": "https://www.chinanews.com.cn/cj/2021/04-29/9466757.shtml",
+    "published": "2021-04-29",
+    "retrieved": "2026-12-16T12:56:13.574248+08:00",
+    "sha256": "aba6f105fbbeef55899f85bd9f73e267f4a9ed8cfa29aaec44ff4ae9a6fddcd7"
+  },
+  "9481653": {
+    "url": "https://www.chinanews.com.cn/cj/2021/05-20/9481653.shtml",
+    "published": "2021-05-20",
+    "retrieved": "2026-12-16T12:56:05.566973+08:00",
+    "sha256": "33bdc82271928c754908627acb54830b5c151382782b92e407a620680b02b669"
+  },
+  "9486857": {
+    "url": "https://www.chinanews.com.cn/cj/2021/05-27/9486857.shtml",
+    "published": "2021-05-27",
+    "retrieved": "2026-12-16T12:56:05.447888+08:00",
+    "sha256": "10c5eb52388f8d87537bf90ae1874f666fe475083f80e4bedcb4795e7b1a425a"
+  },
+  "9503804": {
+    "url": "https://www.chinanews.com.cn/cj/2021/06-21/9503804.shtml",
+    "published": "2021-06-21",
+    "retrieved": "2026-12-16T12:56:04.784333+08:00",
+    "sha256": "616562925bd0685dda1ef20afaf1e512db3a1e8d4fe09b642d8825f8f07ae1bb"
+  },
+  "9512310": {
+    "url": "https://www.chinanews.com.cn/cj/2021/07-03/9512310.shtml",
+    "published": "2021-07-03",
+    "retrieved": "2026-12-16T12:56:04.725510+08:00",
+    "sha256": "07b80796ab8aa8376ea202041a5e95261e6ca92ede2994afc306cefef679f247"
+  },
+  "9512376": {
+    "url": "https://www.chinanews.com.cn/cj/2021/07-04/9512376.shtml",
+    "published": "2021-07-04",
+    "retrieved": "2026-12-16T12:56:04.718418+08:00",
+    "sha256": "6ee75ccd89ff6231945df8849256c2e6371f169d2bb8e040cdfc95245d6f4a17",
+    "speed": [
+      0,
+      "放款周期跟以往一样"
+    ]
+  },
+  "9518758": {
+    "url": "https://www.chinanews.com.cn/house/2021/07-13/9518758.shtml",
+    "published": "2021-07-13",
+    "retrieved": "2026-12-16T12:56:04.623052+08:00",
+    "sha256": "6dbd50615948242b6fdbccd3e6a265e99c44efedbe167267c565903ec9de600c"
+  },
+  "9520814": {
+    "url": "https://www.chinanews.com.cn/cj/2021/07-15/9520814.shtml",
+    "published": "2021-07-15",
+    "retrieved": "2026-12-16T12:56:03.949925+08:00",
+    "sha256": "6e2721bcab4c372ca54fae63b9bafe78e5aa0402a40c5de7076a75764bb41029"
+  },
+  "9520965": {
+    "url": "https://www.chinanews.com.cn/cj/2021/07-15/9520965.shtml",
+    "published": "2021-07-15",
+    "retrieved": "2026-12-16T12:56:03.872998+08:00",
+    "sha256": "717927f227c9c0704e8646a6cda25e5b7a914ffd6358201747171342c013850d"
+  },
+  "9531177": {
+    "url": "https://www.chinanews.com.cn/cj/2021/07-29/9531177.shtml",
+    "published": "2021-07-29",
+    "retrieved": "2026-12-16T12:54:17.594688+08:00",
+    "sha256": "2a1e9501aacb8e9effacadd930f02bd5fe063c6fa470c705ac9926688654819b",
+    "speed": [
+      -1,
+      "北京地区放款时间延长"
+    ]
+  },
+  "9547545": {
+    "url": "https://www.chinanews.com.cn/cj/2021/08-20/9547545.shtml",
+    "published": "2021-08-20",
+    "retrieved": "2026-12-16T12:54:26.629455+08:00",
+    "sha256": "2cbe5cc31d202bfb7d1f5cc826571450f5e9868f7be645985853f64b29df217f",
+    "speed": [
+      -1,
+      "目前纯商业二手房贷款最快也得要2个月才能放款，比之前至少多出了一倍的时间"
+    ]
+  },
+  "9554321": {
+    "url": "https://www.chinanews.com.cn/cj/2021/08-30/9554321.shtml",
+    "published": "2021-08-30",
+    "retrieved": "2026-12-16T12:54:17.584170+08:00",
+    "sha256": "0267e7b98f231727f159e2a5520d0b53511018efb0533f9e9d9e6e2031e4253c",
+    "speed": [
+      -1,
+      "贷款额度紧张、放款周期变长，并非个案"
+    ]
+  },
+  "9571103": {
+    "url": "https://www.chinanews.com.cn/cj/2021/09-22/9571103.shtml",
+    "published": "2021-09-22",
+    "retrieved": "2026-12-16T12:56:03.896373+08:00",
+    "sha256": "926b490fc1b3b2786f5ff348a1d518fe805325c213905ce3dbfb9f16ca9845f8",
+    "speed": [
+      -1,
+      "此前房贷相对宽松的北京市，也出现放款时间延长的情形"
+    ]
+  },
+  "9582583": {
+    "url": "https://www.chinanews.com.cn/cj/2021/10-09/9582583.shtml",
+    "published": "2021-10-09",
+    "retrieved": "2026-12-16T12:56:13.256916+08:00",
+    "sha256": "3b078b73dde6f81a05805e7e3399e8f6711fa9b417225dfa5624412ccf6ea23d"
+  },
+  "9596628": {
+    "url": "https://www.chinanews.com.cn/cj/2021/10-28/9596628.shtml",
+    "published": "2021-10-28",
+    "retrieved": "2026-12-16T12:56:03.109528+08:00",
+    "sha256": "d42004d2529054ef3242c0078591b435b7a1e71caf73f5a250cc38a4faef5c6f"
+  },
+  "9598046": {
+    "url": "https://www.chinanews.com.cn/cj/2021/10-29/9598046.shtml",
+    "published": "2021-10-29",
+    "retrieved": "2026-12-16T12:56:03.033955+08:00",
+    "sha256": "8e5ecb415b9dff610b2194253e335d00457c563b582e0a52bed8db48c28849b0"
+  },
+  "9623768": {
+    "url": "https://www.chinanews.com.cn/cj/2021/12-07/9623768.shtml",
+    "published": "2021-12-07",
+    "retrieved": "2026-12-16T12:56:03.023199+08:00",
+    "sha256": "0accf9ea553cdaa89f01cc6380ee20c1510db76ec263ec7713160b7b871d1f38"
+  },
+  "9632887": {
+    "url": "https://www.chinanews.com.cn/cj/2021/12-18/9632887.shtml",
+    "published": "2021-12-18",
+    "retrieved": "2026-12-16T12:56:13.236076+08:00",
+    "sha256": "0e4ee17039b7a27597efc64580df42131209be80b76374b568550dd188cfd1c8"
+  },
+  "9634301": {
+    "url": "https://www.chinanews.com.cn/cj/2021/12-20/9634301.shtml",
+    "published": "2021-12-20",
+    "retrieved": "2026-12-16T12:56:02.927567+08:00",
+    "sha256": "429f9a5136c0696eef88da6d1e68cdc27c1b1f07799c536d60520f235368cddb"
+  },
+  "9640593": {
+    "url": "https://www.chinanews.com.cn/house/2021/12-30/9640593.shtml",
+    "published": "2021-12-30",
+    "retrieved": "2026-12-16T12:56:12.967814+08:00",
+    "sha256": "f409bfbbfd27992ecb1deca15a2ff958b0cf440648be0764192b279e4bff1ad3"
+  },
+  "9644130": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-04/9644130.shtml",
+    "published": "2022-01-04",
+    "retrieved": "2026-12-16T12:54:17.549658+08:00",
+    "sha256": "a323cbfdaed6202a80ba6dfff47242351e9f10c9580216108138d7ead582f146"
+  },
+  "9651826": {
+    "url": "https://www.chinanews.com.cn/fortune/2022/01-14/9651826.shtml",
+    "published": "2022-01-14",
+    "retrieved": "2026-12-16T12:56:02.287999+08:00",
+    "sha256": "4ac968fc36febb46034bcea78655008fec3d6e6e3e8ab6c2ab13cdc07342e593"
+  },
+  "9653205": {
+    "url": "https://www.chinanews.com.cn/house/2022/01-16/9653205.shtml",
+    "published": "2022-01-16",
+    "retrieved": "2026-12-16T12:56:02.189295+08:00",
+    "sha256": "31dcb2b62f5357d86136f9d416721120acb4a610aa5775a02d99bfab479a2164"
+  },
+  "9657110": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-20/9657110.shtml",
+    "published": "2022-01-20",
+    "retrieved": "2026-12-16T12:56:02.130672+08:00",
+    "sha256": "a06afe02f3f5ce8fb081842b58a30700e7f2bad728c52a06fe44e235f303dbd7",
+    "speed": [
+      1,
+      "北京平均缩短12天，至70天以内"
+    ]
+  },
+  "9657269": {
+    "url": "https://www.chinanews.com.cn/house/2022/01-20/9657269.shtml",
+    "published": "2022-01-20",
+    "retrieved": "2026-12-16T12:56:20.487553+08:00",
+    "sha256": "e87760e319e05277d9f2f3f28508fe8a9a7a4533c0af2d0587c5eda023a49a80"
+  },
+  "9657798": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-21/9657798.shtml",
+    "published": "2022-01-21",
+    "retrieved": "2026-12-16T12:56:02.044997+08:00",
+    "sha256": "d813e4863587bd93a00a5732856f8fefce39ddc9fe69d3a0c4d493e3733a4c5c",
+    "speed": [
+      1,
+      "北京平均缩短12天至70天以内"
+    ]
+  },
+  "9657954": {
+    "url": "https://www.chinanews.com.cn/house/2022/01-21/9657954.shtml",
+    "published": "2022-01-21",
+    "retrieved": "2026-12-16T12:56:12.741132+08:00",
+    "sha256": "b752f42b3d0669aadf555291265a48bc3432188b595ab856a7a20bc1af29b263"
+  },
+  "9658449": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-21/9658449.shtml",
+    "published": "2022-01-21",
+    "retrieved": "2026-12-16T12:56:12.382971+08:00",
+    "sha256": "ada93f2b386a4114697459e04add05bf0bf5ec4968710259ed7d4c2443f9e5db"
+  },
+  "9658978": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-22/9658978.shtml",
+    "published": "2022-01-22",
+    "retrieved": "2026-12-16T12:56:01.422950+08:00",
+    "sha256": "888becb89cffa59667021d73959922bd990dd8ca87774665b7fd0b2cdaf4075d",
+    "speed": [
+      1,
+      "目前放款还需要2-3个月，但比之前快一些了"
+    ]
+  },
+  "9660095": {
+    "url": "https://www.chinanews.com.cn/cj/2022/01-24/9660095.shtml",
+    "published": "2022-01-24",
+    "retrieved": "2026-12-16T12:56:01.362096+08:00",
+    "sha256": "985eb061c86d73925f77c7dbff4301374a079554764e66137278bf8abd376068"
+  },
+  "9669961": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-07/9669961.shtml",
+    "published": "2022-02-07",
+    "retrieved": "2026-12-16T12:53:43.268046+08:00",
+    "sha256": "aba4d86fcc18286c3021df9d9c9d0c761e7b253a19a2ae16dc056ee26fb4c9e4",
+    "speed": [
+      1,
+      "今年1月份北京地区银行放款周期较上月缩短12天"
+    ]
+  },
+  "9679531": {
+    "url": "https://www.chinanews.com.cn/cj/2022/02-18/9679531.shtml",
+    "published": "2022-02-18",
+    "retrieved": "2026-12-16T12:56:01.177910+08:00",
+    "sha256": "f8638ebb1c831b74f7374ff210ea4a98993b54caa7fb7cfb15c997603db58cc8",
+    "speed": [
+      1,
+      "目前个人住房贷款从申请到审批、放款的周期有所缩短"
+    ]
+  },
+  "9681746": {
+    "url": "https://www.chinanews.com.cn/cj/2022/02-21/9681746.shtml",
+    "published": "2022-02-21",
+    "retrieved": "2026-12-16T12:56:00.596979+08:00",
+    "sha256": "bb1ff3372fb702468ac3906e02fe0d891d614f6aba7066e51f6af7ae15ad3022"
+  },
+  "9681979": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-21/9681979.shtml",
+    "published": "2022-02-21",
+    "retrieved": "2026-12-16T12:56:00.484980+08:00",
+    "sha256": "47b50e8209f8c7ca2b22466be0619d7772818c242df2e7b0f34b948a76f85f8b"
+  },
+  "9682108": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-21/9682108.shtml",
+    "published": "2022-02-21",
+    "retrieved": "2026-12-16T12:56:00.419185+08:00",
+    "sha256": "6588a49b3afb96566608c8d6dc7595b1b9cbbcf5bde41fdb4d94d5075ef00d96"
+  },
+  "9682528": {
+    "url": "https://www.chinanews.com.cn/cj/2022/02-22/9682528.shtml",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-16T12:56:00.370592+08:00",
+    "sha256": "021169b6a6cc9475e417ed0b104d0a87e0e32a8adcdf632de5e26e7ad5042357"
+  },
+  "9682910": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-22/9682910.shtml",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-16T12:56:12.386611+08:00",
+    "sha256": "860b8052b021bd10e19032255ec57d67461d4f5b9d4c13d8864c1e1901aea5cf"
+  },
+  "9684003": {
+    "url": "https://www.chinanews.com.cn/cj/2022/02-23/9684003.shtml",
+    "published": "2022-02-23",
+    "retrieved": "2026-12-16T12:55:59.757310+08:00",
+    "sha256": "b50959d2e8b177adf2ecad3be117a2ffeb5fa4987f4552352a46d32cb6898fa6",
+    "speed": [
+      1,
+      "这比年前快了很多"
+    ]
+  },
+  "9684789": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-24/9684789.shtml",
+    "published": "2022-02-24",
+    "retrieved": "2026-12-16T12:55:59.659411+08:00",
+    "sha256": "e8c58d41720376101d8da7607fd8014ced69ede152c9db6304f56321edc3a04d"
+  },
+  "9685718": {
+    "url": "https://www.chinanews.com.cn/house/2022/02-25/9685718.shtml",
+    "published": "2022-02-25",
+    "retrieved": "2026-12-16T12:54:16.835251+08:00",
+    "sha256": "338d0d5d33fe164d26e89cf445170162cb31cf8b3076faaa3ec1bfa8ae231c1f",
+    "speed": [
+      1,
+      "目前银行贷款额度较充足，放款周期加快"
+    ]
+  },
+  "9690036": {
+    "url": "https://www.chinanews.com.cn/house/2022/03-02/9690036.shtml",
+    "published": "2022-03-02",
+    "retrieved": "2026-12-16T12:55:59.589822+08:00",
+    "sha256": "238a80b5c0e3898fa3a90eaa07d561f037b20b6479894e912d43e7f855554920"
+  },
+  "9708425": {
+    "url": "https://www.chinanews.com.cn/house/2022/03-22/9708425.shtml",
+    "published": "2022-03-22",
+    "retrieved": "2026-12-16T12:55:59.556272+08:00",
+    "sha256": "57112b42df4f3182a15c1ff3fe76f6e3ac6cfb48e3fadbc53a55254b48e2d689"
+  },
+  "9713718": {
+    "url": "https://www.chinanews.com.cn/cj/2022/03-29/9713718.shtml",
+    "published": "2022-03-29",
+    "retrieved": "2026-12-16T12:56:20.190033+08:00",
+    "sha256": "e7a82fb95d597e4150c3c3ba0e289122aa6cec6d25fc7acbcf60bc03ad2ad5b4",
+    "speed": [
+      1,
+      "最慢不超过半个月。而去年下半年放贷至少也得等3-6个月"
+    ]
+  },
+  "9715626": {
+    "url": "https://www.chinanews.com.cn/cj/2022/03-30/9715626.shtml",
+    "published": "2022-03-30",
+    "retrieved": "2026-12-16T12:54:16.752106+08:00",
+    "sha256": "5ac5fbbe12bd40fcd791ac4d4a80ab8d41aa530ed831addf2a0dc3ae0cf61c20",
+    "speed": [
+      1,
+      "但放款速度明显加快，材料齐全最快3周放款"
+    ]
+  },
+  "9715755": {
+    "url": "https://www.chinanews.com.cn/cj/2022/03-31/9715755.shtml",
+    "published": "2022-03-31",
+    "retrieved": "2026-12-16T12:54:16.736748+08:00",
+    "sha256": "1480989cb3e05020018a0becdb2a34848aca2061fabeb6b578c0d2611a13061c"
+  },
+  "9716348": {
+    "url": "https://www.chinanews.com.cn/cj/2022/03-31/9716348.shtml",
+    "published": "2022-03-31",
+    "retrieved": "2026-12-16T12:55:58.878556+08:00",
+    "sha256": "4cbc36f5031faf3739e5c4f6239732573913e39e2a4b5fb0bac2be4badc069cb"
+  },
+  "9721938": {
+    "url": "https://www.chinanews.com.cn/cj/2022/04-07/9721938.shtml",
+    "published": "2022-04-07",
+    "retrieved": "2026-12-16T12:56:12.130574+08:00",
+    "sha256": "67c45b703befcc76061d689969da260f3e6dc67984f07acb1efac3624cbf381c"
+  },
+  "9723978": {
+    "url": "https://www.chinanews.com.cn/cj/2022/04-09/9723978.shtml",
+    "published": "2022-04-09",
+    "retrieved": "2026-12-16T12:55:58.806530+08:00",
+    "sha256": "ea4cf345351aa3278e1c63411ab8b42d79b41c4923ce424eef6d15b6454f3be4"
+  },
+  "9734137": {
+    "url": "https://www.chinanews.com.cn/cj/2022/04-20/9734137.shtml",
+    "published": "2022-04-20",
+    "retrieved": "2026-12-16T12:55:58.766915+08:00",
+    "sha256": "abd4f83600ec43cc52f36d818a30eadefcde37a33aaf3304d2dad6757d8d9b97"
+  },
+  "9760102": {
+    "url": "https://www.chinanews.com.cn/cj/2022/05-21/9760102.shtml",
+    "published": "2022-05-21",
+    "retrieved": "2026-12-16T12:56:19.801235+08:00",
+    "sha256": "8e7feff245d92339f07a10c45952a987c31347a2c5e4a2b17fcb68d50d5565e3"
+  },
+  "9775357": {
+    "url": "https://www.chinanews.com.cn/cj/2022/06-09/9775357.shtml",
+    "published": "2022-06-09",
+    "retrieved": "2026-12-16T12:56:19.629465+08:00",
+    "sha256": "8c22d2bfd72e6c286187af48e36c91db15cc23875a7ce546b9a03c094b9a5d71"
+  },
+  "9776517": {
+    "url": "https://www.chinanews.com.cn/cj/2022/06-10/9776517.shtml",
+    "published": "2022-06-10",
+    "retrieved": "2026-12-16T12:55:58.716889+08:00",
+    "sha256": "10ac7f1f87d979362d234d0b8b2f4d6cd027f4b95b8e7581b2d102272198d748"
+  },
+  "9784131": {
+    "url": "https://www.chinanews.com.cn/cj/2022/06-20/9784131.shtml",
+    "published": "2022-06-20",
+    "retrieved": "2026-12-16T12:55:58.035712+08:00",
+    "sha256": "d91d50fab4db66be162992d3855b6ed056c042cd5d0ece3bcec04092649dd32b"
+  },
+  "9807633": {
+    "url": "https://www.chinanews.com.cn/cj/2022/07-20/9807633.shtml",
+    "published": "2022-07-20",
+    "retrieved": "2026-12-16T12:55:57.951400+08:00",
+    "sha256": "ae8f8294656a7cff13f59af66de46c06ded204bf0420c73e421951055e925238"
+  },
+  "9809387": {
+    "url": "https://www.chinanews.com.cn/cj/2022/07-22/9809387.shtml",
+    "published": "2022-07-22",
+    "retrieved": "2026-12-16T12:55:57.974642+08:00",
+    "sha256": "2159118f03f3d076189fe16595413b7fdea33f93d9544786db91d6ea9cedf68b"
+  }
+}

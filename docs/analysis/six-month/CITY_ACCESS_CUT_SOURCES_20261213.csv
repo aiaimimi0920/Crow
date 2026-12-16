@@ -1,0 +1,16 @@
+city,zone,published,effective,months,kind,url,clause,commencement,confirmation,confirmed_on,reviewed_utc
+北京,五环内,2011-02-16,2011-02-17,60,base,https://www.beijing.gov.cn/zhengce/zfwj/zfwj/bgtwj/201905/t20190523_75348.html,连续5年(含)以上在本市缴纳社会保险或个人所得税,自本通知发布次日起,,,2026-12-13T08:57:07+00:00
+北京,五环内,2024-04-30,2024-05-01,60,other,https://zjw.beijing.gov.cn/bjjs/xxgk/zcwj2024/qtzcwj/xxyx13/743574445/index.shtml,在五环外新购买1套商品住房,自本通知印发次日起,,,2026-12-13T08:57:07+00:00
+北京,五环内,2024-09-30,2024-10-01,36,cut,https://zjw.beijing.gov.cn/bjjs/xxgk/zcwj2024/qtzcwj/xxyx13/743574457/index.shtml,连续缴纳满3年及以上,自2024年10月1日起施行,https://zjw.beijing.gov.cn/bjjs/zwgk46/ywtz/qt72/743957516/index.shtml,2024-09-30,2026-12-13T08:57:07+00:00
+北京,五环内,2025-08-08,2025-08-09,36,other,https://zjw.beijing.gov.cn/bjjs/xxgk/zcwj2024/qtzcwj/xxyx13/743726694/index.shtml,在五环外购买商品住房（含新建商品住房和二手住房）不限套数,自2025年8月9日起施行,,,2026-12-13T08:57:07+00:00
+北京,五环内,2025-12-24,2025-12-24,24,cut,https://gjj.beijing.gov.cn/web/zwgk61/2024zcwj/436433464/436433467/743889727/index.html,连续缴纳满2年及以上,自2025年12月24日起施行,https://zjw.beijing.gov.cn/bjjs/xxgk/zcwj2024/qtzcwj/xxyx13/743889603/index.shtml,2025-12-24,2026-12-13T08:57:07+00:00
+深圳,福田区,2020-07-15,2020-07-15,60,base,https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_10193137.html,连续缴纳5年及以上个人所得税或社会保险证明,自发布之日起施行,,,2026-12-13T08:57:07+00:00
+深圳,福田区,2024-02-07,2024-02-07,36,cut,https://zjj.sz.gov.cn/xxgk/tzgg/content/post_11142790.html,购房之日前3年在本市连续缴纳个人所得税或社会保险证明,自印发之日起执行,,,2026-12-13T08:57:07+00:00
+深圳,福田区,2024-05-06,2024-05-06,36,other,https://zjj.sz.gov.cn/xxgk/tzgg/content/post_11273664.html,其他事项继续执行2024年2月7日发布的,自印发之日起执行,,,2026-12-13T08:57:07+00:00
+深圳,福田区,2024-09-29,2024-10-01,12,cut,https://zjj.sz.gov.cn/gkmlpt/content/11/11579/post_11579851.html,福田区、罗湖区、南山区和宝安区新安街道、西乡街道范围内购买住房，需提供购房之日前1年,自2024年10月1日起执行,https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11580619.html,2024-09-30,2026-12-13T08:57:07+00:00
+深圳,福田区,2025-09-05,2025-09-06,12,other,https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12364689.html,在罗湖区、宝安区（不含新安街道）、龙岗区、龙华区、坪山区、光明区范围内,自2025年9月6日起施行,,,2026-12-13T08:57:07+00:00
+广州,越秀区,2017-03-17,2017-03-18,60,base,https://www.gz.gov.cn/zwgk/fggw/sfbgtwj/content/post_4758454.html,购房之日前5年在本市连续缴纳个人所得税缴纳证明或社会保险缴纳证明,自2017年3月18日起执行,,,2026-12-13T08:57:07+00:00
+广州,越秀区,2023-09-20,2023-09-20,24,cut,https://www.gz.gov.cn/zwgk/fggw/sfbgtwj/content/post_9220124.html,购房之日前2年在本市连续缴纳个人所得税缴纳证明或社会保险证明,自印发之日起施行,https://www.gz.gov.cn/zwgk/zcjd/zcjd/content/post_9221045.html,2023-09-20,2026-12-13T08:57:07+00:00
+广州,越秀区,2024-01-27,2024-01-27,24,other,https://www.gz.gov.cn/zwgk/gzsrmzfgbn/2024/5/content/post_10640504.html,120平方米以上（不含120平方米）住房,自2024年1月27日起正式实施,,,2026-12-13T08:57:07+00:00
+广州,越秀区,2024-05-28,2024-05-29,6,cut,https://www.gz.gov.cn/gzzcwjk/gzdata/content/post_9674045.html,购房之日起前6个月在本市连续缴纳个人所得税缴纳证明或社会保险证明,自2024年5月29日起施行,https://www.gz.gov.cn/gzzcwjk/gzdata/content/post_9674091.html,2024-05-28,2026-12-13T08:57:07+00:00
+广州,越秀区,2024-09-29,2024-09-30,0,cut,https://www.gz.gov.cn/zwgk/fggw/sfbgtwj/content/mpost_9896008.html,取消居民家庭在本市购买住房的各项限购政策,自2024年9月30日起正式实施,,,2026-12-13T08:57:07+00:00

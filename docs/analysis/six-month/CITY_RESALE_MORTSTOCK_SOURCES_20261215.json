@@ -1,0 +1,557 @@
+{
+  "2011Q2": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/zhengcehuobisi/upload/File/2011年第二季度中国货币政策执行报告.pdf",
+    "sha256": "e93775e220314b4c13d47cc8803782675d2c53bc3118c1f66ce7d1c3107b8b03",
+    "retrieved": "2026-12-15T06:27:48+08:00",
+    "published": "2011-08-12",
+    "page": "54",
+    "trillion": "6.26",
+    "pct": "17.5",
+    "excerpt": "个人住房贷款余额6.26万亿元，同比增长17.5%"
+  },
+  "2011Q3": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2011年第三季度中国货币政策执行报告(1).pdf",
+    "sha256": "7968abdabeadab24ba97b1b13ed5655dbc39716b4bc3a9b30dc326d022db3ffd",
+    "retrieved": "2026-12-15T06:27:50+08:00",
+    "published": "2011-11-16",
+    "page": "51",
+    "trillion": "6.4",
+    "pct": "16.2",
+    "excerpt": "个人住房贷款余额为6.4万亿元，同比增长16.2%"
+  },
+  "2011Q4": {
+    "excluded": "purchase_not_residential"
+  },
+  "2012Q1": {
+    "excluded": "purchase_not_residential"
+  },
+  "2012Q2": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第二季度中国货币政策执行报告.pdf",
+    "sha256": "2c222f4693e23316a353a631e823683857a3da40726db8ba786c75bde2af270e",
+    "retrieved": "2026-12-15T06:27:51+08:00",
+    "published": "2012-08-02",
+    "page": "50",
+    "trillion": "6.9",
+    "pct": "10.2",
+    "excerpt": "个人住房贷款余额6.9万亿元，同比增长10.2%"
+  },
+  "2012Q3": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第三季度货币政策执行报告.pdf",
+    "sha256": "10b549f57e1f9b9b5909ca790d8acf4ec995d3363ec62bc7160f8cb741285700",
+    "retrieved": "2026-12-15T06:27:53+08:00",
+    "published": "2012-11-02",
+    "page": "50",
+    "trillion": "7.2",
+    "pct": "12.0",
+    "excerpt": "个人住房贷款余额7.2万亿元，同比增长12.0%"
+  },
+  "2012Q4": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2012年第四季度中国货币政策执行报告.pdf",
+    "sha256": "1d8c664a3db9f1bc2d90611029d016654eff5fbf97cca81aaa7f975b01714372",
+    "retrieved": "2026-12-15T06:27:53+08:00",
+    "published": "2013-02-06",
+    "page": "55",
+    "trillion": "7.5",
+    "pct": "12.9",
+    "excerpt": "个人住房贷款余额7.5万亿元，同比增长12.9%"
+  },
+  "2013Q1": {
+    "excluded": "no_explicit_balance"
+  },
+  "2013Q2": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2013年第二季度货币政策执行报告.pdf",
+    "sha256": "fb59ac6f2e469512abaf5bd20275f0e87e0f8b9514b1c4c371e5a79367fb2623",
+    "retrieved": "2026-12-15T06:27:57+08:00",
+    "published": "2013-08-02",
+    "page": "53",
+    "trillion": "8.3",
+    "pct": "20.8",
+    "excerpt": "个人住房贷款余额为8.3万亿元，同比增长20.8%"
+  },
+  "2013Q3": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2013%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E8%B4%A7%E6%94%BF%E6%8A%A5%E5%91%8A.pdf",
+    "sha256": "fc1c749a828b941a629a430a80617920773c41115ea683538f0517b6971a7a17",
+    "retrieved": "2026-12-15T06:27:55+08:00",
+    "published": "2013-11-05",
+    "page": "52",
+    "trillion": "8.7",
+    "pct": "20.9",
+    "excerpt": "个人住房贷款余额为8.7万亿元，同比增长20.9%"
+  },
+  "2013Q4": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/zhengcehuobisi/upload/File/2013年第四季度中国货币政策执行报告(1).pdf",
+    "sha256": "dc7afb59a92ca6b03f329d40991e583765390262dd08dc1594d2b3336fed5969",
+    "retrieved": "2026-12-15T06:27:56+08:00",
+    "published": "2014-02-08",
+    "page": "56",
+    "trillion": "9",
+    "pct": "21",
+    "excerpt": "个人住房贷款余额为9万亿元，同比增长21%"
+  },
+  "2014Q1": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第一季度中国货币政策执行报告.pdf",
+    "sha256": "b8cfc8259daa450fb84605019efdde0c399ce409efff96c6b9012737d4ed4bbf",
+    "retrieved": "2026-12-15T06:27:56+08:00",
+    "published": "2014-05-06",
+    "page": "50",
+    "trillion": "9.5",
+    "pct": "20.2",
+    "excerpt": "个人住房贷款余额为9.5万亿元，同比增长20.2%"
+  },
+  "2014Q2": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第二季度中国货币政策执行报告.pdf",
+    "sha256": "77e262baf3774d46eefce313243b501898e34907102c1dbbd2e643855ce22f58",
+    "retrieved": "2026-12-15T06:27:58+08:00",
+    "published": "2014-08-01",
+    "page": "50",
+    "trillion": "9.9",
+    "pct": "18.5",
+    "excerpt": "个人住房贷款余额9.9万亿元，同比增长18.5%"
+  },
+  "2014Q3": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第三季度中国货币政策执行报告.pdf",
+    "sha256": "c540d9aafa1320ca68a81cb65d834ffb669de5893dafd424c6879a9b306661ad",
+    "retrieved": "2026-12-15T06:27:59+08:00",
+    "published": "2014-11-06",
+    "page": "54",
+    "trillion": "10.2",
+    "pct": "17.6",
+    "excerpt": "个人住房贷款余额为10.2万亿元，同比增长17.6%"
+  },
+  "2014Q4": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2014年第四季度中国货币政策执行报告.pdf",
+    "sha256": "4c9801c3338c5e42c6e0b72c45af573630e78e60db24d8c5a43cebbf55ad1a2c",
+    "retrieved": "2026-12-15T06:27:59+08:00",
+    "published": "2015-02-10",
+    "page": "57",
+    "trillion": "10.6",
+    "pct": "17.6",
+    "excerpt": "个人住房贷款余额为10.6万亿元，同比增长17.6%"
+  },
+  "2015Q1": {
+    "url": "https://www.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/goutongjiaoliu/upload/File/2015年第一季度中国货币政策执行报告（定稿）.pdf",
+    "sha256": "9521b3cbeb5acf00853b5b4968a045bffd66ddd9a8bedcbd83a7a41ac30bceb1",
+    "retrieved": "2026-12-15T06:28:00+08:00",
+    "published": "2015-05-08",
+    "page": "56-57",
+    "trillion": "11.2",
+    "pct": "17.9",
+    "excerpt": "个人住房贷款余额为11.2万亿元，同比增长17.9%"
+  },
+  "2015Q2": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212542928587/2015081010063854823.pdf",
+    "sha256": "561eb7a91634f11285ce7827f65d585c80bc63a0dad9cd6125dc6a55c5aa1bdb",
+    "retrieved": "2026-12-15T06:28:00+08:00",
+    "published": "2015-08-07",
+    "page": "53",
+    "trillion": "11.7",
+    "pct": "18.2",
+    "excerpt": "个人住房贷款余额11.7万亿元，同比增长18.2%"
+  },
+  "2015Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/4e34b7dafed8490d8612a70b893f479f/2015110619161324598.pdf",
+    "sha256": "d7cb2c71ed91a1e87fb5fb14f39868da66d3ad94a3033152fc85f832e1d47900",
+    "retrieved": "2026-12-15T06:28:01+08:00",
+    "published": "2015-11-06",
+    "page": "55",
+    "trillion": "12.4",
+    "pct": "21.6",
+    "excerpt": "个人住房贷款余额为12.4万亿元，同比增长21.6%"
+  },
+  "2015Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/07e374fc36eb4328a61ce40bc4bf5a92/2016020614180047455.pdf",
+    "sha256": "0b2c9718e12adb7a6caa080587d3e8e6366f49c12f262fee1630cb7e85770c1a",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "published": "2016-02-06",
+    "page": "62",
+    "trillion": "13.1",
+    "pct": "23.9",
+    "excerpt": "个人住房贷款余额为13.1万亿元，同比增长23.9%"
+  },
+  "2016Q1": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/attachDir/2026/02/2026021219242718411.pdf",
+    "sha256": "e3f4ea2e00e7dc0730909262531a376444f2bce9bf0081419e8b32604071bb66",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "published": "2016-05-06",
+    "page": "53",
+    "trillion": "14.1",
+    "pct": "26.5",
+    "excerpt": "个人住房贷款余额为14.1万亿元，同比增长26.5%"
+  },
+  "2016Q2": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/attachDir/2026/02/2026021219263577781.pdf",
+    "sha256": "be6a9cf1deefbc9d6f8a0e2e083b7c133653b30d02fca774f5ad00929b8e7b31",
+    "retrieved": "2026-12-15T06:28:02+08:00",
+    "published": "2016-08-05",
+    "page": "57",
+    "trillion": "15.4",
+    "pct": "32.2",
+    "excerpt": "个人住房贷款余额为15.4万亿元，同比增长32.2%"
+  },
+  "2016Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3066656/61ed5a0548c542428584bccc244c9d5c/2016110818532756152.pdf",
+    "sha256": "cc8f3dbd284d00474d1442a00690a62c03ea85a2f6d1877bce515d8d71eb6479",
+    "retrieved": "2026-12-15T06:28:03+08:00",
+    "published": "2016-11-08",
+    "page": "53",
+    "trillion": "16.8",
+    "pct": "34.9",
+    "excerpt": "个人住房贷款余额为16.8万亿元，同比增长34.9%"
+  },
+  "2016Q4": {
+    "excluded": "36.7_or_38.1"
+  },
+  "2017Q1": {
+    "excluded": "35.7_or_35.6"
+  },
+  "2017Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/9bc9c93da8bb484ca0c0e6c5f6b340ac/2017081120382279077.pdf",
+    "sha256": "a96e1b6eedd482d70beee24e2dc6c11f42955be2d5668ebfc8356b46e073fdc7",
+    "retrieved": "2026-12-15T06:28:04+08:00",
+    "published": "2017-08-11",
+    "page": "55",
+    "trillion": "20.1",
+    "pct": "30.8",
+    "excerpt": "个人住房贷款余额为20.1万亿元，同比增长30.8%"
+  },
+  "2017Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/276b9e82b6be48838149ecb311300ffe/2017111722303484177.pdf",
+    "sha256": "3e4662bd54f69f61b62c061dbe4dfa80493be36cb34547a0b657d4b315f99303",
+    "retrieved": "2026-12-15T06:28:05+08:00",
+    "published": "2017-11-17",
+    "page": "56",
+    "trillion": "21.1",
+    "pct": "26.2",
+    "excerpt": "个人住房贷款余额为21.1万亿元，同比增长26.2%"
+  },
+  "2017Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3307990/4fb4583e076a4347bea80eee7da3dc92/2018021417311593282.pdf",
+    "sha256": "12c53e3bbc027b70beff838cb3381122aad1b8a64c2f335c5f27398c740a50fd",
+    "retrieved": "2026-12-15T06:28:05+08:00",
+    "published": "2018-02-14",
+    "page": "62",
+    "trillion": "21.9",
+    "pct": "22.2",
+    "excerpt": "个人住房贷款余额为21.9万亿元，同比增长22.2%"
+  },
+  "2018Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/53003f83ca094cbbab9a5c6440dd148e/2018051717143540409.pdf",
+    "sha256": "2198ecbc7871f7539fd21f53fdfe18f535c2b0fadba9a66be6d63cbc848493a5",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "published": "2018-05-11",
+    "page": "52",
+    "trillion": "22.9",
+    "pct": "20",
+    "excerpt": "个人住房贷款余额为22.9万亿元，同比增长20%"
+  },
+  "2018Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/5dad7896c1c945c5be61518cb4a06605/2018081021363898908.pdf",
+    "sha256": "805c74a9fb8248b06a63872348d2361e0f0ea709551fd4beafd8ec7e9bbaee2a",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "published": "2018-08-10",
+    "page": "54",
+    "trillion": "23.8",
+    "pct": "18.6",
+    "excerpt": "个人住房贷款余额为23.8万亿元，同比增长18.6%"
+  },
+  "2018Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/2f27ca9be95f415ab75e6f597b93e167/2018110922231961722.pdf",
+    "sha256": "afa5fe5cfe20f4efd491c70e72ff9e32325a6a404e682cbe562bc9d98e005e92",
+    "retrieved": "2026-12-15T06:28:06+08:00",
+    "published": "2018-11-09",
+    "page": "56",
+    "trillion": "24.97",
+    "pct": "17.9",
+    "excerpt": "个人住房贷款余额为24.97万亿元，同比增长17.9%"
+  },
+  "2018Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3537682/f8d2bf5c14f940bcb7c8bf81df786d89/2019022119340790088.pdf",
+    "sha256": "31c9431a70f90bcdda609425e6fa78cd15081037fdc295881084273597eef406",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "published": "2019-02-21",
+    "page": "58",
+    "trillion": "25.8",
+    "pct": "17.8",
+    "excerpt": "个人住房贷款余额为25.8万亿元，同比增长17.8%"
+  },
+  "2019Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/e0d70bbde6d34378bde1fcc3713126ec/2019051720074058265.pdf",
+    "sha256": "aa18fa8ed4bf330475816864b08ff65f27e9a68c7ba72b0ae5cde261ad4ec563",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "published": "2019-05-17",
+    "page": "53",
+    "trillion": "26.97",
+    "pct": "17.5",
+    "excerpt": "个人住房贷款余额为26.97万亿元，同比增长17.5%"
+  },
+  "2019Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/51f3cba3238746d6bce56101159d931e/2019080921013757815.pdf",
+    "sha256": "542cc6789a326549a584f1820986117707cf842657cf5f2c8b2110247c32046d",
+    "retrieved": "2026-12-15T06:28:07+08:00",
+    "published": "2019-08-09",
+    "page": "57",
+    "trillion": "28.06",
+    "pct": "17.2",
+    "excerpt": "个人住房贷款余额为28.06万亿元，同比增长17.2%"
+  },
+  "2019Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/3830536/ed13cc6378964d7eb67a85649b922cd4/2019111521260575804.pdf",
+    "sha256": "13158a5878bdf0cc317118decefb61b31686010f73ee391c55932db9ba00cf16",
+    "retrieved": "2026-12-15T06:28:08+08:00",
+    "published": "2019-11-16",
+    "page": "50",
+    "trillion": "29.05",
+    "pct": "16.8",
+    "excerpt": "个人住房贷款余额为29.05万亿元，同比增长16.8%"
+  },
+  "2019Q4": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/3974306/2020021915550328541.pdf",
+    "sha256": "e5df0ac4843a17a2e686514a764b8c0be7e33c9664b085ca69e847f7c7a6f825",
+    "retrieved": "2026-12-15T06:29:12+08:00",
+    "published": "2020-02-19",
+    "page": "49",
+    "trillion": "30.2",
+    "pct": "16.7",
+    "excerpt": "个人住房贷款余额为30.2万亿元，同比增长16.7%"
+  },
+  "2020Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/bf7154524a46409f866ef725fabee702/2020050922062289404.pdf",
+    "sha256": "8fa2bb148ab854961dc6d54cb3ea32b0f0ce6ad8ad88e8a254ee9ab7e7ea1034",
+    "retrieved": "2026-12-15T06:28:09+08:00",
+    "published": "2020-05-10",
+    "page": "48",
+    "trillion": "31.2",
+    "pct": "15.9",
+    "excerpt": "个人住房贷款余额为31.2万亿元，同比增长15.9%"
+  },
+  "2020Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/c4d5506cdc934984b4507cce3a9d6ae4/2020080617373334147.pdf",
+    "sha256": "cc1dd16690d87e34051e3265cb5bdf1ae8da6d534b90f18170ca4a8402a0c128",
+    "retrieved": "2026-12-15T06:28:09+08:00",
+    "published": "2020-08-06",
+    "page": "48",
+    "trillion": "32.5",
+    "pct": "15.7",
+    "excerpt": "个人住房贷款余额为32.5万亿元，同比增长15.7%"
+  },
+  "2020Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/d929ef3e77c149d5adf1c87316825101/2020112615473038246.pdf",
+    "sha256": "a1d75d96fe0dfc0ec26fdb039ad60739fa3835037d903e75a1f5b4b75edb7c0f",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "published": "2020-11-26",
+    "page": "52",
+    "trillion": "33.7",
+    "pct": "15.6",
+    "excerpt": "个人住房贷款余额33.7万亿元，同比增长15.6%"
+  },
+  "2020Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4021036/8d39aa9d730046c896289d17c09346d2/2021020821282167078.pdf",
+    "sha256": "54c3215d99b1a07c59115182e5ae630857936d367b2c397805fbe23ca8aaf295",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "published": "2021-02-08",
+    "page": "56",
+    "trillion": "34.5",
+    "pct": "14.5",
+    "excerpt": "个人住房贷款余额34.5万亿元，同比增长14.5%"
+  },
+  "2021Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/f13557ddebc344d2951a8c6b24a1ad1b/2021051118023165538.pdf",
+    "sha256": "647831f08e3308dfa159d6b2c533db3c68f878779dfce13507b3e74b99f7e7b0",
+    "retrieved": "2026-12-15T06:28:10+08:00",
+    "published": "2021-05-11",
+    "page": "47",
+    "trillion": "35.7",
+    "pct": "14.5",
+    "excerpt": "个人住房贷款余额35.7万亿元，同比增长14.5%"
+  },
+  "2021Q2": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/fileDir/resource/cms/2021/08/2021081015495988989.pdf",
+    "sha256": "ab88c6ebd9448b079d84e34b07e3e278e59b4d2d3c6fc5da26a5b6ccd8f45fa6",
+    "retrieved": "2026-12-15T06:28:11+08:00",
+    "published": "2021-08-09",
+    "page": "50",
+    "trillion": "36.6",
+    "pct": "13",
+    "excerpt": "个人住房贷款余额36.6万亿元，同比增长13%"
+  },
+  "2021Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/a44fb8cdcea94ddbaa661a88938b5337/2021111919371343936.pdf",
+    "sha256": "5060c4377a5ea71f3993a54c5cb4bbcb77b801b8c67dab7575bbe17f2acfa20a",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "published": "2021-11-19",
+    "page": "50",
+    "trillion": "37.4",
+    "pct": "11.3",
+    "excerpt": "个人住房贷款余额为37.4万亿元，同比增长11.3%"
+  },
+  "2021Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4246985/75d90372c9174bde9287c2c30935b477/2022021119311841777.pdf",
+    "sha256": "357a207ab30677ae9dab439d44a3b1207a681895f93f30a0b71902ed1604e050",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "published": "2022-02-11",
+    "page": "57",
+    "trillion": "38.3",
+    "pct": "11.3",
+    "excerpt": "个人住房贷款余额38.3万亿元，同比增长11.3%"
+  },
+  "2022Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/b455ea168faa400199173a3f02bd2db1/2022050917023223026.pdf",
+    "sha256": "ab7d65c04b398fcada79677485cec9cf5a5416b05a1df506319c427fac7549e5",
+    "retrieved": "2026-12-15T06:28:12+08:00",
+    "published": "2022-05-09",
+    "page": "50",
+    "trillion": "38.8",
+    "pct": "8.9",
+    "excerpt": "个人住房贷款余额38.8万亿元，同比增长8.9%"
+  },
+  "2022Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/2605ad0a2ae24eae961851ce56cce8f9/2022081019122441515.pdf",
+    "sha256": "aec3cfd9f85e070d4a9a5357e88d348051a2b67a26f10d4aee28090ca3339bb6",
+    "retrieved": "2026-12-15T06:28:13+08:00",
+    "published": "2022-08-10",
+    "page": "51",
+    "trillion": "38.9",
+    "pct": "6.2",
+    "excerpt": "个人住房贷款余额38.9万亿元，同比增长6.2%"
+  },
+  "2022Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/41e6caf3396f4e96b37f400bfa148b6d/2022111619490056498.pdf",
+    "sha256": "80709b6c4572a78351347a7553207a5a8283d76965c2e3ef7c8048712a7f9c0b",
+    "retrieved": "2026-12-15T06:28:13+08:00",
+    "published": "2022-11-16",
+    "page": "51",
+    "trillion": "38.9",
+    "pct": "4.1",
+    "excerpt": "个人住房贷款余额38.9万亿元，同比增长4.1%"
+  },
+  "2022Q4": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4584071/d7e45aa7d98c4664a9a6c2393d16787d/2023022418125754970.pdf",
+    "sha256": "4a72a20428f8cf29dc76ccab5420d910a59f236d209ad55c3f9ecc01faa9afe7",
+    "retrieved": "2026-12-15T06:28:14+08:00",
+    "published": "2023-02-24",
+    "page": "56",
+    "trillion": "38.8",
+    "pct": "1.2",
+    "excerpt": "个人住房贷款余额38.8万亿元，同比增长1.2%"
+  },
+  "2023Q1": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/487332be0c8c434aa096b8f5b8c9d66d/2023051516242315765.pdf",
+    "sha256": "8dbf9088eb5e9c22d0dfe037deaf0979dd7c57c3683fa593f4832c3b210aca9d",
+    "retrieved": "2026-12-15T06:28:14+08:00",
+    "published": "2023-05-15",
+    "page": "47-48",
+    "trillion": "38.9",
+    "pct": "0.3",
+    "excerpt": "个人住房贷款余额38.9万亿元，同比增长0.3%"
+  },
+  "2023Q2": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/e6dc129d48d9474cb6455691eee05766/2023081717054357626.pdf",
+    "sha256": "2429b7cc003fcea3aacf1b107529e0c37c10cde4c6b08cfa92354df09e9198fa",
+    "retrieved": "2026-12-15T06:28:15+08:00",
+    "published": "2023-08-17",
+    "page": "47",
+    "trillion": "38.6",
+    "pct": "-0.7",
+    "excerpt": "个人住房贷款余额38.6万亿元，同比下降0.7%"
+  },
+  "2023Q3": {
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/4883187/1f14dbe28ec4408cbf45cee06f86808a/2023112817393565251.pdf",
+    "sha256": "60ad3e29e905a9f405e70733cb1ddeffa41fdcc6b9dcbe962e462b2422a2d455",
+    "retrieved": "2026-12-15T06:28:15+08:00",
+    "published": "2023-11-27",
+    "page": "49",
+    "trillion": "38.4",
+    "pct": "-1.2",
+    "excerpt": "个人住房贷款余额38.4万亿元，同比下降1.2%"
+  },
+  "2023Q4": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553753602/index.html",
+    "sha256": "275ac0596b32a3ab783e3a134632153821b12d2ebf2732ef62a69b0bc1c85db2",
+    "retrieved": "2026-12-15T08:07:41+08:00",
+    "published": "2024-01-26",
+    "page": "html",
+    "trillion": "38.17",
+    "pct": "-1.6",
+    "excerpt": "个人住房贷款余额38.17万亿元，同比下降1.6%"
+  },
+  "2024Q1": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554041098/index.html",
+    "sha256": "6692ba644da879b847dc1dede5aea65519b3ab922aff5d0a2920ec47ce89074e",
+    "retrieved": "2026-12-15T08:07:43+08:00",
+    "published": "2024-04-30",
+    "page": "html",
+    "trillion": "38.19",
+    "pct": "-1.9",
+    "excerpt": "个人住房贷款余额38.19万亿元，同比下降1.9%"
+  },
+  "2024Q2": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554296225/index.html",
+    "sha256": "6a80d52181b6dd39bdac080696f1a400d947dea03005c20f26b713614326320f",
+    "retrieved": "2026-12-15T08:07:43+08:00",
+    "published": "2024-08-30",
+    "page": "html",
+    "trillion": "37.79",
+    "pct": "-2.1",
+    "excerpt": "个人住房贷款余额37.79万亿元，同比下降2.1%"
+  },
+  "2024Q3": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554332450/index.html",
+    "sha256": "68db8482a59b435702d85bdfac263af5339ac2d9f81217b7e64e3dfd74d397b5",
+    "retrieved": "2026-12-15T08:07:43+08:00",
+    "published": "2024-11-08",
+    "page": "html",
+    "trillion": "37.56",
+    "pct": "-2.3",
+    "excerpt": "个人住房贷款余额37.56万亿元，同比下降2.3%"
+  },
+  "2024Q4": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554556296/index.html",
+    "sha256": "c9f499e48c89be3eb1ef09e06a2d7e683100940a9af5d113bea3231c823e0d2e",
+    "retrieved": "2026-12-15T08:07:45+08:00",
+    "published": "2025-02-14",
+    "page": "html",
+    "trillion": "37.68",
+    "pct": "-1.3",
+    "excerpt": "个人住房贷款余额37.68万亿元，同比下降1.3%"
+  },
+  "2025Q1": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554751302/index.html",
+    "sha256": "72f6e8c4d1b7f24e3633e32d47721de140bd9957c9892e33daaca317ce3fc3a3",
+    "retrieved": "2026-12-15T08:07:45+08:00",
+    "published": "2025-05-30",
+    "page": "html",
+    "trillion": "37.9",
+    "pct": "-0.8",
+    "excerpt": "个人住房贷款余额37.9万亿元，同比下降0.8%"
+  },
+  "2025Q2": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554883025/index.html",
+    "sha256": "722e44915ebcb74bcfab51c68ac62e1e22371e3196b5ae55179db7f620d7cda8",
+    "retrieved": "2026-12-15T08:07:46+08:00",
+    "published": "2025-07-22",
+    "page": "html",
+    "trillion": "37.74",
+    "pct": "-0.1",
+    "excerpt": "个人住房贷款余额37.74万亿元，同比下降0.1%"
+  },
+  "2025Q3": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/5877760/index.html",
+    "sha256": "22a8f9a411c7009fdd9718e9faece80599469dc332786d631cfca02368096d9d",
+    "retrieved": "2026-12-15T08:07:47+08:00",
+    "published": "2025-10-24",
+    "page": "html",
+    "trillion": "37.44",
+    "pct": "-0.3",
+    "excerpt": "个人住房贷款余额37.44万亿元，同比下降0.3%"
+  },
+  "2025Q4": {
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026012715000280533/index.html",
+    "sha256": "7947690dab4977cf2533417023083047f693f50c75828ffe4b808270bc9691e2",
+    "retrieved": "2026-12-15T08:07:47+08:00",
+    "published": "2026-01-27",
+    "page": "html",
+    "trillion": "37.01",
+    "pct": "-1.8",
+    "excerpt": "个人住房贷款余额37.01万亿元，同比下降1.8%"
+  }
+}

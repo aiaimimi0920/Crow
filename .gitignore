@@ -73,3 +73,9 @@ src/graphify-out/
 !/CrowData/README.md
 !/FPFData/.gitignore
 !/FPFData/README.md
+
+# local scratch (2026-12-16)
+tmp/
+/nul
+/new.txt
+/nc_dbg.json
