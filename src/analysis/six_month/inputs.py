@@ -8,6 +8,7 @@ from hashlib import sha256
 from math import isfinite
 from pathlib import Path
 
+from .community_mapping import curated_transactions
 from .contracts import (
     HOLDOUT_CITIES,
     TRAIN_CITIES,
@@ -17,7 +18,6 @@ from .contracts import (
 )
 from .source_records import analysis_item_identity
 
-
 ARCHIVE_AUCTION_RESULT_EVIDENCE = (
     "legacy_archive_sold_flag_proxy_winning_bid_and_later_completion_unverified"
 )
@@ -26,9 +26,7 @@ ARCHIVE_AUCTION_RESULT_EVIDENCE = (
 def load_transactions(path: Path) -> tuple[list[Transaction], str]:
     content = path.read_bytes()
     payload = json.loads(content.decode("utf-8-sig"))
-    if not isinstance(payload, list):
-        raise TypeError("curated input must be a JSON array")
-    rows = [Transaction.from_dict(row) for row in payload]
+    rows = curated_transactions(payload)
     return unique_transactions(rows), sha256(content).hexdigest()
 
 

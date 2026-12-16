@@ -56,6 +56,10 @@ class RepositorySeedScanPagesMixin:
                 parallel_sorts=parallel_sorts,
                 blocked_job_keys=blocked_job_keys,
                 breadth_first=breadth_first,
+                region_closure_slot=(
+                    parallel_sorts and breadth_first and active_policy.requires_location_code
+                    and next(self._region_closure_slots)
+                ),
                 now=now,
             )
             for row, job in ordered:

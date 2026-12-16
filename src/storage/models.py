@@ -312,6 +312,10 @@ class CollectionSeedItem(Base, TimestampMixin):
     selected_json_path: Mapped[str | None] = mapped_column(Text)
 
 
+Index("ix_seed_item_observer_page", CollectionSeedItem.status, CollectionSeedItem.last_seen_at.desc(),
+      CollectionSeedItem.first_seen_at.desc(), CollectionSeedItem.item_id)
+
+
 class CollectionAnalysisRun(Base, TimestampMixin):
     __tablename__ = "fapai_analysis_run"
 

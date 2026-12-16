@@ -72,6 +72,13 @@ def validate_header(rows):
         if any(city in row for city in TRAIN_CITIES):
             break
         headers.append(row)
+    # January 2025 omits the extra cumulative column in both panels.
+    # Accept only the exact compact layout, never infer a stride from data.
+    compact = ["城市", "环比", "同比"] * 2
+    compact_bases = ["上月=100", "上年同月=100"] * 2
+    relevant = [row for row in headers if "城市" in row or "上月=100" in row]
+    if relevant == [compact, compact_bases]:
+        return 3
     labels = any(
         len(row) == 8
         and all(row[i : i + 3] == ["城市", "环比", "同比"] for i in (0, 4))
@@ -88,8 +95,30 @@ def validate_header(rows):
         )
         for row in headers
     )
-    if not labels or not bases:
+    if len(relevant) != 2 or not labels or not bases:
         raise ValueError("unsupported or ambiguous index column order")
+    return 4
+
+
+def training_indices(rows, stride):
+    """Extract both panels only after the caller validates their exact header."""
+    values = {}
+    for row in rows:
+        if len(row) != 2 * stride:
+            if any(city in row for city in TRAIN_CITIES):
+                raise ValueError("index row width conflicts with table header")
+            continue
+        for offset in (0, stride):
+            city = row[offset]
+            if city not in TRAIN_CITIES:
+                continue
+            number = float(row[offset + 1])
+            if not math.isfinite(number) or number <= 0 or city in values:
+                raise ValueError("invalid or duplicate city index")
+            values[city] = number
+    if set(values) != set(TRAIN_CITIES):
+        raise ValueError("training-city coverage incomplete")
+    return values
 
 
 def parse_snapshot(raw, source_url, retrieved_at):
@@ -124,21 +153,7 @@ def parse_snapshot(raw, source_url, retrieved_at):
         if not heading or "上月=100" not in content:
             continue
         month = date(int(heading[1]), int(heading[2]), 1).strftime("%Y-%m")
-        validate_header(rows)
-        values = {}
-        for row in rows:
-            if len(row) != 8:
-                continue
-            for offset in (0, 4):
-                city = row[offset]
-                if city not in TRAIN_CITIES:
-                    continue
-                number = float(row[offset + 1])
-                if not math.isfinite(number) or number <= 0 or city in values:
-                    raise ValueError("invalid or duplicate city index")
-                values[city] = number
-        if set(values) != set(TRAIN_CITIES):
-            raise ValueError("training-city coverage incomplete")
+        values = training_indices(rows, validate_header(rows))
         if month >= published.strftime("%Y-%m"):
             raise ValueError("observation month must precede publication")
         candidates.append((month, values))

@@ -13,6 +13,8 @@ from .models import (
     CollectionSeedScanProgress,
 )
 from .repository_context import _coerce_naive_utc, _resolve_collection_artifact_path, _utc_now
+from .observer_table import STAGE_STATUSES, region_item_ids, table_page
+from .worker_detail_preview import fetch_worker_preview
 
 
 class RepositoryObserverItemsMixin:
@@ -23,6 +25,7 @@ class RepositoryObserverItemsMixin:
         limit: int = 100,
         offset: int = 0,
         location_code: str | None = None,
+        table: bool = False,
     ) -> Dict[str, Any]:
         normalized_stage = (stage or "links").strip().lower()
         if normalized_stage not in {"links", "details", "analysis"}:
@@ -36,29 +39,21 @@ class RepositoryObserverItemsMixin:
                 "limit": safe_limit,
                 "offset": safe_offset,
                 "location_code": safe_location_code or None,
-                "total": 0,
+                **({"has_more": False} if table else {"total": 0}),
                 "items": [],
             }
         self.initialize()
-        clauses = self._collection_observer_stage_clauses(normalized_stage)
         with self.session_factory() as session:
-            total_stmt = select(func.count()).select_from(CollectionSeedItem)
-            list_stmt = select(CollectionSeedItem)
-            for clause in clauses:
-                total_stmt = total_stmt.where(clause)
-                list_stmt = list_stmt.where(clause)
+            if table:
+                return table_page(session, normalized_stage, safe_limit, safe_offset, safe_location_code,
+                                  self._latest_seed_occurrence_payloads)
+            clause = CollectionSeedItem.status.in_(STAGE_STATUSES[normalized_stage])
+            total_stmt = select(func.count()).select_from(CollectionSeedItem).where(clause)
+            list_stmt = select(CollectionSeedItem).where(clause)
             if safe_location_code:
-                region_item_ids = (
-                    select(CollectionSeedOccurrence.item_id)
-                    .join(CollectionSeedScanJob, CollectionSeedOccurrence.job_key == CollectionSeedScanJob.job_key)
-                    .where(
-                        CollectionSeedScanJob.location_code == safe_location_code,
-                        CollectionSeedScanJob.status != "archived",
-                    )
-                    .distinct()
-                )
-                total_stmt = total_stmt.where(CollectionSeedItem.item_id.in_(region_item_ids))
-                list_stmt = list_stmt.where(CollectionSeedItem.item_id.in_(region_item_ids))
+                ids = region_item_ids(safe_location_code)
+                total_stmt = total_stmt.where(CollectionSeedItem.item_id.in_(ids))
+                list_stmt = list_stmt.where(CollectionSeedItem.item_id.in_(ids))
             total = int(session.scalar(total_stmt) or 0)
             rows = session.scalars(
                 list_stmt.order_by(
@@ -114,7 +109,7 @@ class RepositoryObserverItemsMixin:
             payload["error"] = str(exc)
         return payload
 
-    def collection_observer_item_detail(self, item_id: str, *, max_chars: int = 100_000) -> Dict[str, Any]:
+    def collection_observer_item_detail(self, item_id: str, *, max_chars: int = 100_000, view: str = "full") -> Dict[str, Any]:
         safe_item_id = str(item_id or "").strip()
         safe_max_chars = max(1, min(int(max_chars or 100_000), 1_000_000))
         if not self.enabled or not safe_item_id:
@@ -124,6 +119,19 @@ class RepositoryObserverItemsMixin:
             row = session.get(CollectionSeedItem, safe_item_id)
             if row is None:
                 return {"found": False, "item_id": safe_item_id, "item": None, "occurrences": [], "artifacts": {}}
+            if view == "details":
+                path = self._seed_artifacts_from_row(row).get("detail_html_path")
+                session.close()  # Do not hold a database connection while waiting for the worker.
+                return {"found": True, "item_id": safe_item_id,
+                        "artifacts": {"detail_html": fetch_worker_preview(
+                            self._read_collection_artifact(path, max_chars=safe_max_chars), max_chars=safe_max_chars)}}
+            if view == "analysis":
+                source = row.source_payload or {}
+                path = row.final_json_path or (source.get("_raw_detail_artifacts") or {}).get("final_json_path")
+                flat = self.get_flat_item(safe_item_id)
+                final = {"path": path} if flat is not None else self._read_collection_artifact(path, max_chars=safe_max_chars)
+                return {"found": True, "item_id": safe_item_id, "flat_item": flat, "artifacts": {"final_json": final},
+                        "item": {"source_payload": {"_analysis_attempt_count": source.get("_analysis_attempt_count")}}}
             item_payload = self._seed_item_observer_payload(session, row)
             occurrences = [
                 {
@@ -150,7 +158,8 @@ class RepositoryObserverItemsMixin:
             flat_item = self.get_flat_item(safe_item_id)
         artifacts = item_payload.get("artifacts") or {}
         artifact_contents = {
-            "detail_html": self._read_collection_artifact(artifacts.get("detail_html_path"), max_chars=safe_max_chars),
+            "detail_html": fetch_worker_preview(self._read_collection_artifact(
+                artifacts.get("detail_html_path"), max_chars=safe_max_chars), max_chars=safe_max_chars),
             "description_json": self._read_collection_artifact(
                 artifacts.get("description_json_path"), max_chars=safe_max_chars
             ),

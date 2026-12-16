@@ -17,23 +17,6 @@ from .repository_seed_scan_jobs import SEED_SCAN_MAINTENANCE_BATCH_SIZE
 
 
 class RepositoryObserverRegionsMixin:
-    def _collection_observer_stage_clauses(self, stage: str):
-        normalized = (stage or "links").strip().lower()
-        if normalized == "details":
-            return [
-                CollectionSeedItem.status.in_(
-                    (
-                        "raw_detail_captured",
-                        "analysis_in_progress",
-                        "analysis_failed",
-                        "analysis_blocked",
-                    )
-                )
-            ]
-        if normalized == "analysis":
-            return [CollectionSeedItem.status == "detail_completed"]
-        return [CollectionSeedItem.status.in_(("pending_detail", "in_progress", "detail_failed", "detail_blocked"))]
-
     def _latest_seed_occurrence_payload(self, session: Session, item_id: str) -> dict[str, Any] | None:
         occurrence = session.scalars(
             select(CollectionSeedOccurrence)
@@ -185,7 +168,7 @@ class RepositoryObserverRegionsMixin:
             return False, "等待链接"
         return False, "待继续" if completed_items else "待采集"
 
-    def collection_observer_regions(self, *, stage: str = "links") -> dict[str, Any]:
+    def collection_observer_regions(self, *, stage: str = "links", catalog: bool = False) -> dict[str, Any]:
         normalized_stage = (stage or "links").strip().lower()
         if normalized_stage not in {"links", "details", "analysis"}:
             normalized_stage = "links"
@@ -210,10 +193,10 @@ class RepositoryObserverRegionsMixin:
                 )
             ).all()
             taobao_override_codes, taobao_replace_admin_provinces = _load_taobao_region_override_filter()
-            link_counts_by_code = region_link_counts(session)
+            link_counts_by_code = {} if catalog else region_link_counts(session)
             item_status_counts_by_code: dict[str, dict[str, int]] = {}
             active_items_by_code: dict[str, int] = {}
-            if normalized_stage != "links":
+            if not catalog and normalized_stage != "links":
                 active_status = "in_progress" if normalized_stage == "details" else "analysis_in_progress"
                 for location_code, status, count_value, active_count in session.execute(
                     select(
@@ -247,6 +230,10 @@ class RepositoryObserverRegionsMixin:
                     and str(province or "").strip() in taobao_replace_admin_provinces
                     and code not in taobao_override_codes
                 ):
+                    continue
+                if catalog:
+                    regions.append({"location_code": code, "province": province, "city": city,
+                                    "district": district, "label": self._region_label(province, city, district, code)})
                     continue
                 link_counts = link_counts_by_code.get(code, {})
                 link_status = self._region_stage_status("links", link_counts)
@@ -293,7 +280,7 @@ class RepositoryObserverRegionsMixin:
                         "counts": counts,
                     }
                 )
-            return {"ok": True, "stage": normalized_stage, "regions": regions}
+            return {"ok": True, "stage": normalized_stage, "regions": regions, **({"view": "catalog"} if catalog else {})}
 
     def reset_seed_link_region(self, location_code: str) -> dict[str, Any]:
         safe_location_code = str(location_code or "").strip()

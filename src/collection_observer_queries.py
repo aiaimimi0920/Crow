@@ -28,13 +28,14 @@ def items(
     limit = query_int(query, "limit", 100, minimum=1, maximum=500)
     offset = query_int(query, "offset", 0, minimum=0, maximum=1_000_000)
     location_code = str((query.get("location_code") or [""])[0] or "").strip()
+    table = (query.get("view") or [""])[0] == "table"
     if not repository.enabled or not hasattr(repository, "collection_observer_items"):
         return {
             "stage": stage,
             "limit": limit,
             "offset": offset,
             "location_code": location_code or None,
-            "total": 0,
+            **({"has_more": False} if table else {"total": 0}),
             "items": [],
             "db_mode": repository.enabled,
         }
@@ -43,6 +44,7 @@ def items(
         limit=limit,
         offset=offset,
         location_code=location_code or None,
+        **({"table": True} if table else {}),
     )
     payload["location_code"] = location_code or payload.get("location_code")
     payload["db_mode"] = repository.enabled
@@ -62,7 +64,8 @@ def regions(
             "regions": [],
             "db_mode": repository.enabled,
         }
-    payload = repository.collection_observer_regions(stage=stage)
+    catalog = (query.get("view") or [""])[0] == "catalog"
+    payload = repository.collection_observer_regions(stage=stage, **({"catalog": True} if catalog else {}))
     payload["db_mode"] = repository.enabled
     return cast("dict[str, object]", payload)
 
@@ -85,6 +88,9 @@ def item(
             "artifacts": {},
             "db_mode": repository.enabled,
         }
-    payload = repository.collection_observer_item_detail(item_id, max_chars=max_chars)
+    view = (query.get("view") or [""])[0]
+    payload = repository.collection_observer_item_detail(
+        item_id, max_chars=max_chars, **({"view": view} if view in {"details", "analysis"} else {})
+    )
     payload["db_mode"] = repository.enabled
     return cast("dict[str, object]", payload)

@@ -11,7 +11,7 @@ from src.collection.seed_scan_policy import SeedScanPolicy
 
 from .models import CollectionSeedScanJob, CollectionSeedScanProgress
 from .repository_context import _utc_now
-from .seed_scan_priority import closure_groups, closure_order
+from .seed_scan_priority import closure_groups, closure_order, near_region_priority
 
 CANDIDATE_BATCH_SIZE = 128
 
@@ -33,6 +33,7 @@ def seed_scan_candidates(
     parallel_sorts: bool,
     blocked_job_keys: set[str],
     breadth_first: bool = False,
+    region_closure_slot: bool = False,
     now=None,
 ) -> Iterator[tuple[SeedPageCandidate, SeedJobCandidate]]:
     job, progress = CollectionSeedScanJob, CollectionSeedScanProgress
@@ -82,6 +83,8 @@ def seed_scan_candidates(
     if parallel_sorts and breadth_first:
         groups = closure_groups()
         order = (*closure_order(groups, now or _utc_now()), progress.next_page, *order)
+        if region_closure_slot:
+            order = (near_region_priority(), *order)
     query = (
         # Only the eventually locked page/job need their complete payloads.
         select(progress.progress_key, progress.job_key, job.metadata_json, *order)

@@ -22,6 +22,7 @@ from .repository_seed_items import RepositorySeedItemsMixin
 from .repository_seed_scan_jobs import RepositorySeedScanJobsMixin
 from .repository_seed_scan_pages import RepositorySeedScanPagesMixin
 from .repository_task_events import RepositoryTaskEventsMixin
+from .seed_scan_priority import region_closure_slots
 
 
 class CollectionRepository(
@@ -47,6 +48,7 @@ class CollectionRepository(
     def __init__(self, settings: DatabaseSettings, *, adapter: CollectionAdapter):
         super().__init__(settings)
         self.adapter = adapter
+        self._region_closure_slots = region_closure_slots()
 
     def _build_collection_record(self, item: Record) -> Record:
         return self.adapter.build_storage_record(item)
