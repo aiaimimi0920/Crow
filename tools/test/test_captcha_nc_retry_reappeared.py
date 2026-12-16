@@ -14,6 +14,7 @@ from tools.test.test_captcha_solve_loading_transition import (
     FAILED,
     SLIDER,
     TARGET,
+    non_href_cdp_calls,
     solve_probe,
 )
 
@@ -130,5 +131,5 @@ def test_solve_revalidates_reappeared_slider_without_another_retry_click(
         solver._reload_page.assert_not_called()
     else:
         assert solver.last_failure_reason == "max_attempts_exceeded"
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None

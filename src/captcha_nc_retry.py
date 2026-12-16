@@ -406,11 +406,14 @@ class CaptchaNCRetryMixin:
         return False
 
     def _nc_retry_replay_limit(self):
-        raw = project_getenv("CROW_SOLVER_NC_RETRY_REPLAYS", "2")
+        # 4 replays: NC verdicts are noisy (error widget persists after a
+        # rejected slide); the old default of 2 exhausted too early on
+        # transient failures that still expose a slider.
+        raw = project_getenv("CROW_SOLVER_NC_RETRY_REPLAYS", "4")
         try:
             return max(int(str(raw or "").strip() or "0"), 0)
         except ValueError:
-            return 2
+            return 4
 
     def _destination_list_url(self):
         href = ""

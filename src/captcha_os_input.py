@@ -220,6 +220,7 @@ class CaptchaOSInputMixin(CaptchaOSDragProfilesMixin):
                 slider_info["track_rect"] = probe.track_rect
             track_width, track_rect = self._slider_track_geometry(slider_info)
             slider_info["track_width"] = track_width
+            self._repair_zero_width_track(slider_info)
             distance = self._remaining_drag_distance(slider_info, track_rect, track_width)
         if distance == 0:
             # The focused snapshot may have advanced since the initial lookup.

@@ -1,0 +1,218 @@
+[
+  {
+    "run_index": 1,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 111.62
+  },
+  {
+    "run_index": 2,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 114.0
+  },
+  {
+    "run_index": 3,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 112.25
+  },
+  {
+    "run_index": 4,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 108.59
+  },
+  {
+    "run_index": 5,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 112.02
+  },
+  {
+    "run_index": 6,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 112.75
+  },
+  {
+    "run_index": 7,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 113.2
+  },
+  {
+    "run_index": 8,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 111.24
+  },
+  {
+    "run_index": 9,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 111.1
+  },
+  {
+    "run_index": 10,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 113.22
+  },
+  {
+    "run_index": 11,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 110.36
+  },
+  {
+    "run_index": 12,
+    "nc_ready": true,
+    "solver_success": false,
+    "reason": "max_attempts_exceeded",
+    "outcome": "success_navigated",
+    "state": {
+      "url": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fsf.taobao.com:443/list/50025",
+      "hasNc": false,
+      "errorWidget": false,
+      "doneWidget": false,
+      "sliderVisible": false,
+      "labelText": null,
+      "bodyBg": "",
+      "navigatedAway": true
+    },
+    "elapsed_s": 111.05
+  }
+]

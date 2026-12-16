@@ -10,6 +10,7 @@ from tools.test.test_captcha_solve_loading_transition import (
     AUTHENTICATED,
     FAILED,
     SLIDER,
+    non_href_cdp_calls,
     solve_probe,
 )
 from tools.test.test_captcha_verification_terminal_failure import (
@@ -84,7 +85,7 @@ def test_real_missing_cdp_response_ends_solve_after_original_poll_budget(monkeyp
     assert solver.solve(max_attempts=3, nc_retry_replay_limit=2) is False
     assert solver.last_failure_reason == "cdp_unavailable"
     assert solver._verify_success.call_count == 6
-    assert solver._send_cdp.call_count == 7
+    assert len(non_href_cdp_calls(solver._send_cdp)) == 7
     assert solver._send_cdp.call_args.args[0] == "Runtime.evaluate"
     solver._do_drag.assert_called_once()
     solver._reload_page.assert_not_called()

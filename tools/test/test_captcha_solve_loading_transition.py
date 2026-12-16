@@ -16,6 +16,27 @@ FAILED = {"hardBlock": True, "explicitFailure": True, "retryableFailure": True}
 SLIDER = {"x": 20, "y": 40, "width": 42, "height": 30}
 
 
+def non_href_cdp_calls(send_cdp):
+    """Recorded _send_cdp calls minus the pre-drag location.href snapshot.
+
+    Fix (2) in NEW_FAILURES.md added one best-effort ``location.href`` CDP
+    evaluate per drag to observe navigation resets. Tests asserting "no CDP
+    I/O" or exact call counts should ignore that snapshot call.
+    """
+    kept = []
+    for recorded in send_cdp.call_args_list:
+        method = recorded.args[0] if recorded.args else None
+        params = recorded.args[1] if len(recorded.args) > 1 else None
+        if (
+            method == "Runtime.evaluate"
+            and isinstance(params, dict)
+            and params.get("expression") == "location.href"
+        ):
+            continue
+        kept.append(recorded)
+    return kept
+
+
 def solve_probe(monkeypatch, summaries, sliders=()):
     solver = CaptchaSolver(target_url=TARGET)
     clock, reads, waits = [0.0], [0], []
@@ -86,7 +107,7 @@ def test_loading_after_retry_replay_is_not_immediately_reported_failed(monkeypat
     assert solver._do_drag.call_count == 1
     solver._reset_failed_nc_challenge.assert_called_once_with()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
 
 
 def test_loading_can_reveal_slider_without_reloading_or_extra_drag(monkeypatch):
@@ -100,7 +121,7 @@ def test_loading_can_reveal_slider_without_reloading_or_extra_drag(monkeypatch):
     assert solver._find_slider.call_count == 2
     assert solver._do_drag.call_count == 1
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
 
 
 @pytest.mark.parametrize("after_reset", [False, True])

@@ -7,7 +7,11 @@ import pytest
 from src.captcha_budget import SolveStopped
 from src.captcha_solver import CaptchaSolver
 from tools.test.test_captcha_dom_evaluation import DocumentSolver
-from tools.test.test_captcha_solve_loading_transition import SLIDER, solve_probe
+from tools.test.test_captcha_solve_loading_transition import (
+    SLIDER,
+    non_href_cdp_calls,
+    solve_probe,
+)
 from tools.test.test_captcha_verification_terminal_failure import (
     DETAIL,
     PollSolver,
@@ -49,7 +53,7 @@ def test_full_solve_reads_ready_success_before_live_settle(monkeypatch, local_mo
     solver._verify_success.assert_called_once_with()
     solver._reset_failed_nc_challenge.assert_not_called()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None
 
 

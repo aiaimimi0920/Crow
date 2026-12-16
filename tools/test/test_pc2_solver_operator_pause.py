@@ -86,6 +86,29 @@ def test_poll_pause_precedes_compaction_reset_probes_and_state_changes(
     } in events
 
 
+def test_unavailable_status_after_reset_stops_before_work_selection(
+    work_loop, monkeypatch
+):
+    _status, _state, _original, probes, saved, events, poll = work_loop
+    monkeypatch.setattr(
+        loop,
+        "reset_forced_solver_scopes",
+        lambda *_args: {"error": "invalid_captcha_solver_status"},
+    )
+    select = Mock()
+    monkeypatch.setattr(loop, "select_solver_work_status", select)
+
+    poll()
+
+    select.assert_not_called()
+    assert probes == saved == []
+    assert {
+        "kind": "status_error",
+        "stage": "after_force_reset",
+        "error": "invalid_captcha_solver_status",
+    } in events
+
+
 @pytest.mark.parametrize(
     "pause", [{"pause_reason": "operator"}, {"operator_paused": True}]
 )

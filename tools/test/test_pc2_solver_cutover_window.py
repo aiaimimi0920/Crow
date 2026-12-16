@@ -27,6 +27,7 @@ def inputs():
             "solver_cooldown_until": 800,
         },
         "status": {"running": False, "global_manual_pause_active": False},
+        "auth_recovery": {"active": None},
         "solver_pids": [42],
         "child_busy": False,
         "now": 150,
@@ -89,6 +90,10 @@ def test_mismatched_stale_or_pending_state_is_rejected(inputs, field, patch):
         {"state": None},
         {"status": {}},
         {"ack": None},
+        {"auth_recovery": None},
+        {"auth_recovery": {}},
+        {"auth_recovery": {"active": {"status": "verifying"}}},
+        {"auth_recovery": {"active": False}},
     ],
 )
 def test_unknown_or_unbounded_proof_is_rejected(inputs, patch):

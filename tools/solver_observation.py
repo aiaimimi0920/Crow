@@ -13,6 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.solver_observation_evidence import project_line, summarize
+from tools.solver_recovery_probe import validate_recovery_sample
+
+RECOVERY_PROBE = (
+    Path(__file__).with_name("solver_recovery_probe.py").read_text(encoding="utf-8")
+)
 
 STATUS_PROBE = """
 import json
@@ -75,8 +80,46 @@ def inspect_container(name):
     }
 
 
-def write_report(root, run, events, samples, issues, cursor):
-    report = summarize(events)
+def sample_recovery(root, run, container_id, recoveries, issues):
+    """Keep NAS receipt sampling failures separate from Docker log coverage."""
+    try:
+        result = docker(
+            "exec", container_id, "python", "-B", "-c", RECOVERY_PROBE, timeout=15
+        )
+        sample = validate_recovery_sample(json.loads(result.stdout))
+        receipt = sample["receipt"]
+        if (
+            receipt
+            and not run["start_epoch"]
+            <= receipt["finished_at_epoch"]
+            <= run["end_epoch"]
+        ):
+            sample = {"receipt": None}
+        row = {"at": utc(time.time()), **sample}
+        append(root / "recovery.jsonl", row)
+        recoveries.append(row)
+    except (
+        OSError,
+        TypeError,
+        ValueError,
+        RecursionError,
+        subprocess.SubprocessError,
+    ) as error:
+        issue = {
+            "at": utc(time.time()),
+            "kind": "recovery_read_failed",
+            "error_type": type(error).__name__,
+        }
+        append(root / "issues.jsonl", issue)
+        issues.append(issue)
+
+
+def write_report(root, run, events, samples, issues, cursor, recoveries=()):
+    report = summarize(
+        events, recovery_samples=recoveries, window=(run["start_epoch"], cursor)
+    )
+    if recoveries and any(i["kind"] == "recovery_read_failed" for i in issues):
+        report["solver_passes"]["manual_observation"] = "partial"
     start = samples[0]["counts"] if samples else {}
     end = samples[-1]["counts"] if samples else {}
     report.update(
@@ -93,10 +136,17 @@ def write_report(root, run, events, samples, issues, cursor):
         limitations=[
             "Automatic slider success requires observed pyautogui drag, verified phase and success=true.",
             "Linked auth recovery without verified drag is counted separately, not as slider success.",
+            "Solver passes count unique scope/challenge pairs; conflicting sources count for neither.",
+            "Manual passes require a successful explicit desktop handoff, not proof of physical input.",
+            "NAS last_result is sampled and may be overwritten. Null means no successful samples.",
+            "Recovery failures count unique handoffs, not solver calls or rejected human input.",
             "Started counts emitted start events, not deduplicated business requests.",
             "Missing target/challenge linkage leaves auth confirmations unlinked.",
             "Auth proof requires correlated completion ID, automatic source and scope.",
             "Existing logs do not independently record every upstream /slide response.",
+            "Page errors and changed query identity are symptoms, not upstream rejection reasons.",
+            "Guard and probe signals can overlap. Cooldown durations are scheduled, not measured downtime.",
+            "Interrupted attempts without a valid end are not completed failures.",
             "Business deltas are window-wide, not attributable to a specific solve.",
             "Concurrent human input cannot be excluded without independent input audit.",
             "Log rotation or events never emitted by the application may be undetectable.",
@@ -138,7 +188,11 @@ def observe(args):
             }
             atomic_json(run_path, run)
         events = load_rows(root / "events.jsonl")
+        # A late Docker line can be appended after newer rows in the overlap.
+        # A finished checkpoint skips polling, so restore chronology here too.
+        events.sort(key=lambda e: (e["epoch"], e["at"]))
         samples = load_rows(root / "business.jsonl")
+        recoveries = load_rows(root / "recovery.jsonl")
         issues = load_rows(root / "issues.jsonl")
         seen = {e["id"] for e in events}
         checkpoint = root / "checkpoint.json"
@@ -157,7 +211,8 @@ def observe(args):
             if checkpoint.exists()
             else run["initial_container"]["started_at"]
         )
-        next_sample = 0
+        next_sample = 0.0
+        next_recovery = 0.0
         while cursor < run["end_epoch"]:
             upper = min(time.time(), run["end_epoch"])
             container_id = previous_id
@@ -225,6 +280,9 @@ def observe(args):
                 # Advance only after every projected event is durably appended.
                 # A failed write must be replayable beyond the two-second overlap.
                 read_ok = True
+                if time.time() >= next_recovery or upper >= run["end_epoch"]:
+                    next_recovery = time.time() + 20
+                    sample_recovery(root, run, container_id, recoveries, issues)
                 if time.time() >= next_sample or upper >= run["end_epoch"]:
                     next_sample = time.time() + 300
                     try:
@@ -273,13 +331,13 @@ def observe(args):
                         "started_at": current_started,
                     },
                 )
-            write_report(root, run, events, samples, issues, cursor)
+            write_report(root, run, events, samples, issues, cursor, recoveries)
             if time.time() >= run["end_epoch"]:
                 break
             if cursor < run["end_epoch"]:
                 time.sleep(min(args.interval, max(0, run["end_epoch"] - time.time())))
 
-        write_report(root, run, events, samples, issues, cursor)
+        write_report(root, run, events, samples, issues, cursor, recoveries)
 
 
 def main():

@@ -8,6 +8,7 @@ from tools.test.test_captcha_nc_retry_readiness import SLIDER, retry_probe
 from tools.test.test_captcha_solve_loading_transition import (
     FAILED,
     LOADING,
+    non_href_cdp_calls,
     solve_probe,
 )
 
@@ -155,5 +156,5 @@ def test_solve_classifies_uncertain_reset_without_more_clicks_or_drags(
     solver._do_drag.assert_called_once()
     solver._find_slider.assert_called_once()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None

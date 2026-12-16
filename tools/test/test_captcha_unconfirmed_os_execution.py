@@ -10,7 +10,11 @@ from tools import pc2_solver_execution as execution
 from tools import pc2_solver_loop_failure as failure
 from tools import pc2_solver_retry_state as retry
 from tools import pc2_solver_state_store as store
-from tools.test.test_captcha_solve_loading_transition import SLIDER, solve_probe
+from tools.test.test_captcha_solve_loading_transition import (
+    SLIDER,
+    non_href_cdp_calls,
+    solve_probe,
+)
 
 REASONS = (
     "window_focus_failed",
@@ -59,9 +63,9 @@ def test_uncertain_native_input_stops_without_refresh_or_more_input(
         solver._wait_for_verification_success,
         solver._reset_failed_nc_challenge,
         solver._recover_authenticated_list_page,
-        solver._send_cdp,
     ):
         operation.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None
 
 

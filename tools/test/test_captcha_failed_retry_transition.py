@@ -12,6 +12,7 @@ from tools.test.test_captcha_solve_loading_transition import (
     LOADING,
     SLIDER,
     TARGET,
+    non_href_cdp_calls,
     solve_probe,
 )
 
@@ -35,7 +36,7 @@ def test_failed_retry_can_finish_with_fresh_authenticated_proof(monkeypatch, loa
     solver._do_drag.assert_called_once()
     solver._reset_failed_nc_challenge.assert_called_once_with()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None
 
 

@@ -3,10 +3,22 @@
 import hashlib
 import json
 import re
+from collections import Counter
 from datetime import datetime
-from src.captcha_challenge_binding import INPUT_BINDING_RESULTS
 
+from tools.solver_binding_evidence import OBSERVED_INPUT_BINDINGS
 from tools.solver_binding_evidence import binding_evidence as _target_binding_evidence
+from tools.solver_failure_evidence import (
+    INTERRUPTIONS,
+    RUNTIME_EVENTS,
+    challenge_failure_evidence,
+    count_runtime,
+    failure_reason,
+    failure_summary,
+    record_failure_signal,
+    runtime_evidence,
+)
+from tools.solver_pass_evidence import solver_outcome_summary
 from tools.solver_pointer_evidence import (
     POINTER_PHASES,
 )
@@ -14,7 +26,7 @@ from tools.solver_pointer_evidence import (
     pointer_evidence as _pointer_evidence,
 )
 
-KINDS = {
+KINDS = RUNTIME_EVENTS | {
     "local_solver_start",
     "local_solver_end",
     "local_solver_diagnostic",
@@ -46,19 +58,6 @@ PHASES = {
     "nc_retry_authenticated",
     "nc_retry_uncertain",
 }
-FAILURES = {
-    "cdp_unavailable",
-    "deadline_exceeded",
-    "challenge_retry_exhausted",
-    "max_attempts_exceeded",
-    "challenge_loading",
-    "manual_required",
-    "cancelled",
-    "slider_not_found",
-    "slider_endpoint_unconfirmed",
-    "timeout",
-    "execution_unavailable",
-}
 PROFILES = {
     "fast_exact_v3",
     "legacy_exact_release",
@@ -79,39 +78,12 @@ def timestamp(value):
     return datetime.fromisoformat(value).timestamp()
 
 
-def _challenge_failure_evidence(event):
-    evidence = {}
-    if "code" in event:
-        code = event["code"]
-        evidence["code"] = (
-            code
-            if isinstance(code, str)
-            and re.fullmatch(r"error:[0-9]{1,6}|none|other", code)
-            else "other"
-        )
-    if type(event.get("retryable")) is bool:
-        evidence["retryable"] = event["retryable"]
-    for key, allowed, fallback in (
-        ("code_kind", {"absent", "numeric", "opaque", "invalid"}, "invalid"),
-        ("ready_state", {"loading", "interactive", "complete", "unknown"}, "unknown"),
-    ):
-        if key in event:
-            value = event[key]
-            evidence[key] = (
-                value if isinstance(value, str) and value in allowed else fallback
-            )
-    for key in ("target_ready", "probe_failed"):
-        if type(event.get(key)) is bool:
-            evidence[key] = event[key]
-    return evidence
-
-
 def project_line(line, container_id):
     try:
         at, raw = line.split(" ", 1)
         epoch = timestamp(at)
         event = json.loads(raw)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError, OverflowError, OSError):
         return None
     if (
         not isinstance(event, dict)
@@ -131,6 +103,15 @@ def project_line(line, container_id):
         "epoch": epoch,
         "kind": kind,
     }
+    if kind in RUNTIME_EVENTS:
+        out.update(runtime_evidence(event))
+    if kind == "nas_auth_recovery" and event.get("action") in (
+        "recovery_confirmed",
+        "recovery_verifying",
+    ):
+        recovery = event.get("recovery_id")
+        if isinstance(recovery, str) and recovery.strip():
+            out["recovery_hash"] = fingerprint(recovery)
     if kind == "local_solver_start":
         from urllib.parse import urlsplit
 
@@ -139,17 +120,13 @@ def project_line(line, container_id):
         except ValueError:
             host = None
         out["scope"] = {"sf-item.taobao.com": "detail", "sf.taobao.com": "seed"}.get(
-            host, "unknown"
+            host or "", "unknown"
         )
         out["target_hash"] = fingerprint(event.get("target_url"))
     if kind == "local_solver_end":
-        out["success"] = event.get("success") is True
-        reason = event.get("failure_reason")
-        out["failure_reason"] = (
-            reason
-            if isinstance(reason, str) and reason in FAILURES
-            else ("other" if reason else None)
-        )
+        if type(event.get("success")) is bool:
+            out["success"] = event["success"]
+        out["failure_reason"] = failure_reason(event.get("failure_reason"))
     if kind == "local_solver_diagnostic":
         out["phase"] = event["phase"]
         if event["phase"] in POINTER_PHASES:
@@ -172,12 +149,16 @@ def project_line(line, container_id):
                 else "unknown"
             )
         if event["phase"] == "challenge_failure":
-            out.update(_challenge_failure_evidence(event))
+            out.update(challenge_failure_evidence(event))
         if event["phase"] == "target_binding":
             out.update(_target_binding_evidence(event))
         if event["phase"] == "input_binding":
             value = event.get("binding_result")
-            out["binding_result"] = value if isinstance(value, str) and value in INPUT_BINDING_RESULTS else "unknown"
+            out["binding_result"] = (
+                value
+                if isinstance(value, str) and value in OBSERVED_INPUT_BINDINGS
+                else "unknown"
+            )
         if event["phase"] == "slider_missing":
             ready = event.get("ready_state")
             out["ready_state"] = (
@@ -208,7 +189,9 @@ def project_line(line, container_id):
         if event["phase"] not in {"input_receipt", "input_receipt_unavailable"}:
             for key in ("distance", "screen_x", "screen_y"):
                 value = event.get(key)
-                if type(value) in (int, float) and -100000 < value < 100000:
+                if (
+                    type(value) is int or type(value) is float
+                ) and -100000 < value < 100000:
                     out[key] = value
         for key in (
             "success",
@@ -225,13 +208,15 @@ def project_line(line, container_id):
     if kind == "solver_cooldown_started":
         for key in ("until", "seconds", "cycles", "consecutive_failures"):
             value = event.get(key)
-            if type(value) in (int, float) and 0 <= value < 1e12:
+            if (type(value) is int or type(value) is float) and 0 <= value < 1e12:
                 out[key] = value
     if kind.startswith("auth_complete"):
         result = event.get("result") or {}
         if not isinstance(result, dict):
             return None
-        confirmed = kind == "auth_complete_confirmed" or result.get("confirmed") is True
+        confirmed = kind == "auth_complete_confirmed" or (
+            kind == "auth_complete_result" and result.get("confirmed") is True
+        )
         payload = result.get("result", {}) if kind == "auth_complete_result" else result
         if not isinstance(payload, dict):
             return None
@@ -293,19 +278,25 @@ def project_line(line, container_id):
     return out
 
 
-def summarize(events):
+def summarize(events, *, recovery_samples=(), window=None):
     """Keep local outcomes, correlated auth proof and observation gaps distinct."""
     attempts, current, pending = [], None, {}
     unlinked_auth = set()
     automatic_auth = set()
+    recovery_signals = set()
+    runtime: Counter[str] = Counter()
     for event in events:
         kind = event["kind"]
+        count_runtime(runtime, event)
+        if kind == "nas_auth_recovery" and isinstance(event.get("recovery_hash"), str):
+            recovery_signals.add(event["recovery_hash"])
         if kind == "local_solver_start":
+            scope = event.get("scope")
             current = {
                 "id": event["id"],
                 "container_id": event["container_id"],
                 "started_at": event["at"],
-                "scope": event["scope"],
+                "scope": scope if scope in ("seed", "detail") else "unknown",
                 "target_hash": event.get("target_hash"),
                 "drags": [],
                 "verified": False,
@@ -319,6 +310,12 @@ def summarize(events):
         elif kind == "observer_restart_boundary":
             current = None
         elif current and event["container_id"] == current["container_id"]:
+            if not current["completed"]:
+                if kind in INTERRUPTIONS or kind == "local_solver_boot":
+                    current["interruption"] = kind
+                    current = None
+                    continue
+                record_failure_signal(current, event)
             if kind == "local_solver_diagnostic" and not current["completed"]:
                 if event["phase"] == "os_drag":
                     current["drags"].append(
@@ -366,7 +363,7 @@ def summarize(events):
                 if event["phase"] == "challenge_failure":
                     current["last_challenge_failure"] = {
                         "at": event["at"],
-                        **_challenge_failure_evidence(event),
+                        **challenge_failure_evidence(event),
                     }
                 if event["phase"] == "target_binding":
                     bindings = current.setdefault("target_binding_events", [])
@@ -396,16 +393,20 @@ def summarize(events):
                             }
                         )
             elif kind == "local_solver_end" and not current["completed"]:
+                if type(event.get("success")) is not bool:
+                    current["interruption"] = "invalid_end"
+                    current = None
+                    continue
                 current.update(
                     completed=True,
                     ended_at=event["at"],
                     local_success=event["success"],
-                    failure_reason=event["failure_reason"],
+                    failure_reason=failure_reason(event.get("failure_reason")),
                 )
                 current["automatic_local_success"] = bool(
                     event["success"]
                     and current["verified"]
-                    and any(d["automatic_input"] for d in current["drags"])
+                    and any(d.get("automatic_input") is True for d in current["drags"])
                 )
             elif (
                 kind == "auth_completion_challenge_resolved"
@@ -432,14 +433,14 @@ def summarize(events):
         if kind.startswith("auth_complete"):
             key = event.get("completion_hash")
             linked = pending.get(key)
-            matching = bool(
-                linked
-                and linked["scope"] == event["scope"]
-                and linked["container_id"] == event["container_id"]
-            )
-            if not event.get("confirmed"):
+            if linked and (
+                linked["scope"] != event["scope"]
+                or linked["container_id"] != event["container_id"]
+            ):
+                linked = None
+            if event.get("confirmed") is not True:
                 if (
-                    matching
+                    linked
                     and not linked["auth_confirmed"]
                     and (
                         kind == "auth_complete_result" or event.get("automatic_source")
@@ -449,9 +450,9 @@ def summarize(events):
                         if field in event:
                             linked["last_pending_" + field] = event[field]
                 continue
-            if event.get("automatic_source"):
+            if event.get("automatic_source") is True:
                 automatic_auth.add(key or event["id"])
-            if matching and event.get("automatic_source"):
+            if linked and event.get("automatic_source") is True:
                 if not linked["auth_confirmed"]:
                     linked["auth_confirmed_at"] = event["at"]
                     elapsed = event["epoch"] - timestamp(linked["ended_at"])
@@ -486,4 +487,14 @@ def summarize(events):
             a["automatic_local_success"] and not a["auth_confirmed"] for a in attempts
         ),
     )
-    return {"counts": counts, "attempts": attempts}
+    pass_counts, passes, recovery_failures = solver_outcome_summary(
+        attempts, recovery_signals, recovery_samples, window
+    )
+    counts.update(pass_counts)
+    return {
+        "counts": counts,
+        "solver_passes": passes,
+        "recovery_failures": recovery_failures,
+        "attempts": attempts,
+        "failure_summary": failure_summary(attempts, runtime),
+    }

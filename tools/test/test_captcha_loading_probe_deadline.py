@@ -116,10 +116,22 @@ def test_stop_during_loading_read_is_not_overwritten_by_local_timeout(
 def test_loading_timeout_full_solve_defers_without_additional_recovery_or_input(
     monkeypatch, stage
 ):
-    solver, sock, now = loading_probe(
-        monkeypatch,
-        [(0, reply(1, LOADING)), (4, reply(2, LOADING)), (4, reply(3, SLIDER))],
-    )
+    frames = []
+    if stage == "post_drag":
+        # Fix (2) in NEW_FAILURES.md: one best-effort location.href snapshot
+        # is sent before the drag; give it a dedicated scripted reply whose id
+        # matches the first CDP request id, so _send_cdp does not treat it as
+        # an event and let it eat a summary response.
+        frames.append(
+            (0, {"id": 1, "result": {"result": {"value": "https://example.test/"}}})
+        )
+    first_id = len(frames) + 1
+    frames += [
+        (0, reply(first_id, LOADING)),
+        (4, reply(first_id + 1, LOADING)),
+        (4, reply(first_id + 2, SLIDER)),
+    ]
+    solver, sock, now = loading_probe(monkeypatch, frames)
     forbidden = (
         "_find_slider",
         "_reload_page",
@@ -149,7 +161,7 @@ def test_loading_timeout_full_solve_defers_without_additional_recovery_or_input(
     assert solver.solve(max_attempts=1, slider_find_max_retries=1) is False
     assert solver.last_failure_reason == "challenge_loading"
     assert now[0] == pytest.approx(108)
-    assert sock.closed and len(sock.messages) == 3
+    assert sock.closed and len(sock.messages) == 3 + int(stage == "post_drag")
     assert all(m["method"] == "Runtime.evaluate" for m in sock.messages)
     for name in forbidden:
         if stage != "preflight" and name == "_find_slider":

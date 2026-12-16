@@ -8,7 +8,11 @@ import pytest
 from src import captcha_nc_retry
 from src.captcha_solver import CaptchaSolver
 from tools.test.test_captcha_login_recovery_readiness import TARGET, recovery_solver
-from tools.test.test_captcha_solve_loading_transition import SLIDER, solve_probe
+from tools.test.test_captcha_solve_loading_transition import (
+    SLIDER,
+    non_href_cdp_calls,
+    solve_probe,
+)
 
 
 @pytest.mark.parametrize("start_loading", [False, True])
@@ -67,7 +71,7 @@ def test_single_attempt_solve_waits_for_post_preflight_slider_without_reloading(
     solver._recover_authenticated_list_page.assert_not_called()
     solver._reset_failed_nc_challenge.assert_not_called()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
 
 
 @pytest.mark.parametrize(

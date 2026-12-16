@@ -23,6 +23,9 @@ def replay_solver(path, *, change_document=False):
     def send(method, params=None):
         assert not method.startswith("Input.")
         if method == "Runtime.evaluate":
+            if params and params.get("expression") == "location.href":
+                # Fix (2) pre-drag navigation snapshot: not a geometry read.
+                return {"result": {"value": CHALLENGE}}
             geometry_reads.append(solver.ws)
             if path == "before_drag" and len(geometry_reads) == 1:
                 return {"result": {"value": {"found": False}}}

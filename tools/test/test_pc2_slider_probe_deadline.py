@@ -43,7 +43,8 @@ def probe(monkeypatch):
             if self.options.get("cancel"):
                 raise KeyboardInterrupt
             self.received += 1
-            blocked = self.message["method"] == "Runtime.enable"
+            # The normal probe evaluates directly, without subscribing to events.
+            blocked = self.message["method"] == "Runtime.evaluate"
             self.advance(self.options.get("recv_seconds", 1 if blocked else 0))
             if blocked and self.received <= self.options.get("frames", 0):
                 if self.options.get("frame_kind") == "unmatched":
@@ -59,13 +60,15 @@ def probe(monkeypatch):
         def close(self):
             self.closed = True
 
-    def run(options, *, second=False):
+    def run(options, *, second=False, multiple_commands=False):
         keys = ["slow", "healthy"] if second else ["slow"]
         tabs = [
             {
                 "id": key,
                 "type": "page",
-                "url": "https://example.invalid/" + key,
+                "url": "https://example.invalid/"
+                + key
+                + ("/_____tmd_____/" if multiple_commands else ""),
                 "webSocketDebuggerUrl": "ws://fixture/" + key,
             }
             for key in keys
@@ -133,9 +136,10 @@ def test_in_budget_notifications_preserve_response_matching_and_cleanup(probe):
 
 
 def test_each_command_retains_its_own_original_budget(probe):
-    result = probe.run({"recv_seconds": 3})
+    # This route issues three commands: foreground, layout wait and probe.
+    result = probe.run({"recv_seconds": 3}, multiple_commands=True)
     assert result["_target_id"] == "slow"
-    assert probe.clock.now == 106
+    assert probe.clock.now == 109
     assert not probe.events and probe.sockets[0].closed
 
 

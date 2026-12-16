@@ -94,6 +94,23 @@ def test_window_finishes_and_final_report_can_be_reconciled(fake_host):
     assert json.loads((args.output / "report.json").read_text())["window_finished"]
 
 
+def test_completed_checkpoint_replays_late_appends_in_timestamp_order(fake_host):
+    args, calls, _, _, _ = fake_host
+    monitor.observe(args)
+    before = len(calls)
+    path = args.output / "events.jsonl"
+    monitor.append(path, event("local_solver_start"))
+    monitor.append(
+        path,
+        event("local_solver_end", 2, success=False, failure_reason="cdp_unavailable"),
+    )
+    monitor.append(path, event("browser_tab_overflow", 1))
+    monitor.observe(args)
+    assert len(calls) == before
+    summary = json.loads((args.output / "report.json").read_text())["failure_summary"]
+    assert summary["cdp_overlapping_signals"] == {"browser_tab_overflow": 1}
+
+
 def test_failed_read_retries_original_cursor(fake_host, monkeypatch):
     args, calls, _, _, original = fake_host
     failed = [False]

@@ -75,6 +75,7 @@ def test_real_post_drag_and_retry_preclick_emissions_do_not_bypass_binding(monke
     from tools.test.test_captcha_solve_loading_transition import (
         FAILED,
         SLIDER,
+        non_href_cdp_calls,
         solve_probe,
     )
 
@@ -107,7 +108,7 @@ def test_real_post_drag_and_retry_preclick_emissions_do_not_bypass_binding(monke
     solver._click_css_point.assert_not_called()
     solver._reload_page.assert_not_called()
     solver._do_drag.assert_called_once()
-    assert solver._send_cdp.call_count == 2
+    assert len(non_href_cdp_calls(solver._send_cdp)) == 2
     assert "PRIVATE" not in json.dumps(events)
 
 

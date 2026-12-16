@@ -7,7 +7,11 @@ import pytest
 from src.captcha_solver import CaptchaSolver
 from tools.test.test_captcha_nc_retry_readiness import SLIDER, retry_probe
 from tools.test.test_captcha_nc_retry_uncertain import retry_click_probe
-from tools.test.test_captcha_solve_loading_transition import FAILED, solve_probe
+from tools.test.test_captcha_solve_loading_transition import (
+    FAILED,
+    non_href_cdp_calls,
+    solve_probe,
+)
 
 SEED = (
     "https://sf.taobao.com/list/50025969__2.htm?location_code=3301"
@@ -151,7 +155,7 @@ def test_full_solve_does_not_replay_or_reload_a_foreign_recovered_slider(
     solver._do_drag.assert_called_once()
     solver.connect_tab.assert_not_called()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None
 
 

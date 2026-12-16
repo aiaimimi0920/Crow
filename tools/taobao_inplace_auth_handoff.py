@@ -11,6 +11,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from websocket import WebSocketException
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -18,20 +20,25 @@ if str(REPO_ROOT) not in sys.path:
 from tools import browserless_seed_probe, taobao_login_health
 
 
-def _load_canonical_auth_target():
+def _load_auth_targets():
     # The desktop bundle carries this credential-free adapter without the full
     # collection engine. Load it by file path so package-level imports do not
     # pull unrelated collection modules into the authentication helper.
-    target_path = REPO_ROOT / "src" / "collection" / "adapters" / "taobao_auth_target.py"
-    spec = importlib.util.spec_from_file_location("crow_taobao_auth_target", target_path)
+    target_path = (
+        REPO_ROOT / "src" / "collection" / "adapters" / "taobao_auth_target.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "crow_taobao_auth_target", target_path
+    )
     if spec is None or spec.loader is None:
         raise ImportError(f"Missing Taobao authentication target module: {target_path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.canonical_auth_target
+    return module
 
 
-canonical_auth_target = _load_canonical_auth_target()
+_targets = _load_auth_targets()
+canonical_auth_target = _targets.canonical_auth_target
 
 
 LIST_URL_RE = re.compile(r"https://sf\.taobao\.com/list/", re.IGNORECASE)
@@ -41,14 +48,27 @@ DEFAULT_LIST_SAMPLES = (
 )
 
 
+class AuthPageUnavailable(RuntimeError):
+    """No eligible page was observed; do not infer a login or challenge."""
+
+
+class AuthPagePending(AuthPageUnavailable):
+    """The selected page still showed a login or challenge."""
+
+
 class CookieHealthPending(RuntimeError):
     def __init__(self, health: dict[str, object], *, scope: str = "") -> None:
-        super().__init__("The current detail page is open, but reusable list/detail Cookie health is not ready.")
+        super().__init__(
+            "The current detail page is open, but reusable list/detail Cookie health is not ready."
+        )
         list_healthy = int(health.get("list_healthy_samples") or 0)
         detail_healthy = health.get("detail_http_healthy") is True
         blocking_scope = scope or (
-            "seed" if not list_healthy and (detail_healthy or health.get("list_only_mode"))
-            else "detail" if list_healthy and not detail_healthy else "both"
+            "seed"
+            if not list_healthy and (detail_healthy or health.get("list_only_mode"))
+            else "detail"
+            if list_healthy and not detail_healthy
+            else "both"
         )
         self.diagnostics = {
             "blocking_scope": blocking_scope,
@@ -65,10 +85,14 @@ def _canonical_detail_url(url: str) -> str:
 
 
 def _healthy_open_taobao_page(
-    cdp_endpoint: str, *, required_target_id: str = "", require_detail: bool = False,
+    cdp_endpoint: str,
+    *,
+    required_target_id: str = "",
+    require_detail: bool = False,
 ) -> dict[str, str]:
     # Inspect the already-open page through CDP. This deliberately does not
     # create, navigate, refresh, or close a browser target.
+    selected_pending = False
     for target in taobao_login_health.list_cdp_targets(cdp_endpoint):
         if str(target.get("type") or "") != "page":
             continue
@@ -90,23 +114,36 @@ def _healthy_open_taobao_page(
                 if isinstance(snapshot, dict)
                 else str(target.get("url") or "")
             )
-        except Exception:
+        except (OSError, RuntimeError, ValueError, WebSocketException) as exc:
+            if required_target_id:
+                raise AuthPageUnavailable(
+                    "The selected page could not be inspected."
+                ) from exc
             continue
         canonical_url = _canonical_detail_url(final_url)
         summary = browserless_seed_probe.summarize_list_page(html, final_url=final_url)
         if summary.get("body_has_challenge") or summary.get("body_has_login"):
+            if required_target_id:
+                selected_pending = True
             continue
         if canonical_url and len(str(html or "")) >= 1000:
             return {"kind": "detail", "html": html, "url": canonical_url}
-        if not require_detail and LIST_URL_RE.search(final_url) and summary.get("has_script") is True:
+        if (
+            not require_detail
+            and LIST_URL_RE.search(final_url)
+            and summary.get("has_script") is True
+        ):
             return {"kind": "list", "html": html, "url": str(final_url)}
-    raise RuntimeError("No healthy open Taobao detail page is available in the PC1 browser.")
+    error = AuthPagePending if selected_pending else AuthPageUnavailable
+    raise error("No healthy open Taobao detail page is available in the PC1 browser.")
 
 
 def _healthy_open_detail_page(cdp_endpoint: str) -> tuple[str, str]:
     page = _healthy_open_taobao_page(cdp_endpoint, require_detail=True)
     if page.get("kind") != "detail":
-        raise RuntimeError("No healthy open Taobao detail page is available in the PC1 browser.")
+        raise AuthPageUnavailable(
+            "No healthy open Taobao detail page is available in the PC1 browser."
+        )
     return str(page.get("html") or ""), str(page.get("url") or "")
 
 
@@ -121,7 +158,13 @@ def _validate_cookie_http(
 ) -> dict[str, Any]:
     session = browserless_seed_probe.build_session_from_playwright_cookies(cookies)
     list_healthy = 0
-    samples = () if scope == "detail" else (target_url,) if scope == "seed" else DEFAULT_LIST_SAMPLES
+    samples = (
+        ()
+        if scope == "detail"
+        else (target_url,)
+        if scope == "seed"
+        else DEFAULT_LIST_SAMPLES
+    )
     for sample_url in samples:
         summary = browserless_seed_probe.probe_seed_page(
             sample_url,
@@ -136,6 +179,13 @@ def _validate_cookie_http(
             list_summary=summary,
             payload_present=summary.get("has_script") is True,
         )
+        if scope == "seed" and (
+            summary.get("status") != 200
+            or not _targets.same_auth_target(
+                "seed", sample_url, summary.get("final_url")
+            )
+        ):
+            continue
         if classification.get("healthy") is True:
             list_healthy += 1
 
@@ -157,6 +207,10 @@ def _validate_cookie_http(
         )
         detail_http_healthy = (
             detail_response.status_code < 400
+            and (
+                scope != "detail"
+                or _targets.same_auth_target("detail", detail_url, detail_response.url)
+            )
             and not detail_summary.get("body_has_challenge")
             and not detail_summary.get("body_has_login")
         )
@@ -164,23 +218,57 @@ def _validate_cookie_http(
     return {
         "list_healthy_samples": list_healthy,
         "detail_http_healthy": detail_http_healthy,
-        "healthy": detail_http_healthy if scope == "detail" else list_healthy > 0 and (detail_http_healthy or list_only_mode),
+        "healthy": detail_http_healthy
+        if scope == "detail"
+        else list_healthy > 0 and (detail_http_healthy or list_only_mode),
         "list_only_mode": list_only_mode,
     }
 
 
+def _verify_stage_page(page, scope, target_url):
+    if not _targets.same_auth_target(scope, target_url, page.get("url")):
+        raise AuthPageUnavailable("The selected page no longer matches the request.")
+    if scope == "seed":
+        html, url = page["html"], page["url"]
+        if not _targets.seed_payload_is_authenticated(
+            browserless_seed_probe.extract_list_payload(html),
+            browserless_seed_probe.summarize_list_page(html, final_url=url),
+            final_url=url,
+            target_url=target_url,
+        ):
+            raise AuthPageUnavailable("No verified list payload is available.")
+
+
 def complete_inplace_auth(
-    *, cdp_endpoint: str, output_path: Path, allow_list_only: bool = False, required_target_id: str = "",
-    scope: str = "", target_url: str = "",
+    *,
+    cdp_endpoint: str,
+    output_path: Path,
+    allow_list_only: bool = False,
+    required_target_id: str = "",
+    scope: str = "",
+    target_url: str = "",
 ) -> dict[str, Any]:
+    if scope:
+        if not required_target_id.strip() or scope not in {"seed", "detail"}:
+            raise AuthPageUnavailable("Incomplete scoped authentication request.")
+        try:
+            target_url = _targets.auth_target(scope, target_url)
+        except ValueError as exc:
+            raise AuthPageUnavailable("Invalid stage target.") from exc
     if required_target_id or allow_list_only:
         page = (
-            _healthy_open_taobao_page(cdp_endpoint, required_target_id=required_target_id,
-                                     require_detail=not allow_list_only)
-            if required_target_id else _healthy_open_taobao_page(cdp_endpoint)
+            _healthy_open_taobao_page(
+                cdp_endpoint,
+                required_target_id=required_target_id,
+                require_detail=not allow_list_only,
+            )
+            if required_target_id
+            else _healthy_open_taobao_page(cdp_endpoint)
         )
         page_kind = str(page.get("kind") or "")
         detail_url = str(page.get("url") or "") if page_kind == "detail" else ""
+        if scope:
+            _verify_stage_page(page, scope, target_url)
     else:
         _html, detail_url = _healthy_open_detail_page(cdp_endpoint)
         page_kind = "detail"
@@ -237,28 +325,52 @@ def complete_inplace_auth(
     if health.get("list_only_mode") is True:
         result["open_list_dom_healthy"] = True
         result["list_only_mode"] = True
+    if scope:
+        result["validated_scope"] = scope
     return result
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Complete PC1 Taobao auth without restarting or navigating Chrome.")
+    parser = argparse.ArgumentParser(
+        description="Complete PC1 Taobao auth without restarting or navigating Chrome."
+    )
     parser.add_argument("--cdp-endpoint", required=True)
     parser.add_argument("--output-path", type=Path, required=True)
     parser.add_argument("--allow-list-only", action="store_true")
     parser.add_argument("--required-target-id", default="")
+    parser.add_argument("--stage-stdin", action="store_true")
     return parser
+
+
+def _read_stage(stream) -> dict[str, str]:
+    raw = stream.readline(8193)
+    if len(raw) > 8192:
+        raise ValueError("Oversized authentication stage.")
+    value = json.loads(raw)
+    if (
+        not isinstance(value, dict)
+        or set(value) != {"scope", "target_url"}
+        or value["scope"] not in ("seed", "detail")
+        or not isinstance(value["target_url"], str)
+    ):
+        raise ValueError("Invalid authentication stage.")
+    return value
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
+        stage = _read_stage(sys.stdin.buffer) if args.stage_stdin else {}
+        if stage and args.allow_list_only:
+            raise ValueError("Use only the scope supplied by the recovery.")
         result = complete_inplace_auth(
             cdp_endpoint=args.cdp_endpoint,
             output_path=args.output_path,
-            allow_list_only=bool(args.allow_list_only),
+            allow_list_only=args.allow_list_only or stage.get("scope") == "seed",
             required_target_id=args.required_target_id,
+            **stage,
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 -- CLI must return only the redacted failure envelope
         print(
             json.dumps(
                 {

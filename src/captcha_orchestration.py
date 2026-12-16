@@ -252,6 +252,7 @@ class CaptchaOrchestrationMixin(CaptchaOrchestrationPreflightMixin):
                     if local_mock_target:
                         distance = max(1, track_width - slider_info["width"] - 8)
                     else:
+                        self._repair_zero_width_track(slider_info)
                         # The challenge can leave the handle part-way across the
                         # track after a rejected attempt. Calculate the remaining
                         # distance from the live rectangles instead of assuming the
@@ -272,6 +273,11 @@ class CaptchaOrchestrationMixin(CaptchaOrchestrationPreflightMixin):
                         return finish(False, preserve_target=True)
                     self._bring_to_front()
                     self._wait_interruptibly(0.05 if local_mock_target else random.uniform(0.2, 0.5))
+                    # NC may signal success by tearing down the whole widget
+                    # and navigating the page away (no success keyword).
+                    # Snapshot the pre-drag href so _verify_success can
+                    # recognise that verdict.
+                    self._remember_pre_drag_href()
                     if local_mock_target:
                         drag_result = self._do_drag_local_mock(start_x, start_y, distance)
                     elif self._os_mouse_enabled():

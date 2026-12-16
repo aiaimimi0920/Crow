@@ -1,0 +1,392 @@
+[
+  {
+    "scenario": "default",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "拖动机制验证通过",
+      "final_ratio": 0.9801919702540107,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 33,
+      "challenge_visible": true,
+      "verify_mode": "strict_success_text",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html",
+      "scenario": "default",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "default",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html",
+        "port": 9340,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "default",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html",
+        "port": 9341,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "default",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html",
+        "port": 9342,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "strict_success_text",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider_strict_success_text",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "拖动机制验证通过",
+      "final_ratio": 0.9801919702540107,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 33,
+      "challenge_visible": true,
+      "verify_mode": "strict_success_text",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_strict_success_text&verifyMode=strict_success_text",
+      "scenario": "strict_success_text",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "strict_success_text",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_strict_success_text&verifyMode=strict_success_text",
+        "port": 9360,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "strict_success_text",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_strict_success_text&verifyMode=strict_success_text",
+        "port": 9361,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "strict_success_text",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_strict_success_text&verifyMode=strict_success_text",
+        "port": 9362,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "narrow_handle",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider_narrow_handle",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "拖动机制验证通过",
+      "final_ratio": 0.9801921101359578,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 33,
+      "challenge_visible": true,
+      "verify_mode": "strict_success_text",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_narrow_handle&trackWidth=360&handleWidth=44&handleHeight=44&trackHeight=52&verifyMode=strict_success_text",
+      "scenario": "narrow_handle",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "narrow_handle",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_narrow_handle&trackWidth=360&handleWidth=44&handleHeight=44&trackHeight=52&verifyMode=strict_success_text",
+        "port": 9380,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "narrow_handle",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_narrow_handle&trackWidth=360&handleWidth=44&handleHeight=44&trackHeight=52&verifyMode=strict_success_text",
+        "port": 9381,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "narrow_handle",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_narrow_handle&trackWidth=360&handleWidth=44&handleHeight=44&trackHeight=52&verifyMode=strict_success_text",
+        "port": 9382,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "wide_delay",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider_wide_delay",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "拖动机制验证通过",
+      "final_ratio": 1,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 41,
+      "challenge_visible": true,
+      "verify_mode": "strict_success_text",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_wide_delay&trackWidth=520&handleWidth=34&handleHeight=34&successDelayMs=900&verifyMode=strict_success_text",
+      "scenario": "wide_delay",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "wide_delay",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_wide_delay&trackWidth=520&handleWidth=34&handleHeight=34&successDelayMs=900&verifyMode=strict_success_text",
+        "port": 9400,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "wide_delay",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_wide_delay&trackWidth=520&handleWidth=34&handleHeight=34&successDelayMs=900&verifyMode=strict_success_text",
+        "port": 9401,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "wide_delay",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_wide_delay&trackWidth=520&handleWidth=34&handleHeight=34&successDelayMs=900&verifyMode=strict_success_text",
+        "port": 9402,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "tight_threshold",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider_tight_threshold",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "拖动机制验证通过",
+      "final_ratio": 1,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 41,
+      "challenge_visible": true,
+      "verify_mode": "strict_success_text",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_tight_threshold&trackWidth=460&handleWidth=40&handleHeight=40&successDelayMs=250&successThreshold=0.995&verifyMode=strict_success_text",
+      "scenario": "tight_threshold",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "tight_threshold",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_tight_threshold&trackWidth=460&handleWidth=40&handleHeight=40&successDelayMs=250&successThreshold=0.995&verifyMode=strict_success_text",
+        "port": 9420,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "tight_threshold",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_tight_threshold&trackWidth=460&handleWidth=40&handleHeight=40&successDelayMs=250&successThreshold=0.995&verifyMode=strict_success_text",
+        "port": 9421,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "tight_threshold",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_tight_threshold&trackWidth=460&handleWidth=40&handleHeight=40&successDelayMs=250&successThreshold=0.995&verifyMode=strict_success_text",
+        "port": 9422,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "teardown_only",
+    "expectation": {
+      "harness_resolution": "success",
+      "solver_success": true,
+      "solver_reason": "OK"
+    },
+    "harness": {
+      "target": "local_mock_slider_teardown_only",
+      "success": true,
+      "failure": false,
+      "resolution": "success",
+      "status_text": "验证组件已关闭",
+      "final_ratio": 1,
+      "event_counts": {
+        "mouse_down": 1,
+        "mouse_move": 41,
+        "mouse_up": 1
+      },
+      "path_length": 41,
+      "challenge_visible": false,
+      "verify_mode": "teardown_only",
+      "html_path": "C:\\Users\\Public\\nas_home\\Crow\\tools\\mock_slider.html",
+      "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_teardown_only&trackWidth=420&handleWidth=38&handleHeight=38&successDelayMs=200&verifyMode=teardown_only&teardownOnSuccess=1",
+      "scenario": "teardown_only",
+      "expected_resolution": "success",
+      "resolved_as_expected": true,
+      "headless": true
+    },
+    "probe_runs": [
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "teardown_only",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_teardown_only&trackWidth=420&handleWidth=38&handleHeight=38&successDelayMs=200&verifyMode=teardown_only&teardownOnSuccess=1",
+        "port": 9440,
+        "run_index": 1
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "teardown_only",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_teardown_only&trackWidth=420&handleWidth=38&handleHeight=38&successDelayMs=200&verifyMode=teardown_only&teardownOnSuccess=1",
+        "port": 9441,
+        "run_index": 2
+      },
+      {
+        "success": true,
+        "reason": "OK",
+        "scenario": "teardown_only",
+        "target_url": "file:///C:/Users/Public/nas_home/Crow/tools/mock_slider.html?target=local_mock_slider_teardown_only&trackWidth=420&handleWidth=38&handleHeight=38&successDelayMs=200&verifyMode=teardown_only&teardownOnSuccess=1",
+        "port": 9442,
+        "run_index": 3
+      }
+    ],
+    "harness_ok": true,
+    "solver_ok": true,
+    "success": true
+  },
+  {
+    "scenario": "explicit_fail",
+    "harness_ok": false,
+    "solver_ok": false,
+    "success": false,
+    "timeout_seconds": 240.0,
+    "error": "scenario timed out after 240.0s",
+    "probe_runs": []
+  },
+  {
+    "scenario": "retry_then_success",
+    "harness_ok": false,
+    "solver_ok": false,
+    "success": false,
+    "timeout_seconds": 240.0,
+    "error": "scenario timed out after 240.0s",
+    "probe_runs": []
+  },
+  {
+    "scenario": "near_miss",
+    "harness_ok": false,
+    "solver_ok": false,
+    "success": false,
+    "timeout_seconds": 240.0,
+    "error": "scenario timed out after 240.0s",
+    "probe_runs": []
+  }
+]
+[SOLVER] Verification unconfirmed; inspecting challenge state
+[SOLVER] Verification unconfirmed; inspecting challenge state
+[SOLVER] Max attempts (1) reached without success
+[SOLVER] Verification unconfirmed; inspecting challenge state
+[SOLVER] Max attempts (1) reached without success
+[SOLVER] Verification unconfirmed; inspecting challenge state
+[SOLVER] Verification unconfirmed; inspecting challenge state
+[SOLVER] Max attempts (1) reached without success
+[SOLVER] Verification unconfirmed; inspecting challenge state

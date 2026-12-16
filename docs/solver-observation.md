@@ -2,7 +2,22 @@
 
 入口：`python -m tools.solver_observation --container <canonical-name> --output <private-directory> --source-revision <commit> --hours 24`。
 
-在 PC2 Docker 主机运行；程序只读取 Docker inspect/logs 和容器内现有内部 `/status` GET。不要用 `live_slider_monitor.py` 代替：后者会导航、清理页面并主动求解。监测器不调用 solver、不写 Cookie、不点击/关闭页面、不修改冷却或轨迹。
+在 PC2 Docker 主机运行；程序只读取 Docker inspect/logs，以及容器内既有的 `/status` 和 `/collection/auth/recovery` GET。不要用 `live_slider_monitor.py` 代替：后者会导航、清理页面并主动求解。监测器不调用 solver、不写 Cookie、不点击/关闭页面、不修改冷却或轨迹。
+
+观察器的日志投影只依赖 Python 标准库。在独立发布目录或仓库根执行 `python3 -B -E -S -m tools.solver_observation --help` 可检查无站点依赖的启动路径。独立目录只需 `tools/` 下的 `solver_observation.py`、`solver_observation_evidence.py`、`solver_binding_evidence.py`、`solver_pointer_evidence.py`、`solver_failure_evidence.py`、`solver_pass_evidence.py` 和 `solver_recovery_probe.py`。输入绑定诊断使用独立导出白名单，新增值先审查，未知值按 `unknown` 处理，不为观察器安装浏览器依赖。
+
+## 按来源对比通过数
+
+对比相同时长的窗口，读取 `report.json` 的以下两列和 `solver_passes.by_scope` 的 `seed`、`detail` 分项。每个窗口按“阶段 + 挑战 ID”去重；重复 ACK、重复轮询和同一挑战的重复请求不会多计。两种证据都指向同一挑战时只计入 `solver_passes.conflicting_sources`，两列都不加。
+
+| 字段 | 计入条件 |
+| --- | --- |
+| `counts.automatic_solver_passed` | 同一调用同时有 `automatic_local_success` 和已关联的 `auth_confirmed`，有明确的阶段和挑战身份。 |
+| `counts.manual_solver_passed` | 桌面明确发起 `desktop_manual_completion`，请求和恢复 ID 一致，存在挑战 ID，NAS 终态为 `succeeded`，且 seed 有 `seed_payload_verified` 或 detail 有 `captured_count_advanced`。 |
+
+人工通过表示人工交接链路最终成功，不证明某次手势。一个共享快照在两个阶段分别完成可有两条不同的通过记录。人工通知、`verifying`、通用的 `manual_auth_completed` 和无来源的认证恢复不能代替人工证据。`solver_passes.other_recovery_successes` 仅按恢复 ID 另计其他成功的 NAS 恢复，不能与挑战通过数相加。原有按调用统计保持独立；两列都不是站点接受率，也不能共用自动调用数作分母。
+
+恢复探针仅在容器内用原凭据读取终态，默认约每 20 秒一次，结束时再读一次；只保留窗口内的脱敏结果。NAS 仅保留最新一条 `last_result`，两次采样间的覆盖可能漏计。`solver_passes.manual_observation` 为 `sampled` 表示有采样，`partial` 表示出现读取失败或有 PC2 恢复信号未匹配终态（`recovery_signals_without_terminal_sample`，包含仍在等待的情况）。`unavailable` 表示没有可用采样，人工数为 `null`，不能当作 0。仅有历史 Docker 日志也适用此规则。对比前同时核对 `coverage_issues` 和窗口完成标志。
 
 ## 统计口径
 
@@ -24,6 +39,24 @@
 Linux 的 `slow_exact_v4`、`slow_settle_v4`、`slow_dense_v4` 保留各自 profile 名称，未知名称仍映射为 `other`。`solver_cooldown_started` 保留实际 `seconds`、`until`、`cycles`；旧版运行日志的 `seconds` 可能只表示基础冷却值，核查旧窗口应结合截止时间和持久状态，而不能据此认定指数退避未生效。
 
 这些日志不独立证明每一次上游 `/slide` code=0，也不能排除同时发生的人工输入。保留该限制，不将应用上报偷换成无条件的站点通过率。
+
+### 失败与异常读法
+
+`report.json` 中的 `failure_summary` 与成功证明分开，按以下顺序排查：
+
+1. `completed_failures`、`by_reason` 只统计有合法结束事件且明确失败的调用，一次调用只计一次。未结束前的子进程报错、执行超时、无返回、同容器重新启动或非法结束值归入 `interrupted_without_end`，仍属 `incomplete`。未发出 start 的启动错误只计运行事件，不补造调用。重读已结束窗口也按 Docker 时间排序，防止补采的迟到行落在结束事件之后。
+2. `retry_exhausted_evidence` 只细分重试耗尽。要求末轮验证明确失败、错误控件和文字都出现、后续失败摘要文档完整且探测未失败。目标就绪且身份相同为 `page_error_target_matched`；目标未就绪且记录到身份查询变化为 `page_error_query_changed`；其他绑定状态为 `page_error_binding_uncertain`。缺少页面错误证据归入 `insufficient_evidence`。旧一轮的错误不能解释新一轮结果，身份变化与错误同时出现也不能证明因果。
+3. `cdp_overlapping_signals` 仅统计 `cdp_unavailable` 调用内的探测失败、守护超时和标签页超限等信号。每项在同一次调用最多计一次，各项可能重叠，不能相加当作失败数。结束后的重启请求不倒算为执行中的重启。
+4. `runtime_events` 是全窗口事件数，包括页面回收结果、守护异常、失败转人工检查和冷却。`reported_cooldown_seconds` 是有时长日志的计划值之和，不是实际停机时间。`escalation_not_requested_at_threshold` 仅表示日志报告的次数和停滞时间均达到门槛却没有请求转人工，不据此推断配置、操作员行为或上报失败。
+5. 没有新调用时，先查 `solver_cooldown_active`、`waiting_for_manual_auth`、`local_solver_execution_blocked`，再查 `status_error`、`loop_error` 和 `local_solver_heartbeat_write_error`。这些是等待或异常日志条数，不是独立故障次数，也不增加失败调用数。NAS 恢复轮询另按心跳和状态读取分类。例如 `recovery_status_request_failed_HTTPError` 是 `recovery_status_request_failed` 的子集，不能相加；仅知道异常类型时不推断 HTTP 状态码。
+
+### 分开核对调用失败与交接失败
+
+- `failure_summary.by_scope` 将 `completed_failures` 按阶段和原因拆开，各阶段合计应与 `by_reason` 一致。只有明确失败的结束事件入账。阶段为 `seed`（链接）、`detail`（详情）或 `unknown`；不从相邻请求猜测阶段。
+- 顶层 `recovery_failures` 统计 NAS 已结束且失败的交接，按恢复 ID 去重，包含 `total`、`by_reason`、`by_scope`。没有成功采样时整项为 `null`，不是 0；有采样缺口时只表示已观测数量，仍须核对 `solver_passes.manual_observation` 和 `coverage_issues`。一次交接可以被多次轮询，也可能根本没有人工输入；不能把它加到求解失败次数中。
+- `collectors_unavailable` 表示当时未获自动交接许可（例如无法确认采集进程在线），不等于页面验证失败。`recovery.jsonl` 保留原 `receipt` 格式，失败行另存固定枚举 `failure`，未知原因归 `other`。旧行若没有分类则归 `not_recorded`，只有同一终态回执的新采样可以补充分项；相互矛盾的回执或分类拒绝合并。
+
+历史事件文件没有投影的字段或事件不会凭空补全。新增诊断不记录原始异常、响应正文或页面地址，不改变认证、退避、重试和人工接管行为。回归见 `tools/test/test_solver_observation_attribution.py`、`tools/test/test_solver_observation_failures.py`、`tools/test/test_solver_observation_runtime.py`。
 
 ### NC 成功标记与活动挑战
 
@@ -52,6 +85,8 @@ Linux 的 `slow_exact_v4`、`slow_settle_v4`、`slow_dense_v4` 保留各自 prof
 明确的 WebSocket 关闭异常或严格的 `connected=False` 会终止该 socket 的后续 CDP 命令，不再消耗发送或请求 ID；验证轮询也不再对已关闭连接执行剩余等待。关闭标记只绑定当前 socket，新连接不继承旧故障；未知连接状态、普通超时、普通 `OSError` 和单次 `probeFailed` 仍保留原恢复窗口。沿用 `cdp_unavailable`、取消/截止优先、鼠标释放清理和恢复页保留，不增加重连、导航、输入或请求预算。回归为 `tools/test/test_captcha_cdp_closed_socket.py`；这修复的是已断连后的无效工作，不证明最初连接关闭的原因已消除，也不等于线上挑战通过率已经提高。
 
 限定更新 browser-solver 时，单次 `polling`、没有输入 child 或自然冷却只证明瞬时状态，不证明后续 Cookie checkpoint、候选创建和停止之间持续安静。部署端应在既有操作锁与 detail 协作排空保护下，复用 `solver-manual-window.json` 的完整迭代边界 ACK；绑定当前 canonical 容器、已安装 gate 源码、本次唯一请求、真实 solver PID、相同到期时间及新鲜 `manual_window` 心跳，同时拒绝输入 child、pending 控制或非静止控制面。旧实例停止前须再次校验剩余窗口；新实例启动也须确认仍停在同一有界 gate。窗口最多 600 秒、不续租，只能释放自己的原始请求；失败不清冷却、计数、challenge 或他人窗口。`tools/pc2_solver_cutover_window.py` 提供部署端准入和所有权校验，回归为 `tools/test/test_pc2_solver_cutover_window.py`，不替代安装哈希、Cookie、持久退避与真实业务验收。
+
+启动排空前先检查 NAS 控制面空闲、`auth_recovery.active` 明确为 `null`，并确认本地没有待确认回执；窗口 ACK 后再独立校验同样条件。detail 协作排空以操作锁内的生效计划和 canonical 容器清单为准，支持连续编号的 1–8 个 Worker，而不是固定三个。计划与清单不符、运行 ID/镜像漂移，或切换前发现额外 Worker 时必须拒绝；保留的已停用备份不作为排空对象。只向匹配的运行实例发送 SIGTERM 并等待正常退出，超时不强停；结束后恢复原实例及其重启策略。
 
 显式 seed 请求的选页必须与成功证明使用同一列表身份：类别路径、`location_code`、`st_param`、`auction_start_seg`、`page` 均不能仅因同属 seed 而替换。忽略既有非身份追踪参数及挑战后缀，复用匹配页；缓存 socket 也须核对当前页面目录，目录读取失败时只能使用已有绑定身份。请求页无法打开时，不再借后台标记、品牌标题或旧 scope 页面绕回错误目标；保留既有登录页人工处理及非 seed 兼容行为。不放宽成功证明或扩大求解预算。回归为 `tools/test/test_captcha_seed_target_binding.py`；离线错配反例不代表所有线上失败均由错配引起。
 
@@ -123,9 +158,23 @@ Linux 在原指针监听清理请求中返回 `input_receipt`：首次可信左�
 
 全局人工操作窗口、operator pause、legacy force-unlock 标记、NAS 运行/排队、未确认的 auth/resume/terminal 回执和自动冷却均不允许通过换 scope 绕过；冷却到期仍须完成原 ACK 路径。无 generation 的历史人工 latch 保守等待，不以清 latch 方式恢复。跨 scope 沿用既有共享失败计数、重试时间和冷却预算，不增加拖动、请求或尝试额度。资格未知、异节点、人工/硬拦截页面均不因仲裁获得执行授权。回归为 `tools/test/test_pc2_solver_work_selection.py` 与 `tools/test/test_pc2_solver_work_selection_loop.py`；这是离线调度反例修复，不等于当前存在双 scope 候选或真实求解成功。
 
+### 完成后的恢复页回收
+
+PC2 主循环只在内存中跟踪自己重建或轮换创建的恢复页。首次认证响应和后续 pending 轮询共用最终 ACK 检查；本地 success、等待确认、旧 generation、其他 scope 或仅有 URL 后台标记都不能授权关页。最终 ACK 必须有同一 completion、challenge、scope 的已刷新快照，并与本次请求目标相符。下次正常状态读取时，所属阶段仍空闲、无人工窗口或操作员暂停，才有一次回收机会。跨重启不认领历史页。
+
+回收只连接本机私有浏览器的原始 target ID 和 WebSocket，不激活或导航。目录必须还有其他页面，当前 URL 和文档仍须匹配原业务身份，并且已加载完成、业务载荷健康、无登录或挑战。状态不明、目标已变或关闭未确认均不补关。`close_acknowledged` 是浏览器关闭回执，不计入求解成功。结合 `browser_tab_overflow_restart` 与认证回执观察运行效果，不以一次页数下降推断长期通过率。回归：`tools/test/test_pc2_solver_page_release.py`。
+
+首次检查仍限于 ACK 后 30 秒内。若业务载荷已通过健康检查、仅文档仍为 `interactive`，则记录主文档身份并释放连接，不等待资源加载，也不发送关闭。仅在 ACK 后第 32 至 45 秒之间的正常空闲轮询复核一次；期间发现人工窗口、状态异常、同阶段新请求或所有权变化即放弃。复核必须再次通过完整检查，且 URL、主 frame 和 loader 未变、文档已 `complete`。同地址重载也不能关闭，关闭命令最多一次。文档身份不写入日志。`maintenance_page_release_waiting` 是等待事件，报告的 `release_rechecked` 和 `release_rechecked_closed` 分别统计复核和收到关闭回执的次数。
+
+### 单独核对 NAS 认证恢复
+
+NAS 恢复不计入 solver 本地调用。详情页探测沿用原有请求和时间预算，`detail_auth_probe_unverified` 仅记录上下文或响应缺失、HTTP 错误类别、挑战或登录、目标变化、业务载荷缺失等固定原因。它和 `nas_auth_recovery` 可能来自同一次恢复，不相加。没有原因字段的历史记录不能补猜原因。
+
+详情恢复的正常回执是 `verifying`，还要等待采集进度；只有明确的幂等 `succeeded` 才表示已经完成。仅有 `ok=true`、未知状态或本地阴性与远端成功冲突时，保留导入记录且不报告成功。回归：`tools/test/test_pc2_detail_auth_probe.py`、`tools/test/test_solver_observation_failures.py`。
+
 ## 产物与恢复
 
-私有输出目录包含 `run.json`（固定开始/结束时间）、`events.jsonl`（白名单脱敏事件）、`business.jsonl`、`issues.jsonl`、`checkpoint.json` 与原子更新的 `report.json`。不保存原始日志、响应体、Cookie、完整 URL、令牌或异常消息；目标与 completion ID 仅保留可关联哈希。
+私有输出目录包含 `run.json`（固定开始/结束时间）、`events.jsonl`（白名单脱敏事件）、`recovery.jsonl`（恢复终态采样）、`business.jsonl`、`issues.jsonl`、`checkpoint.json` 与原子更新的 `report.json`。不保存原始日志、响应体、Cookie、完整 URL、令牌或异常消息；目标、挑战、恢复与 completion ID 仅保留可关联哈希。
 
 建议由独立 systemd service 运行，使用唯一 unit 和输出目录，不依赖 SSH 会话。重启同一命令会复用原窗口和已持久化事件；文件锁拒绝重复实例。日志读取或事件持久化失败均保留 cursor，只有本批事件全部落盘后才推进检查点；恢复后补采未持久化事件，已落盘事件按 ID 去重。容器更换补采保留的旧 exact ID，重启边界使旧未完成调用不能跨生命周期完成。日志轮转或应用未发出的事件仍可能无法检测。
 

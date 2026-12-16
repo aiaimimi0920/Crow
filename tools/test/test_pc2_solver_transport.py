@@ -128,9 +128,51 @@ def test_failed_heartbeat_publication_keeps_previous_watchdog_receipt(
     assert events[0]["kind"] == "local_solver_heartbeat_write_error"
 
 
-@pytest.mark.parametrize("payload", [{"captcha_solver": {"running": True}}, []])
+@pytest.mark.parametrize(
+    ("payload", "expected"),
+    [
+        (
+            {
+                "captcha_solver": {
+                    "running": True,
+                    "paused": False,
+                    "manual_required": False,
+                }
+            },
+            {"running": True, "paused": False, "manual_required": False},
+        ),
+        ([], {"error": "non_dict_status_response"}),
+        ({}, {"error": "invalid_captcha_solver_status"}),
+        ({"captcha_solver": {}}, {"error": "invalid_captcha_solver_status"}),
+        ({"captcha_solver": None}, {"error": "invalid_captcha_solver_status"}),
+        (
+            {"captcha_solver": {"running": False}},
+            {"error": "invalid_captcha_solver_status"},
+        ),
+        (
+            {
+                "captcha_solver": {
+                    "running": 0,
+                    "paused": False,
+                    "manual_required": False,
+                }
+            },
+            {"error": "invalid_captcha_solver_status"},
+        ),
+        (
+            {
+                "captcha_solver": {
+                    "running": False,
+                    "paused": "false",
+                    "manual_required": False,
+                }
+            },
+            {"error": "invalid_captcha_solver_status"},
+        ),
+    ],
+)
 def test_status_entrypoint_uses_native_transport_without_starting_solver(
-    monkeypatch, payload
+    monkeypatch, payload, expected
 ):
     from tools import pc2_local_solver
 
@@ -146,8 +188,4 @@ def test_status_entrypoint_uses_native_transport_without_starting_solver(
     result = pc2_local_solver.read_solver_status("https://crow.example/api/")
 
     assert requests == [("https://crow.example/api/status", 10)]
-    assert result == (
-        {"running": True}
-        if isinstance(payload, dict)
-        else {"error": "non_dict_status_response"}
-    )
+    assert result == expected

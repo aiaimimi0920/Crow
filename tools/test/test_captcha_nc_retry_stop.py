@@ -12,6 +12,7 @@ from tools.test.test_captcha_solve_loading_transition import (
     FAILED,
     LOADING,
     SLIDER,
+    non_href_cdp_calls,
     solve_probe,
 )
 
@@ -85,5 +86,5 @@ def test_stop_during_retry_loading_wait_never_starts_more_input(
     solver._do_drag.assert_called_once()
     solver._find_slider.assert_called_once()
     solver._reload_page.assert_not_called()
-    solver._send_cdp.assert_not_called()
+    assert not non_href_cdp_calls(solver._send_cdp)
     assert not solver.lock.locked() and solver._solve_budget is None
