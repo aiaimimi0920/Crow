@@ -11,7 +11,7 @@ PC2 (`192.168.15.104`) runs one Compose project named `fapaifang-pc2`:
 - `pc2-detail-1..3`: raw detail-page collection.
 - `pc2-analysis-1..4`: AI-only analysis of already collected raw records. These services do not depend on browser health, so collection challenges do not stop analysis.
 
-The central API and PostgreSQL remain on NAS (`192.168.15.200`). The LLM gateway runs on `192.168.15.20:4200` (`http://192.168.15.20:4200/v1`); analysis routes by default to qualified non-GPT models (`deepseek-v4.1-flash` with `OPENAI_REASONING_EFFORT=minimal`, or `glm-5-2` when its upstream channel is active) while GPT-family models stay disabled unless `allow_gpt` (`CROW_ANALYSIS_ALLOW_GPT=1`) is explicitly opted in. Re-check `/v1/models` and the qualification pool before changing model IDs.
+The central API and PostgreSQL remain on NAS (`192.168.15.200`). The LLM gateway uses `https://aiapi.yamiyu.com/v1` (model catalog `https://aiapi.yamiyu.com/v1/models`); analysis routes by default to qualified non-GPT models (`gemini-flash-lite-latest` with `OPENAI_REASONING_EFFORT=none`, or `gemini-3.5-flash-lite`) while GPT-family models stay disabled unless `allow_gpt` (`CROW_ANALYSIS_ALLOW_GPT=1`) is explicitly opted in. Re-check `/v1/models` and the qualification pool before changing model IDs.
 
 ## Persistent paths
 
@@ -41,10 +41,10 @@ Stage an immutable source tree under the release directory. Create `runtime.env`
 - `FAPAI_NAS_AUTH_RECOVERY_TOKEN_FILE` pointing to the distinct mounted recovery
   credential; authentication completion and cooldown resume use this role
 - `FAPAI_WORKER_DB_URL` with NAS address `192.168.15.200:55432`
-- `OPENAI_BASE_URL=http://192.168.15.20:4200/v1`
+- `OPENAI_BASE_URL=https://aiapi.yamiyu.com/v1`
 - `OPENAI_API_KEY`
-- `OPENAI_MODEL=glm-5-2`
-- `OPENAI_MODEL_CANDIDATES=glm-5-2,zai-glm-5-2`
+- `OPENAI_MODEL=gemini-flash-lite-latest`
+- `OPENAI_MODEL_CANDIDATES=gemini-flash-lite-latest,gemini-3.5-flash-lite`
 
 Copy the preserved inputs before the first start:
 
