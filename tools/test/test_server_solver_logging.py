@@ -4,6 +4,9 @@ DISPATCH_SOURCE = Path(__file__).parents[2].joinpath("src", "server_solver_dispa
 ANALYSIS_SOURCE = (
     Path(__file__).parents[2].joinpath("src", "server_handler_analysis.py")
 )
+EVALUATION_HANDLERS_SOURCE = (
+    Path(__file__).parents[2].joinpath("src", "evaluation_handlers.py")
+)
 AUTH_RECOVERY_SOURCE = (
     Path(__file__).parents[2].joinpath("src", "server_auth_recovery.py")
 )
@@ -70,10 +73,15 @@ def test_solver_cdp_readiness_uses_structured_logging() -> None:
 
 
 def test_avm_evaluate_failure_uses_exception_logging() -> None:
-    source = ANALYSIS_SOURCE.read_text(encoding="utf-8")
-    assert "logger = logging.getLogger(__name__)" in source
-    assert "logger.exception('[AVM] Evaluate failed')" in source
-    assert "print(f'[AVM] Evaluate failed: {e}')" not in source
+    analysis_source = ANALYSIS_SOURCE.read_text(encoding="utf-8")
+    eval_source = EVALUATION_HANDLERS_SOURCE.read_text(encoding="utf-8")
+    assert "logger = logging.getLogger(__name__)" in analysis_source
+    assert (
+        'host.logger.exception("[AVM] Evaluate failed")' in eval_source
+        or "logger.exception('[AVM] Evaluate failed')" in analysis_source
+    )
+    assert "print(f'[AVM] Evaluate failed: {e}')" not in analysis_source
+    assert "print(" not in eval_source
 
 
 def test_auth_recovery_watchdog_uses_structured_logging() -> None:

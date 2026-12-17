@@ -65,7 +65,9 @@ def regions(
             "db_mode": repository.enabled,
         }
     catalog = (query.get("view") or [""])[0] == "catalog"
-    payload = repository.collection_observer_regions(stage=stage, **({"catalog": True} if catalog else {}))
+    payload = repository.collection_observer_regions(
+        stage=stage, **({"catalog": True} if catalog else {})
+    )
     payload["db_mode"] = repository.enabled
     return cast("dict[str, object]", payload)
 
@@ -90,7 +92,9 @@ def item(
         }
     view = (query.get("view") or [""])[0]
     payload = repository.collection_observer_item_detail(
-        item_id, max_chars=max_chars, **({"view": view} if view in {"details", "analysis"} else {})
+        item_id,
+        max_chars=max_chars,
+        **({"view": view} if view in {"details", "analysis"} else {}),
     )
     payload["db_mode"] = repository.enabled
     return cast("dict[str, object]", payload)

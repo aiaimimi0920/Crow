@@ -297,7 +297,12 @@ def test_symlink_input_is_rejected(tmp_path: Path) -> None:
     source = _write(tmp_path / "source", _payload())
     target = tmp_path / "input"
     target.mkdir()
-    (target / "link.sarif").symlink_to(source)
+    try:
+        (target / "link.sarif").symlink_to(source)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("symlink creation unavailable")
+        raise
     with pytest.raises(summary.SummaryError, match="^unsafe_input$"):
         summary.summarize(target)
 

@@ -1,6 +1,7 @@
 """Bounded, ordered candidate reads for seed-page claims."""
 
 from collections.abc import Iterator
+from datetime import datetime
 from typing import NamedTuple
 
 from sqlalchemy import case, func, select, tuple_
@@ -34,7 +35,7 @@ def seed_scan_candidates(
     blocked_job_keys: set[str],
     breadth_first: bool = False,
     region_closure_slot: bool = False,
-    now=None,
+    now: datetime | None = None,
 ) -> Iterator[tuple[SeedPageCandidate, SeedJobCandidate]]:
     job, progress = CollectionSeedScanJob, CollectionSeedScanProgress
     categories = session.scalars(select(job.category).distinct()).all()

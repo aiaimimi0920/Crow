@@ -37,7 +37,7 @@ def test_legacy_detail_next_task_skips_recent_aware_dispatch(monkeypatch):
 
     server._post_detail_next_task(handler)
 
-    assert responses == [{}]
+    assert responses == [{"state": "empty", "retry_after": 5}]
 
 
 def test_legacy_detail_batch_skips_recent_aware_dispatch(monkeypatch):
@@ -61,7 +61,7 @@ def test_legacy_detail_batch_skips_recent_aware_dispatch(monkeypatch):
 
     server._post_detail_tasks(handler)
 
-    assert responses == [{"tasks": [], "total": 1, "done": 0}]
+    assert responses == [{"tasks": [], "state": "empty", "total": 1, "done": 0}]
 
 
 def test_batch_dispatch_recovers_orphan_pending_ids(api, monkeypatch):
@@ -80,6 +80,7 @@ def test_batch_dispatch_recovers_orphan_pending_ids(api, monkeypatch):
     assert status == 200
     assert json.loads(raw) == {
         "tasks": [{"id": "ready", "url": "https://example.invalid/ready"}],
+        "state": "ok",
         "total": 2,
         "done": 1,
     }
@@ -87,4 +88,4 @@ def test_batch_dispatch_recovers_orphan_pending_ids(api, monkeypatch):
     assert set(state.collection.dispatched_tasks) == {"ready"}
     status, _, raw = api("POST", "/api/get_tasks", "{}", WORKER_HEADERS)
     assert status == 200
-    assert json.loads(raw) == {"tasks": [], "total": 2, "done": 1}
+    assert json.loads(raw) == {"tasks": [], "state": "empty", "total": 2, "done": 1}

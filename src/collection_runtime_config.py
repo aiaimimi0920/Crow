@@ -26,11 +26,11 @@ from .collection.adapters.auction_risk_fields import (
     RISK_ALIAS_KEYS,
 )
 from .collection.contracts import CollectionAdapter
+from .collection_auth_demand import collection_workers_available
 from .collection_control_state import CHALLENGE_SCOPES
 from .collection_index_loader import load_collection_index
 from .detail_artifacts import extract_detail_artifacts, get_detail_archive_path
 from .nas_auth_recovery import NasAuthRecoveryCoordinator
-from .collection_auth_demand import collection_workers_available
 from .project_data_paths import resolve_collection_data_dir
 from .runtime_json import load_json_file
 from .runtime_state import RuntimeState

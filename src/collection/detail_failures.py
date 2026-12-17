@@ -23,7 +23,8 @@ logger = logging.getLogger(__name__)
 def _retry_delay_seconds(stage: str, attempts: int) -> float:
     """指数退避：base * 2**(attempts-1)，上限 _BACKOFF_MAX。"""
     base = _BACKOFF_BASE_MODEL if stage in _MODEL_STAGES else _BACKOFF_BASE_DEFAULT
-    return min(base * (2 ** min(10, max(0, int(attempts) - 1))), _BACKOFF_MAX)
+    exponent = min(10, max(0, int(attempts) - 1))
+    return float(min(base * float(1 << exponent), _BACKOFF_MAX))
 
 
 def input_version(path: Path) -> InputVersion:
@@ -69,7 +70,8 @@ class DetailFailures:
             and type(attempts) is int
             and attempts > 0
             and type(value.get("exhausted")) is bool
-            and type(retry_at) in (int, float)
+            and isinstance(retry_at, (int, float))
+            and not isinstance(retry_at, bool)
             and math.isfinite(retry_at)
             and retry_at >= 0
         ):

@@ -3,7 +3,13 @@ from pathlib import Path
 
 SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_target.py")
 SLIDER_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_slider.py")
+SLIDER_VERIFICATION_SOURCE = (
+    Path(__file__).parents[2].joinpath("src", "captcha_slider_verification.py")
+)
 CDP_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_cdp.py")
+CDP_COMMAND_SOURCE = (
+    Path(__file__).parents[2].joinpath("src", "captcha_cdp_command.py")
+)
 PREFLIGHT_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_preflight.py")
 FALLBACKS_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_fallbacks.py")
 NC_RETRY_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_nc_retry.py")
@@ -12,6 +18,9 @@ OS_INPUT_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_os_input.py
 OS_WINDOWS_SOURCE = Path(__file__).parents[2].joinpath("src", "captcha_os_windows.py")
 ORCHESTRATION_SOURCE = (
     Path(__file__).parents[2].joinpath("src", "captcha_orchestration.py")
+)
+ORCHESTRATION_PREFLIGHT_SOURCE = (
+    Path(__file__).parents[2].joinpath("src", "captcha_orchestration_preflight.py")
 )
 
 
@@ -48,13 +57,17 @@ def test_captcha_slider_runtime_messages_use_structured_logging() -> None:
         in source
     )
     assert "print(" not in source
+    assert "print(" not in SLIDER_VERIFICATION_SOURCE.read_text(encoding="utf-8")
 
 
 def test_captcha_cdp_request_failures_use_structured_logging() -> None:
-    source = CDP_SOURCE.read_text(encoding="utf-8")
-    assert "logger = logging.getLogger(__name__)" in source
+    cdp_source = CDP_SOURCE.read_text(encoding="utf-8")
+    command_source = CDP_COMMAND_SOURCE.read_text(encoding="utf-8")
+    assert "logger = logging.getLogger(__name__)" in cdp_source
+    assert "logger = logging.getLogger(__name__)" in command_source
     calls = {
         (node.func.attr, node.args[0].value)
+        for source in (cdp_source, command_source)
         for node in ast.walk(ast.parse(source))
         if isinstance(node, ast.Call)
         and isinstance(node.func, ast.Attribute)
@@ -71,7 +84,8 @@ def test_captcha_cdp_request_failures_use_structured_logging() -> None:
         ("warning", "[SOLVER] Failed to activate target tab %s: %s"),
         ("info", "[SOLVER] Currently open tabs:"),
     } <= calls
-    assert "print(" not in source
+    assert "print(" not in cdp_source
+    assert "print(" not in command_source
 
 
 def test_captcha_preflight_messages_use_structured_logging() -> None:
@@ -152,21 +166,27 @@ def test_captcha_os_windows_messages_use_structured_logging() -> None:
 
 
 def test_captcha_orchestration_fallback_selection_uses_structured_logging() -> None:
-    source = ORCHESTRATION_SOURCE.read_text(encoding="utf-8")
-    assert "logger = logging.getLogger(__name__)" in source
-    assert 'logger.info("[SOLVER] Attempting ddddocr AI识别...")' in source
-    assert 'logger.exception("[SOLVER] ddddocr error")' in source
-    assert 'logger.info("[SOLVER] Using CDP method...")' in source
-    assert 'logger.info("[SOLVER] Attempt %s/%s"' in source
+    orch_source = ORCHESTRATION_SOURCE.read_text(encoding="utf-8")
+    preflight_source = ORCHESTRATION_PREFLIGHT_SOURCE.read_text(encoding="utf-8")
+    assert "logger = logging.getLogger(__name__)" in orch_source
+    assert "logger = logging.getLogger(__name__)" in preflight_source
+    combined = orch_source + "\n" + preflight_source
+    assert 'logger.info("[SOLVER] Attempting ddddocr AI识别...")' in combined
+    assert 'logger.exception("[SOLVER] ddddocr error")' in combined
+    assert 'logger.info("[SOLVER] Using CDP method...")' in combined
+    assert 'logger.info("[SOLVER] Attempt %s/%s"' in combined
     assert (
-        'logger.warning("[SOLVER] connect_tab failed; retrying in 5 seconds")' in source
+        'logger.warning("[SOLVER] connect_tab failed; retrying in 5 seconds")'
+        in combined
     )
     assert (
         'logger.warning("[SOLVER] Unsupported hard block detected; manual verification required.")'
-        in source
+        in combined
     )
-    assert 'logger.exception("[SOLVER] Error during steps")' in source
+    assert 'logger.exception("[SOLVER] Error during steps")' in combined
     assert (
-        'logger.warning("[SOLVER] Max attempts (%s) reached without success"' in source
+        'logger.warning("[SOLVER] Max attempts (%s) reached without success"'
+        in combined
     )
-    assert "print(" not in source
+    assert "print(" not in orch_source
+    assert "print(" not in preflight_source

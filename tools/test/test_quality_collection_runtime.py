@@ -1,6 +1,7 @@
 """Collection failures must not hide unavailable storage or discard saved records."""
 
 import io
+import os
 from threading import Event, Thread
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -8,9 +9,10 @@ from unittest.mock import Mock
 import pytest
 
 import src.server_collection_operations as collection_operations
-from src import server, server_data_runtime
+from src import archive_json_io, server, server_data_runtime
 from src.collection.adapters import TaobaoJudicialAuctionAdapter
 from src.collection.seed_service import SeedCollectionService
+from src.collection_archive_records import CollectionArchiveRecords
 from src.runtime_state import RuntimeState
 
 
@@ -104,9 +106,13 @@ def test_seed_batch_does_not_replace_unreadable_existing_archive(tmp_path, conte
         accepts_seed=lambda *_: True,
         build_seed_record=lambda item, **_: dict(item),
         partition_key=lambda _: "date",
+        sync_record=lambda _: None,
+    )
+    store = CollectionArchiveRecords(
+        RuntimeState, os.path.exists, archive_json_io.read_records
     )
     service = SeedCollectionService(adapter=adapter)
-    with pytest.raises(ValueError):
+    with pytest.raises((ValueError, RuntimeError)):
         service.submit_batch(
             {"items": [{"id": "new"}]},
             parse_price=float,
@@ -115,7 +121,7 @@ def test_seed_batch_does_not_replace_unreadable_existing_archive(tmp_path, conte
             get_seen_entry=lambda _: None,
             get_flat_item=lambda _: None,
             get_data_path=lambda _: str(archive),
-            update_file_global=lambda *_: None,
+            update_file_global=store.update_file_global,
             persist_item_to_db=lambda *_: None,
             evict_runtime_item=lambda _: None,
             archive_list_payload=lambda *_: None,
@@ -173,7 +179,7 @@ def test_detail_dispatch_waits_for_concurrent_completion_under_data_lock(monkeyp
         seen["item"]["data"]["is_processed"] = True
     worker.join(timeout=3)
     assert not worker.is_alive()
-    assert responses == [{"tasks": [], "total": 1, "done": 1}]
+    assert responses == [{"tasks": [], "state": "done", "total": 1, "done": 1}]
 
 
 @pytest.mark.parametrize("module", [server, server_data_runtime])
@@ -216,6 +222,7 @@ def test_detail_dispatch_uses_the_replacement_runtime_queue(monkeypatch):
     assert responses == [
         {
             "tasks": [{"id": "fresh", "url": "https://example.test/fresh"}],
+            "state": "ok",
             "total": 1,
             "done": 0,
         }

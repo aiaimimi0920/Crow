@@ -200,8 +200,10 @@ class SolverScopeRuntime:
         from src.solver_manual_flags import global_manual_pause_active
 
         with self.runtime.lock:
-            return global_manual_pause_active(
-                self.manual_flag_path(), self.manual_flag_path, self.state_path
+            return bool(
+                global_manual_pause_active(
+                    self.manual_flag_path(), self.manual_flag_path, self.state_path
+                )
             )
 
     def transient_pause_active(self) -> bool:

@@ -34,7 +34,7 @@ def test_fetch_detail_with_browser_preserves_challenge_page_for_solver(monkeypat
         status = 200
 
     class FakePage:
-        url = "https://sec.taobao.com/_____tmd_____/punish?x5secdata=challenge"
+        url = "https://sf-item.taobao.com/sf_item/3003.htm/_____tmd_____/punish?x5secdata=challenge"
         closed = False
 
         def evaluate(self, _expression):

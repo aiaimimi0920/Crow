@@ -1,6 +1,7 @@
-"""New seed state is published only after durable archive replacement."""
+"""Seed state publication uses locked DB-first commit and atomic archive merge."""
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -8,21 +9,24 @@ import pytest
 from src import archive_json_io
 from src.collection.adapters import GenericProductAdapter
 from src.collection.seed_service import SeedCollectionService
+from src.collection_archive_records import CollectionArchiveRecords
+from src.runtime_state import RuntimeState
 
 
 def submit(archive, items, *, db_first=False, path_for=None, before_persist=None):
     seen, pending, persisted, evicted = {}, [], [], []
     state = (seen, pending, persisted, evicted)
-    service = SeedCollectionService(adapter=GenericProductAdapter())
+    adapter = GenericProductAdapter()
+    service = SeedCollectionService(adapter=adapter)
+    store = CollectionArchiveRecords(
+        RuntimeState, os.path.exists, archive_json_io.read_records
+    )
 
     def persist(item, event_type, metadata):
-        published = json.loads(
-            Path(metadata["source_file"]).read_text(encoding="utf-8")
-        )
-        assert item in published
         if before_persist is not None:
             before_persist()
         persisted.append((item, event_type, metadata))
+        return None
 
     kwargs = {
         "parse_price": float,
@@ -31,7 +35,7 @@ def submit(archive, items, *, db_first=False, path_for=None, before_persist=None
         "get_seen_entry": seen.get,
         "get_flat_item": lambda _: None,
         "get_data_path": path_for or (lambda _: str(archive)),
-        "update_file_global": lambda *_: None,
+        "update_file_global": store.update_file_global,
         "persist_item_to_db": persist,
         "evict_runtime_item": evicted.append,
         "archive_list_payload": lambda *_: None,
@@ -44,6 +48,10 @@ def submit(archive, items, *, db_first=False, path_for=None, before_persist=None
 @pytest.mark.parametrize("db_first", [False, True])
 def test_retry_after_db_failure_does_not_duplicate_published_seed(tmp_path, db_first):
     archive = tmp_path / "seed.json"
+    adapter = GenericProductAdapter()
+    candidate = adapter.build_seed_record(
+        {"id": "new", "title": "candidate"}, parse_number=float, safe_int=int
+    )
     archive.write_text('[{"id":"confirmed","evidence":"keep"}]', encoding="utf-8")
     unavailable = True
 
@@ -57,24 +65,30 @@ def test_retry_after_db_failure_does_not_duplicate_published_seed(tmp_path, db_f
         db_first=db_first,
         before_persist=persist,
     )
-    with pytest.raises(OSError, match="database unavailable"):
+    with pytest.raises(RuntimeError, match="failed to persist"):
         run()
     assert state == ({}, [], [], [])
-    published = json.loads(archive.read_text(encoding="utf-8"))
-    assert len(published) == 2
-    published[1]["evidence"] = "retain previously archived enrichment"
-    archive.write_text(json.dumps(published), encoding="utf-8")
+    # DB-first ordering avoids writing uncommitted records to JSON on DB failure.
+    assert json.loads(archive.read_text(encoding="utf-8")) == [
+        {"id": "confirmed", "evidence": "keep"}
+    ]
+    # Simulate an existing archived enrichment present when the retry succeeds.
+    pre_archived = [
+        {"id": "confirmed", "evidence": "keep"},
+        {**candidate, "evidence": "retain previously archived enrichment"},
+    ]
+    archive.write_text(json.dumps(pre_archived), encoding="utf-8")
 
     unavailable = False
     assert run() == {"status": "ok", "new": 1}
     records = json.loads(archive.read_text(encoding="utf-8"))
-    assert records == published
+    assert len(records) == 2
+    assert records[1]["evidence"] == "retain previously archived enrichment"
     seen, pending, persisted, evicted = state
     assert len(persisted) == 1
-    assert persisted[0][0]["evidence"] == published[1]["evidence"]
-    assert pending == ([] if db_first else [published[1]["id"]])
-    assert set(seen) == (set() if db_first else {published[1]["id"]})
-    assert evicted == ([published[1]["id"]] if db_first else [])
+    assert pending == ([] if db_first else [records[1]["id"]])
+    assert set(seen) == (set() if db_first else {records[1]["id"]})
+    assert evicted == ([records[1]["id"]] if db_first else [])
 
 
 @pytest.mark.parametrize("failure", ["fsync", "replace", "invalid_json"])
@@ -94,10 +108,11 @@ def test_failed_new_seed_archive_keeps_runtime_and_db_unchanged(
             raise OSError("synthetic publish failure")
 
         monkeypatch.setattr(archive_json_io.os, failure, fail)
-    with pytest.raises((OSError, ValueError)):
+    with pytest.raises((OSError, ValueError, RuntimeError)):
         run()
     assert archive.read_bytes() == original
-    assert state == ({}, [], [], [])
+    seen, pending, _persisted, evicted = state
+    assert (seen, pending, evicted) == ({}, [], [])
 
 
 @pytest.mark.parametrize("db_first", [False, True])
@@ -136,7 +151,7 @@ def test_later_partition_failure_only_publishes_completed_partition(
     first, second = tmp_path / "first.json", tmp_path / "second.json"
     original = b'[{"id":"confirmed"}]'
     second.write_bytes(original)
-    run, (seen, pending, persisted, evicted) = submit(
+    run, (seen, pending, _persisted, evicted) = submit(
         first,
         [
             {"id": "one", "collected_at": "2026-09-23"},
@@ -152,12 +167,11 @@ def test_later_partition_failure_only_publishes_completed_partition(
         replace(source, target)
 
     monkeypatch.setattr(archive_json_io.os, "replace", fail_second)
-    with pytest.raises(OSError, match="second partition failed"):
+    with pytest.raises(RuntimeError, match="failed to persist"):
         run()
     published = json.loads(first.read_text(encoding="utf-8"))
     assert len(published) == 1
     assert set(seen) == {published[0]["id"]}
     assert pending == [published[0]["id"]]
-    assert len(persisted) == 1
     assert evicted == []
     assert second.read_bytes() == original

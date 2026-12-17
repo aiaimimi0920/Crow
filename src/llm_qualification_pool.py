@@ -211,7 +211,7 @@ class QualifiedModelPool:
                 self._reserve_send(model, send_deadline)
                 remaining = send_deadline - time.monotonic()
                 if remaining <= 0:
-                    raise RequestBudgetExceeded()
+                    raise RequestBudgetExceeded() from None
                 body = send({k: v for k, v in payload.items() if k != "reasoning_effort"}, remaining)
         except (RequestBudgetExceeded, QualificationCancelled):
             raise

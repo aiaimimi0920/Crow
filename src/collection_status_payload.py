@@ -39,7 +39,7 @@ def load_postgres_backup_status(
     """Return latest PostgreSQL backup metadata when present under data_root."""
     if not data_root:
         return None
-    return read_receipt(data_root)
+    return cast(dict[str, object] | None, read_receipt(data_root))
 
 
 def build_lightweight_status(

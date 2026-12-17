@@ -7,14 +7,23 @@ from src.project_environment import getenv as project_getenv
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 # Remote topology is supplied by the installation, with loopback for development.
-DEFAULT_API_BASE_URL = project_getenv("CROW_API_BASE_URL", "http://127.0.0.1:8001/api")
-DEFAULT_CDP_ENDPOINT = project_getenv("CROW_CDP_ENDPOINT", "http://127.0.0.1:9223")
-DEFAULT_POLL_SECONDS = int(project_getenv("CROW_LOCAL_SOLVER_POLL_SECONDS", "5"))
-DEFAULT_MAX_ATTEMPTS = 1
-DEFAULT_DRAG_PROFILE_VARIANTS = 3
+DEFAULT_API_BASE_URL: str = str(
+    project_getenv("CROW_API_BASE_URL", "http://127.0.0.1:8001/api")
+)
+DEFAULT_CDP_ENDPOINT: str = str(
+    project_getenv("CROW_CDP_ENDPOINT", "http://127.0.0.1:9223")
+)
+DEFAULT_POLL_SECONDS: int = int(project_getenv("CROW_LOCAL_SOLVER_POLL_SECONDS", "5"))
+DEFAULT_MAX_ATTEMPTS: int = 1
+DEFAULT_DRAG_PROFILE_VARIANTS: int = 3
 
 
-def resolve_loop_options(api_base_url, cdp_endpoint, poll_seconds, max_attempts):
+def resolve_loop_options(
+    api_base_url: str | None,
+    cdp_endpoint: str | None,
+    poll_seconds: float | None,
+    max_attempts: int | None,
+) -> tuple[str, str, float, int]:
     """Resolve omitted options without replacing explicit zero or empty values."""
     return (
         DEFAULT_API_BASE_URL if api_base_url is None else api_base_url,
@@ -22,6 +31,7 @@ def resolve_loop_options(api_base_url, cdp_endpoint, poll_seconds, max_attempts)
         DEFAULT_POLL_SECONDS if poll_seconds is None else poll_seconds,
         DEFAULT_MAX_ATTEMPTS if max_attempts is None else max_attempts,
     )
+
 
 AUTH_COMPLETE_REQUEST_ATTEMPTS = int(
     project_getenv("CROW_AUTH_COMPLETE_REQUEST_ATTEMPTS", "3")
