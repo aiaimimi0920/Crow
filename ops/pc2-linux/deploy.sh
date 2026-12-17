@@ -315,16 +315,24 @@ write_release_metadata() {
   local target_release="$1"
   local app_image="$2"
   local browser_image="$3"
-  local app_image_id browser_image_id
+  local app_image_id browser_image_id video_gid render_gid
   app_image_id="$(docker image inspect --format '{{.Id}}' "$app_image")"
   browser_image_id="$(docker image inspect --format '{{.Id}}' "$browser_image")"
   umask 022
-  cat >"$target_release/.release.env" <<EOF
-FAPAI_IMAGE=$app_image
-FAPAI_BROWSER_IMAGE=$browser_image
-FAPAI_BROWSER_SECCOMP_PROFILE=$target_release/ops/pc2-linux/seccomp-browser.json
-FAPAI_BROWSER_APPARMOR_PROFILE=$(browser_apparmor_name "$target_release")
-EOF
+  {
+    printf 'FAPAI_IMAGE=%s\n' "$app_image"
+    printf 'FAPAI_BROWSER_IMAGE=%s\n' "$browser_image"
+    printf 'FAPAI_BROWSER_SECCOMP_PROFILE=%s/ops/pc2-linux/seccomp-browser.json\n' "$target_release"
+    printf 'FAPAI_BROWSER_APPARMOR_PROFILE=%s\n' "$(browser_apparmor_name "$target_release")"
+    if ! grep -Eq '^(FAPAI|CROW)_HOST_VIDEO_GID=' "$runtime_env" 2>/dev/null; then
+      video_gid="$(getent group video 2>/dev/null | cut -d: -f3 || true)"
+      [[ -n "$video_gid" ]] && printf 'FAPAI_HOST_VIDEO_GID=%s\n' "$video_gid"
+    fi
+    if ! grep -Eq '^(FAPAI|CROW)_HOST_RENDER_GID=' "$runtime_env" 2>/dev/null; then
+      render_gid="$(getent group render 2>/dev/null | cut -d: -f3 || true)"
+      [[ -n "$render_gid" ]] && printf 'FAPAI_HOST_RENDER_GID=%s\n' "$render_gid"
+    fi
+  } >"$target_release/.release.env"
   cat >"$target_release/release-manifest.txt" <<EOF
 release_id=$release_id
 app_image=$app_image

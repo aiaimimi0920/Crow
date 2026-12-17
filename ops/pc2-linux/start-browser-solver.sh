@@ -256,6 +256,12 @@ mapfile -t browser_graphics_args <<< "$graphics_output"
 echo "Browser graphics backend: $graphics_backend"
 
 browser_proxy_args=()
+if [[ -z "$browser_proxy" ]]; then
+  browser_proxy_upstream_file="$(crow_env CROW_BROWSER_PROXY_UPSTREAM_FILE "/data/secrets/browser-proxy-upstream")"
+  if [[ -r "$browser_proxy_upstream_file" ]]; then
+    browser_proxy="$(head -n 1 "$browser_proxy_upstream_file" | tr -d '[:space:]')"
+  fi
+fi
 if [[ -n "$browser_proxy" ]]; then
   if [[ "$browser_proxy" == *"@"* ]]; then
     browser_proxy_bridge_port="$(crow_env CROW_BROWSER_PROXY_BRIDGE_PORT "3128")"
