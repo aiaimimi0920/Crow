@@ -24,7 +24,8 @@ _IMPLEMENTATION_MODULES = (
     'tools.live_smoke_runtime',
     'tools.live_smoke_cli',
 )
-_DIRECT_FUNCTION_ALIASES = set()
+# Keep the audit writer bound to its private redaction and file helpers.
+_DIRECT_FUNCTION_ALIASES = {"write_json", "save_resume_state"}
 
 
 def _clone_function(function: _types.FunctionType) -> _types.FunctionType:

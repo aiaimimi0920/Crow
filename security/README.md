@@ -66,7 +66,7 @@ committed development lock with `--require-hashes`, including on Windows.
 
 ## Game CLI watcher dependency
 
-`@tailwindcss/cli 4.3.3` pins `@parcel/watcher 2.5.1`, which brings
+`@tailwindcss/cli 4.3.5` pins `@parcel/watcher 2.5.1`, which brings
 `micromatch -> braces 3.0.3` and
 [GHSA-vfj7-8cjw-p6xm](https://osv.dev/GHSA-vfj7-8cjw-p6xm).
 The game manifest narrowly overrides that CLI's watcher to `2.6.0`, whose
@@ -98,40 +98,22 @@ API-key canary is still rejected; its report must contain only redacted secrets.
 New findings require review. Never paste real credentials into an issue, PR,
 CI log, or test fixture.
 
-## Remaining upstream dependency findings (2026-09-30)
+## Remaining upstream dependency findings (2026-12-24)
 
-After compatible fixes for anyhow, plist/quick-xml, game tooling, and the
-pytest development dependency, and tauri-utils 2.10.0 / urlpattern 0.6.0,
-the desktop framework still brings:
+The paired Tauri 2.13 update moves the desktop lock to glib 0.22 and removes
+proc-macro-error 1.0.4. Keep scanning the full lock, including Linux packages.
 
-- `glib 0.18.5`: [RUSTSEC-2024-0429](https://rustsec.org/advisories/RUSTSEC-2024-0429.html)
-  / GHSA-wrw7-89jp-8q8g. The `VariantStrIter` implementation is unsound; upstream
-  fixes start at 0.20.0. The current Tauri GTK3 chain uses 0.18. This package is
-  absent from the Windows target graph but remains in the Linux graph/lock.
-- `proc-macro-error 1.0.4`: [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html),
-  unmaintained, reached through GTK3 macros
+Both Python locks still report [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+Pillow through 13.0.0 can crash on integer division or modulo in ImageMath.
+No patched PyPI version was available at review. Crow reads PNG dimensions in
+`src/captcha_os_mapping.py` and uses OCR; neither the application nor the
+reviewed OCR integration calls ImageMath. Do not introduce that arithmetic
+path, including through dynamic expression evaluation. Reachability review
+is not a waiver. Strict OSV enforcement continues to block release.
 
-
-Unmaintained advisories are maintenance risk rather than evidence of a specific
-exploit, but they remain reported. No compatibility or risk exception has been
-approved here. Any proposed exception must name its advisory, package/version,
-platform and reachability evidence, owner, expiry, and remediation, and receive
-independent review. The all-lockfile scan must not be replaced with a
-platform-filtered scan to hide unresolved entries.
-
-The five previously reported UNIC maintenance advisories were removed by the
-compatible `tauri-utils 2.10.0 -> urlpattern 0.6.0` update. No Tauri application
-major-version migration or local crate patch was made. The remaining GTK chain
-cannot be fixed by selecting glib 0.20+ inside GTK 0.18: the parent requires
-`glib ^0.18`. The current stable Tauri 2.12.0 still requires `gtk ^0.18`.
-The newer GTK 0.19 branch uses glib 0.22, requiring an upstream framework
-transition or a separately reviewed backport rather than a lockfile-only fix.
-
-`cargo tree --target x86_64-pc-windows-msvc -i glib` and the corresponding
-`proc-macro-error` query are empty. Both appear in `--target all` through the
-Linux GTK3 stack. Crow's own Rust source contains no direct `VariantStrIter`
-reference, but this is not proof that framework calls are unreachable on
-Linux. These findings remain visible in development reports and blocking in release validation.
+When a [fixed version](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08)
+ships, upgrade Pillow in both hashed locks together, verify OCR imports and
+the captcha suite, and run the full lockfile scan and enforcement again.
 
 ## Development static quality reports
 

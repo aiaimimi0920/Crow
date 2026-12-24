@@ -34,9 +34,9 @@ def main(argv):
             return 1 if rows else 0
         require(len(argv) == 4 and argv[2] in {"strict", "advisory"})
         payload = read_json(argv[0])
-        count = secret_findings(payload)
-        validate_exit(int(argv[1]), count)
         rows = inventory(payload, Path(argv[3]))
+        count = len(rows)
+        validate_exit(int(argv[1]), count)
         target = os.environ.get("GITLEAKS_REPORT_PATH")
         if target:
             output = Path(target)

@@ -1,22 +1,24 @@
 """Thread-owned REST pools and final assistant response decoding."""
 
+import hmac
 import json
+import secrets
 import threading
 
 import requests
 
 _HTTP_LOCAL = threading.local()
+# Ephemeral cache identity, not a password verifier or a persistent fingerprint.
+_POOL_KEY = secrets.token_bytes(32)
 
 
 def _get_http_session(base_url, proxies, api_key, *, session_factory=None):
     """Keep one bounded, credential-isolated connection pool per worker thread."""
-    import hashlib
-
     factory = session_factory or requests.Session
     key = (
         base_url,
         tuple(sorted((proxies or {}).items())),
-        hashlib.sha256(api_key.encode("utf-8")).digest(),
+        hmac.digest(_POOL_KEY, api_key.encode("utf-8"), "sha256"),
         factory,
     )
     previous = getattr(_HTTP_LOCAL, "entry", None)

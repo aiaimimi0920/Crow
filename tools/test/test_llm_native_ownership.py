@@ -7,6 +7,30 @@ from datetime import datetime, timezone
 from src import llm_helper, llm_metrics
 
 
+def test_rest_pool_identity_is_ephemeral_and_rotates_with_credentials(monkeypatch):
+    import threading
+    from unittest.mock import Mock
+
+    from src import llm_rest_transport as transport
+
+    monkeypatch.setattr(transport, "_HTTP_LOCAL", threading.local())
+
+    def session(key):
+        return transport._get_http_session(
+            "https://example.invalid", {}, key, session_factory=Mock
+        )
+
+    first = session("synthetic-a")
+    assert session("synthetic-a") is first
+    assert "synthetic-a" not in repr(transport._HTTP_LOCAL.entry[0])
+    second = session("synthetic-b")
+    assert second is not first
+    first.close.assert_called_once_with()
+    monkeypatch.setattr(transport, "_POOL_KEY", b"different synthetic process key")
+    assert session("synthetic-b") is not second
+    second.close.assert_called_once_with()
+
+
 def test_prediction_log_uses_the_metrics_owner_clock_and_directory(
     tmp_path, monkeypatch
 ):

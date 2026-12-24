@@ -25,7 +25,7 @@ def commands(group):
         desktop = ROOT / "collector-desktop"
         yield "oxlint", ["node", "node_modules/oxlint/bin/oxlint", "--deny-warnings", "src", "tests",
                           "playwright.config.ts", "--format=json"], desktop
-        yield "rustfmt", ["cargo", "+1.90.0", "fmt", "--check", "--manifest-path", "src-tauri/Cargo.toml"], desktop
+        yield "rustfmt", ["cargo", "+1.92.0", "fmt", "--check", "--manifest-path", "src-tauri/Cargo.toml"], desktop
 
 
 def report(group, target):

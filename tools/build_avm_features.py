@@ -10,6 +10,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.avm.feature_builder import build_features
+from tools.private_export import private_export
 
 
 def _stats_template() -> Dict[str, Any]:
@@ -28,14 +29,11 @@ def _stats_template() -> Dict[str, Any]:
 
 
 def build_avm_features(canonical_path: str = "datas/canonical/canonical.jsonl", output_path: str = "datas/avm/features.jsonl", stats_path: str = "datas/avm/feature_stats.json") -> Dict[str, Any]:
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    os.makedirs(os.path.dirname(stats_path), exist_ok=True)
-
     if not os.path.exists(canonical_path):
         raise FileNotFoundError(f"Canonical file not found: {canonical_path}")
 
     stats = _stats_template()
-    with open(canonical_path, "r", encoding="utf-8") as fin, open(output_path, "w", encoding="utf-8") as fout:
+    with open(canonical_path, encoding="utf-8") as fin, private_export(Path(output_path)) as fout:
         for line in fin:
             line = line.strip()
             if not line:
@@ -51,7 +49,7 @@ def build_avm_features(canonical_path: str = "datas/canonical/canonical.jsonl", 
     total = max(1, stats["total_records"])
     stats["non_null_rate"] = {k: round(v / total, 4) for k, v in stats["non_null"].items()}
 
-    with open(stats_path, "w", encoding="utf-8") as fstats:
+    with private_export(Path(stats_path)) as fstats:
         json.dump(stats, fstats, ensure_ascii=False, indent=2)
 
     return {

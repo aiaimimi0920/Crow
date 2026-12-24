@@ -1,5 +1,7 @@
 from __future__ import annotations
 from tools.live_smoke_context import *  # noqa: F401,F403
+from tools.private_export import private_export
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 
 def _browserless_seed_probe():
@@ -12,15 +14,46 @@ def preflight_llm_backend(*, timeout: float, check_chat: bool = False) -> dict[s
 
     return llm_helper.preflight_llm_backend(timeout=timeout, check_chat=check_chat)
 
+_CREDENTIAL_FIELDS = frozenset({
+    "authorization", "proxyauthorization", "cookie", "cookies", "setcookie",
+    "apikey", "xapikey", "apisecret", "clientsecret", "password", "credentials",
+    "token", "accesstoken", "refreshtoken", "idtoken", "x5secdata", "x5sec",
+    "cookie2", "sgcookie", "tbtoken", "sessionid",
+})
+
+
+def _credential_field(key: object) -> bool:
+    return isinstance(key, str) and key.lower().replace("_", "").replace("-", "") in _CREDENTIAL_FIELDS
+
+
+def _audit_value(value: Any) -> Any:
+    """Exclude authentication material, not property keys or model token counts."""
+    if isinstance(value, dict):
+        return {k: _audit_value(v) for k, v in value.items() if not _credential_field(k)}
+    if isinstance(value, (list, tuple)):
+        return [_audit_value(v) for v in value]
+    if isinstance(value, str) and value.lower().startswith(("http://", "https://")):
+        try:
+            parts = urlsplit(value)
+        except ValueError:
+            return "[invalid URL]"
+        # Keep original escaping, ordering and repeated public query keys.
+        def clean(query: str) -> str:
+            return "&".join(
+                field for field in query.split("&")
+                if not any(_credential_field(k) for k, _ in parse_qsl(field, keep_blank_values=True))
+            )
+
+        netloc = parts.netloc.rsplit("@", 1)[-1]
+        query, fragment = clean(parts.query), clean(parts.fragment)
+        if (netloc, query, fragment) != (parts.netloc, parts.query, parts.fragment):
+            return urlunsplit((parts.scheme, netloc, parts.path, query, fragment))
+    return value
+
+
 def write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    try:
-        tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp_path, path)
-    except BaseException:
-        tmp_path.unlink(missing_ok=True)
-        raise
+    with private_export(path) as stream:
+        json.dump(_audit_value(payload), stream, ensure_ascii=False, indent=2)
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -60,9 +93,11 @@ def save_resume_state(path: Path, state: dict[str, Any]) -> None:
     payload["updated_at"] = utc_now_iso()
     if not isinstance(payload.get("items"), dict):
         payload["items"] = {}
-    tmp_path = path.with_name(f".{path.name}.tmp")
-    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp_path.replace(path)
+    # Item IDs are opaque and can themselves be words like 'token'.
+    with private_export(path) as stream:
+        cleaned = _audit_value({k: v for k, v in payload.items() if k != "items"})
+        cleaned["items"] = {k: _audit_value(v) for k, v in payload["items"].items()}
+        json.dump(cleaned, stream, ensure_ascii=False, indent=2)
     state.clear()
     state.update(payload)
 

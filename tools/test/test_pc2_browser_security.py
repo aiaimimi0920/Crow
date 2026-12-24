@@ -65,6 +65,8 @@ def test_compose_and_deploy_keep_outer_security_and_load_the_scoped_profile():
     assert 'name="$(browser_apparmor_name "$target_release")"' in deploy
     assert 'cmp -s "$generated" "$installed"' in deploy
     assert (
-        "FAPAI_BROWSER_SECCOMP_PROFILE=$target_release/ops/pc2-linux/seccomp-browser.json"
+        "printf 'FAPAI_BROWSER_SECCOMP_PROFILE=%s/ops/pc2-linux/seccomp-browser.json\\n' \"$target_release\""
         in deploy
     )
+    assert '} >"$target_release/.release.env"' in deploy
+    assert '--env-file "$target_release/.release.env"' in deploy

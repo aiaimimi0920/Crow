@@ -8,20 +8,27 @@ import stat
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
-
-ROUTE = re.compile(r"/detail/(detail_worker(?:_[23])?)/([A-Za-z0-9_-]{1,128})/([1-9][0-9]{0,6})")
+WORKERS = ("detail_worker", "detail_worker_2", "detail_worker_3")
+ITEM = re.compile(r"[A-Za-z0-9_-]{1,128}")
+ROUTE = re.compile(
+    rf"/detail/({'|'.join(WORKERS)})/({ITEM.pattern})/([1-9][0-9]{{0,6}})"
+)
 
 
 def read_html(root, worker, item, limit):
+    if worker not in WORKERS or not ITEM.fullmatch(item) or not 1 <= limit <= 1_000_000:
+        raise ValueError("invalid preview request")
     # Open components relative to pinned directories; never follow a replaced link or block on a FIFO.
     flags = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY
     directory = os.open(root, flags)
     try:
         for component in (worker, item):
-            child = os.open(component, flags, dir_fd=directory)
+            child = os.open(os.path.basename(component), flags, dir_fd=directory)
             os.close(directory)
             directory = child
-        fd = os.open("detail.html", os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK, dir_fd=directory)
+        fd = os.open(
+            "detail.html", os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK, dir_fd=directory
+        )
         with os.fdopen(fd, "r", encoding="utf-8", errors="replace") as stream:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise ValueError("not a file")
@@ -41,7 +48,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(400)
             return
         try:
-            data, truncated = read_html(os.environ["CROW_PREVIEW_ROOT"], match[1], match[2], int(match[3]))
+            data, truncated = read_html(
+                os.environ["CROW_PREVIEW_ROOT"], match[1], match[2], int(match[3])
+            )
         except FileNotFoundError:
             self.send_error(404)
             return

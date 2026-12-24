@@ -85,7 +85,7 @@ jobs:
           python-version: '3.12'
       - run: npm ci
         working-directory: collector-desktop
-      - run: rustup toolchain install 1.90.0 --profile minimal --component rustfmt
+      - run: rustup toolchain install 1.92.0 --profile minimal --component rustfmt
       - run: python scripts/run_static_checks.py desktop .security-results/desktop.json
       - name: Preserve all desktop static finding locations
         if: ${{ !cancelled() }}

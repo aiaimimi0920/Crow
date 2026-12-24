@@ -1,6 +1,8 @@
 """Keep property data usable while checking actual credential/export boundaries."""
 
 import json
+import os
+import stat
 
 import pytest
 
@@ -45,6 +47,8 @@ def test_avm_export_projects_property_coordinates_and_excludes_credentials(
     assert result["stats"]["total_records"] == 1
     assert result["stats"]["non_null"]["latitude"] == 1
     assert result["stats"]["non_null"]["longitude"] == 1
+    if os.name == "posix":
+        assert stat.S_IMODE(output.stat().st_mode) == 0o600
 
 
 def test_live_smoke_audit_round_trip_preserves_domain_data_and_identifiers(tmp_path):
@@ -98,3 +102,52 @@ def test_live_smoke_empty_summary_exports_cookie_count_not_cookie_values(
     for path in tmp_path.rglob("*.json"):
         assert "synthetic-session-credential" not in path.read_text(encoding="utf-8")
     assert "synthetic-session-credential" not in capsys.readouterr().out
+
+
+def test_private_audit_keeps_evidence_but_not_authentication(tmp_path):
+    path = tmp_path / "audit.json"
+    row = {
+        "trusted_seed": {
+            "url": "https://user:private@example.org/a?id=1&access%5Ftoken=private&id=2#token=private"
+        },
+        "headers": [{"Authorization": "private", "X-API-Key": "private"}],
+        "cookies": [{"value": "private"}],
+        "has_keys": True,
+        "cookie_count": 1,
+        "usage": {"total_tokens": 123},
+        "community_stable_key": "area-1",
+    }
+    resume.write_json(path, row)
+    assert resume.load_json(path) == {
+        "trusted_seed": {"url": "https://example.org/a?id=1&id=2"},
+        "headers": [{}],
+        "has_keys": True,
+        "cookie_count": 1,
+        "usage": {"total_tokens": 123},
+        "community_stable_key": "area-1",
+    }
+    assert row["headers"][0]["Authorization"] == "private"
+    before = path.read_bytes()
+    with pytest.raises(TypeError):
+        resume.write_json(path, {"invalid": object()})
+    assert path.read_bytes() == before and list(tmp_path.iterdir()) == [path]
+
+
+def test_failed_feature_export_does_not_truncate_previous_snapshot(tmp_path):
+    canonical = tmp_path / "input.jsonl"
+    canonical.write_text("{}\n{", encoding="utf-8")
+    output = tmp_path / "features.jsonl"
+    output.write_text("previous", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        build_avm_features(str(canonical), str(output), str(tmp_path / "stats.json"))
+    assert output.read_text(encoding="utf-8") == "previous"
+
+
+def test_resume_keeps_opaque_ids_and_strips_nested_credentials(tmp_path):
+    from tools import live_batch_smoke
+
+    state = resume.new_resume_state()
+    state["items"]["token"] = {"status": "done", "api_key": "private"}
+    path = tmp_path / "state.json"
+    live_batch_smoke.save_resume_state(path, state)
+    assert resume.load_resume_state(path)["items"] == {"token": {"status": "done"}}
