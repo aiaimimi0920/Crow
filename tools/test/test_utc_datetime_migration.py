@@ -113,15 +113,19 @@ def test_postgres_utc_migration_preserves_instants_and_civil_dates(
 ):
     config = Config(str(ROOT / "alembic.ini"))
     config.set_main_option("script_location", str(ROOT / "alembic"))
-    instant = datetime(2026, 11, 1, 8, 30, 17, 123456)
+    expected_utc = datetime(2026, 11, 1, 8, 30, 17, 123456, tzinfo=timezone.utc)
+    instant = expected_utc.replace(tzinfo=None)  # Legacy column stores naive UTC.
     lease = instant + timedelta(minutes=15)
-    civil = datetime(2026, 11, 1, 1, 30, 17, 123456)
+    civil = instant.replace(hour=1)  # Local wall time in the DST overlap.
     evidence = '{"_raw_detail_artifacts":{"detail_html_path":"retained.html"}}'
-    with postgres_engine.begin() as connection:
+    # Later index migrations require autocommit. Keep the timezone on this
+    # isolated session across commits and let Alembic own its DDL transactions.
+    with postgres_engine.connect() as connection:
         config.attributes["connection"] = connection
         connection.execute(
-            text("SELECT set_config('TimeZone', :zone, true)"), {"zone": session_zone}
+            text("SELECT set_config('TimeZone', :zone, false)"), {"zone": session_zone}
         )
+        connection.commit()
         command.upgrade(config, REVISION.down_revision)
         connection.execute(
             text(
@@ -160,7 +164,7 @@ def test_postgres_utc_migration_preserves_instants_and_civil_dates(
                     "SELECT created_at, auction_date, last_synced_at FROM property_listing WHERE item_id='utc-legacy'"
                 )
             ).one()
-            assert raw.created_at.astimezone(timezone.utc) == instant.replace(tzinfo=timezone.utc)
+            assert raw.created_at.astimezone(timezone.utc) == expected_utc
             assert raw.auction_date == civil
             assert raw.last_synced_at is None
             assert (
@@ -176,7 +180,11 @@ def test_postgres_utc_migration_preserves_instants_and_civil_dates(
                 text("SELECT detail_lease_until FROM fapai_seed_item")
             ).scalar_one()
             assert raw_lease.astimezone(timezone.utc) == lease.replace(tzinfo=timezone.utc)
+            # Check the UTC contract above at 0013, then the full metadata at head.
+            connection.commit()
+            command.upgrade(config, "head")
             command.check(config)
+            connection.commit()
             command.downgrade(config, REVISION.down_revision)
             restored = connection.execute(
                 text(
@@ -196,5 +204,6 @@ def test_postgres_utc_migration_preserves_instants_and_civil_dates(
                 ).scalar_one()
                 == before
             )
-        command.upgrade(config, REVISION.revision)
+        connection.commit()
+        command.upgrade(config, "head")
         command.check(config)
