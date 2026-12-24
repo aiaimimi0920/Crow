@@ -21,6 +21,7 @@ from src.llm_qualification_runtime import (
     shared_store,
     wait_for_slot,
 )
+from src.llm_qualification_store import catalog_miss_remaining, remaining_probes
 from src.llm_qualification_transport import (
     ModelHttpError,
     ModelRateLimitedError,
@@ -36,7 +37,7 @@ MEDIA = re.compile(
     re.IGNORECASE,
 )
 _REFRESH_LOCK = threading.Lock()
-_REFRESH_THREADS = {}
+_REFRESH_THREADS: dict[str, threading.Thread] = {}
 
 
 def pool_enabled():
@@ -258,7 +259,15 @@ class QualifiedModelPool:
             for row in data
             if isinstance(row, dict) and eligible_model(row.get("id"))
         }
-        return [name for name in self.allowed_models() if name in names]
+        candidates = [name for name in self.allowed_models() if name in names]
+        if not candidates and any(
+            not isinstance(row, dict)
+            or not isinstance(row.get("id"), str)
+            or not row["id"].strip()
+            for row in data
+        ):
+            raise LLMBackendUnavailableError("LLM backend unavailable: invalid catalog")
+        return candidates
 
     def ensure(self, *, continue_scan=True):
         check_cancelled(self.cancel_event)
@@ -286,14 +295,20 @@ class QualifiedModelPool:
             return active
         cursor = snapshot["cursor"]
         complete = False
+        catalog_miss = None
+        resume_after = None
         deadline = time.monotonic() + 450
         try:
             candidates = self.discover()
+            check_cancelled(self.cancel_event)
             if not candidates:
+                if self.allowed_models() == allowed:
+                    catalog_miss = allowed
                 return []
-            records = self.store.snapshot()["models"]
+            claimed = self.store.snapshot()
+            records = claimed["models"]
             now = time.time()
-            ordered = [
+            due = [
                 name
                 for name in candidates
                 if name not in records
@@ -304,9 +319,7 @@ class QualifiedModelPool:
                     <= now
                 )
             ]
-            # Catalogs can shrink during provider cooldown. Remember IDs, not positions,
-            # so changing catalogs cannot repeatedly restart the first eight probes.
-            # Discovery preserves explicit primary/fallback order. No catalog expansion.
+            ordered = remaining_probes(claimed, candidates, due)
             tested = 0
             for model in ordered[:MAX_CANDIDATES]:
                 check_cancelled(self.cancel_event)
@@ -353,6 +366,8 @@ class QualifiedModelPool:
                                 "status": "probe_error",
                             },
                         )
+                        if getattr(exc, "status_code", None) not in {401, 403, 429}:
+                            resume_after = (candidates, model)
                         self._backoff_qualification(exc)
                         return self.available()
                 score = sum(matches)
@@ -370,7 +385,7 @@ class QualifiedModelPool:
                 )
                 tested += 1
             cursor = len(set(candidates) & self.store.snapshot()["models"].keys())
-            complete = tested == len(ordered)
+            complete = tested == len(due)
             return self.available()
         except QualificationCancelled:
             raise
@@ -384,19 +399,25 @@ class QualifiedModelPool:
         except RuntimeError:
             return active
         finally:
-            self.store.finish(cursor, complete)
+            self.store.finish(
+                cursor, complete, catalog_miss=catalog_miss, resume_after=resume_after
+            )
 
     def refresh_in_background(self):
         """Preflight never waits for a benchmark or claims a business item."""
         return self.refresh_with_cooldown()[0]
 
     def refresh_with_cooldown(self):
+        active, reason, wait = self.refresh_status()
+        return active, wait if reason == "model_pool_cooldown" else 0
+
+    def refresh_status(self):
         """Report readiness and the next useful check from the same snapshot."""
         allowed = self.allowed_models()
         if not allowed:
             if self._owns_session:
                 self.session.close()
-            return [], 0
+            return [], None, 0
         snapshot = self.store.snapshot()
         now = time.time()
         active = self._available(snapshot, allowed, now)
@@ -409,7 +430,13 @@ class QualifiedModelPool:
         ):
             if self._owns_session:
                 self.session.close()
-            return active, cooldown
+            if cooldown:
+                return active, "model_pool_cooldown", cooldown
+            if not active:
+                remaining = catalog_miss_remaining(snapshot, allowed, now)
+                if remaining:
+                    return [], "model_catalog_no_match", math.ceil(remaining)
+            return active, None, 0
         key = self.store.key
         spawned = False
         with _REFRESH_LOCK:
@@ -434,7 +461,7 @@ class QualifiedModelPool:
                 spawned = True
         if not spawned and self._owns_session:
             self.session.close()
-        return active, 0
+        return active, None, 0
 
     def chat(self, content, *, model=None):
         check_cancelled(self.cancel_event)

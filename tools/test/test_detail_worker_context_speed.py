@@ -18,7 +18,7 @@ def test_browser_page_snapshot_is_opt_in(monkeypatch):
 
     monkeypatch.setattr(worker, "load_open_browser_pages", forbidden)
     assert worker._build_runtime_context(
-        SimpleNamespace(cdp_endpoint="http://cdp")
+        SimpleNamespace(cdp_endpoint="http://cdp", analysis_only=False)
     ) == (
         ("http", ["cookie"]),
         {},
@@ -33,7 +33,7 @@ def test_explicit_browser_page_snapshot_keeps_manual_reuse(monkeypatch):
     pages = {"123": ("detail evidence", "https://example/item/123")}
     monkeypatch.setattr(worker, "load_open_browser_pages", lambda endpoint: pages)
     assert worker._build_runtime_context(
-        SimpleNamespace(cdp_endpoint="http://cdp")
+        SimpleNamespace(cdp_endpoint="http://cdp", analysis_only=False)
     ) == (
         "http",
         pages,

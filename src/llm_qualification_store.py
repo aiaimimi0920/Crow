@@ -13,6 +13,46 @@ from src.llm_qualification_cases import VERSION
 from src.project_data_paths import resolve_project_data_root
 from src.project_environment import getenv as project_getenv
 
+SCAN_INTERVAL = 120
+
+
+def candidate_digest(allowed):
+    return hashlib.sha256(json.dumps(sorted(allowed)).encode()).hexdigest()
+
+
+def scan_order_digest(candidates):
+    return hashlib.sha256(json.dumps(candidates).encode()).hexdigest()
+
+
+def remaining_probes(snapshot, candidates, due):
+    """Finish the interrupted pass before retrying an already visited prefix."""
+    marker = snapshot.get("scan_resume")
+    if not isinstance(marker, dict):
+        return due
+    if marker.get("order") != scan_order_digest(candidates):
+        return due
+    failed = marker.get("after")
+    if failed not in candidates:
+        return due
+    tail = set(candidates[candidates.index(failed) + 1 :])
+    return [name for name in due if name in tail] or due
+
+
+def catalog_miss_remaining(snapshot, allowed, now):
+    # A scan lease or next_scan alone never proves a catalog mismatch.
+    miss = snapshot.get("catalog_miss")
+    if not isinstance(miss, dict) or snapshot["lease_until"] > now:
+        return 0
+    until = miss.get("until")
+    if (
+        type(until) in (int, float)
+        and now < until <= now + SCAN_INTERVAL
+        and until == snapshot["next_scan"]
+        and miss.get("candidates") == candidate_digest(allowed)
+    ):
+        return until - now
+    return 0
+
 
 class QualificationStore:
     @staticmethod
@@ -103,13 +143,34 @@ class QualificationStore:
             if state["lease"] != self.owner or state["lease_until"] <= time.time():
                 raise RuntimeError("Model qualification lease expired")
             state["models"][model] = result
+
         self.change(update)
 
-    def finish(self, cursor, complete=False):
+    def finish(self, cursor, complete=False, *, catalog_miss=None, resume_after=None):
         def update(state):
             if state["lease"] == self.owner:
-                state.update(lease="", lease_until=0, next_scan=max(state["next_scan"], time.time() + 120),
-                              cursor=cursor, scan_complete=complete)
+                now = time.time()
+                state.pop("catalog_miss", None)
+                state.pop("scan_resume", None)
+                if resume_after and state["lease_until"] > now:
+                    candidates, model = resume_after
+                    state["scan_resume"] = {
+                        "order": scan_order_digest(candidates),
+                        "after": model,
+                    }
+                if catalog_miss and state["lease_until"] > now:
+                    state["catalog_miss"] = {
+                        "candidates": candidate_digest(catalog_miss),
+                        "until": now + SCAN_INTERVAL,
+                    }
+                state.update(
+                    lease="",
+                    lease_until=0,
+                    next_scan=max(state["next_scan"], now + SCAN_INTERVAL),
+                    cursor=cursor,
+                    scan_complete=complete,
+                )
+
         self.change(update)
 
     def reserve_request_slot(self):

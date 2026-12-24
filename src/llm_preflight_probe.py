@@ -52,9 +52,9 @@ def preflight_openai_compatible_backend(timeout=15.0, *, check_chat=False):
             pool = QualifiedModelPool(
                 config, proxies=_get_openai_compatible_proxies(config["base_url"])
             )
-            models, cooldown = pool.refresh_with_cooldown()
+            models, reason, wait = pool.refresh_status()
         except (OSError, sqlite3.Error, ValueError):
-            models, cooldown = [], 0
+            models, reason, wait = [], None, 0
         result = {
             "enabled": True,
             "status_code": 200 if models else 503,
@@ -62,10 +62,8 @@ def preflight_openai_compatible_backend(timeout=15.0, *, check_chat=False):
             "qualified_models": models,
             "model_pool": "ready" if models else "exhausted_or_probing",
         }
-        if cooldown:
-            result.update(
-                reason="model_pool_cooldown", pool_retry_after_seconds=cooldown
-            )
+        if wait:
+            result.update(reason=reason, pool_retry_after_seconds=wait)
         return result
 
     url = f"{config['base_url']}/models"

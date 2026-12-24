@@ -38,11 +38,19 @@ def _llm_pool_wait_seconds(preflight: dict[str, Any] | None) -> int:
         and preflight.get("enabled") is True
         and preflight.get("model_pool") == "exhausted_or_probing"
         and preflight.get("chat_status_code") == 503
-        and preflight.get("reason") == "model_pool_cooldown"
     ):
         return 0
+    reason = preflight.get("reason")
+    if reason == "model_catalog_no_match":
+        from src.llm_qualification_store import SCAN_INTERVAL
+
+        limit = SCAN_INTERVAL
+    elif reason == "model_pool_cooldown":
+        limit = 900
+    else:
+        return 0
     seconds = preflight.get("pool_retry_after_seconds")
-    return seconds if type(seconds) is int and 0 < seconds <= 900 else 0
+    return seconds if type(seconds) is int and 0 < seconds <= limit else 0
 
 
 def _run_llm_preflight(config: DetailWorkerConfig) -> dict[str, Any] | None:
