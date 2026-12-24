@@ -63,7 +63,7 @@ test("polling has a wall-clock limit, without inventing a server failure or succ
 test("local defaults match current deployment without embedded secrets or fixture routes", () => {
   assert.deepEqual(localCollectionDefaults.workers, { links: 1, details: 1, analysis: 3 });
   assert.equal(localCollectionDefaults.ai.base_url, "https://aiapi.yamiyu.com/v1");
-  assert.equal(localCollectionDefaults.ai.model, "gemini-flash-lite-latest");
+  assert.equal(localCollectionDefaults.ai.model, "deepseek-v4-pro");
   assert.equal(localCollectionDefaults.ai.reasoning_effort, undefined);
   assert.equal(localCollectionDefaults.intervals.analysis, 5);
   assert.equal(localCollectionDefaults.retries.ai_attempts, 2);

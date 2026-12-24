@@ -11,7 +11,7 @@ PC2 (`192.168.15.104`) runs one Compose project named `fapaifang-pc2`:
 - `pc2-detail-1..3`: raw detail-page collection.
 - `pc2-analysis-1..4`: AI-only analysis of already collected raw records. These services do not depend on browser health, so collection challenges do not stop analysis.
 
-The central API and PostgreSQL remain on NAS (`192.168.15.200`). The LLM gateway uses `https://aiapi.yamiyu.com/v1` (model catalog `https://aiapi.yamiyu.com/v1/models`); analysis routes by default to qualified non-GPT models (`gemini-flash-lite-latest` with `OPENAI_REASONING_EFFORT=none`, or `gemini-3.5-flash-lite`) while GPT-family models stay disabled unless `allow_gpt` (`CROW_ANALYSIS_ALLOW_GPT=1`) is explicitly opted in. Re-check `/v1/models` and the qualification pool before changing model IDs.
+The central API and PostgreSQL remain on NAS (`192.168.15.200`). The LLM gateway uses `https://aiapi.yamiyu.com/v1` with Crow's own credential. AI archiving prefers `deepseek-v4-pro`. Fallbacks are candidates, not guaranteed capacity: check exact IDs in `/v1/models` and require at least 4/5 in the [qualification pool](analysis-model-pool.md). Account-wide 401/403/429 backoff applies to every candidate. GPT-family models stay disabled unless `allow_gpt` (`CROW_ANALYSIS_ALLOW_GPT=1`) is explicitly opted in.
 
 ## Persistent paths
 
@@ -43,8 +43,9 @@ Stage an immutable source tree under the release directory. Create `runtime.env`
 - `FAPAI_WORKER_DB_URL` with NAS address `192.168.15.200:55432`
 - `OPENAI_BASE_URL=https://aiapi.yamiyu.com/v1`
 - `OPENAI_API_KEY`
-- `OPENAI_MODEL=gemini-flash-lite-latest`
-- `OPENAI_MODEL_CANDIDATES=gemini-flash-lite-latest,gemini-3.5-flash-lite`
+- `OPENAI_MODEL=deepseek-v4-pro`
+- `OPENAI_MODEL_CANDIDATES=deepseek-v4-pro,glm-4.5-flash,gemma-4-31b-it,kimi-k3`
+- `OPENAI_REASONING_EFFORT=none`
 
 Copy the preserved inputs before the first start:
 
