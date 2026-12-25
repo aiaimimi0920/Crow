@@ -48,13 +48,16 @@ export default async function operationsSmoke(page, { origin, artifactDir }) {
   check(!(await page.locator("#operationsConfig").textContent()).includes("not-effective-model"), "desired config is not presented as effective");
   await page.locator('[data-settings-target="setting-ai.allow_gpt"]').click();
   check(await page.locator('[id="setting-ai.allow_gpt"]').evaluate((node) => node === document.activeElement), "GPT shortcut opens and focuses real authorized editor");
-  check(await page.locator("#runtimeSettings").getAttribute("open") !== null, "runtime settings expanded");
+  check(await page.locator("#runtimeSettingsForm").isVisible(), "runtime settings visible");
   await page.locator('[id="setting-workers.details"]').fill("2");
   await page.locator("#openOperations").click();
   await page.locator("#operationsConfigRefresh").click();
   await page.locator("#operationsConfigRefresh:not([disabled])").waitFor();
   await page.locator('[data-settings-target="setting-workers.links"]').click();
   check(await page.locator('[id="setting-workers.details"]').inputValue() === "2", "summary refresh preserves unsaved draft");
+  await page.locator("#openOperations").click();
+  await page.locator('[data-settings-target="setting-intervals.links"]').click();
+  check(await page.locator('[id="setting-intervals.links"]').evaluate((node) => node === document.activeElement && !!node.closest("details[open]")), "interval shortcut reveals and focuses advanced input");
   await page.locator("#openOperations").click();
   await page.locator("#operationsPause").click();
   await page.locator("#operationsPause").filter({ hasText: "开始采集" }).waitFor();

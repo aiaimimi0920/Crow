@@ -353,8 +353,10 @@ def test_collector_desktop_refreshes_region_status_separately_every_ten_minutes(
     assert "regionRefreshStatus" in main_js
     assert "requestId === state.regionsRequestId" in main_js
     assert "最后刷新所在地" in main_js
-    assert 'setInterval(() => { if (!isConfigurationBlocked() && !isWindowHidden()) void loadRegions({ silent: true }); }, REGION_REFRESH_INTERVAL_MS)' in main_js
-    assert '$("refreshRegions").addEventListener("click", () => loadRegions({ silent: false }))' in main_js
+    assert 'setInterval(() => { if (!isConfigurationBlocked() && !isWindowHidden() && regionsVisible()) void refreshRegionPanel(true); }, REGION_REFRESH_INTERVAL_MS)' in main_js
+    assert 'const regionsVisible = () => collectionVisible() && !$("regionFilters").classList.contains("hidden")' in main_js
+    assert '$("refreshRegions").addEventListener("click", () => refreshRegionPanel(false))' in main_js
+    assert 'await loadRegions({ silent })' in main_js
     assert "每 10 分钟自动刷新所在地状态" in main_js
 
 
@@ -403,8 +405,10 @@ def test_collector_desktop_has_stage_specific_region_tabs_and_link_reset_control
     assert "全部省份" in main_js
     assert "全部城市" in main_js
     assert "全部地区" in main_js
-    assert "请先选择省份" in main_js
-    assert "请先选择城市" in main_js
+    assert "选定区县后筛选商品" in main_js
+    assert '$("cityTabs").textContent = ""' in main_js
+    assert '$("districtTabs").textContent = ""' in main_js
+    assert ".region-level:has(.region-tabs:empty) { display: none; }" in styles
     assert "aggregateRegionStatus" in main_js
     assert "region.status_label" in main_js
     assert "region-panel" in styles

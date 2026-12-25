@@ -78,6 +78,8 @@ export default async function collectionSmoke(page, { origin, artifactDir }) {
   await refresh();
   await page.locator('[data-stage="links"]').click();
   await page.locator("#toggleRegions").click();
+  await page.locator("#provinceTabs .province-tab").first().waitFor();
+  await page.locator("#items tr.item-row").last().waitFor();
   await page.screenshot({ path: `${artifactDir}/collection.png`, fullPage: true });
   for (const width of [980, 720]) {
     await page.setViewportSize({ width, height: 760 });

@@ -72,7 +72,7 @@ export function renderOverview(value: unknown, runtimeState: string, now = perfo
   const restartHint = restartLabels[String(request.status)] || (restart.available ? "" : "重启控制器未连接");
   const stateClass = runtimeState === "运行中" || runtimeState === "已完成" ? "ok" : runtimeState === "待认证" ? "bad" : "warn";
   return `<div class="card runtime-card">
-    <div class="label">运行状态</div><div class="value"><span class="pill ${stateClass}">${escape(runtimeState)}</span></div>
+    <div class="runtime-state"><span class="label">运行状态</span><span class="pill ${stateClass}">${escape(runtimeState)}</span></div>
     <div class="card-actions"><button id="runtimePauseButton" data-action="${paused ? "start" : "pause"}">${paused ? "开始采集" : "暂停采集"}</button>
     <button id="engineRestartButton" class="danger-button" data-available="${Boolean(restart.available && !pending)}" disabled title="远程重启 PC2 采集 Worker">重启 PC2 采集</button></div>
     <div id="engineRestartStatus" class="growth-line restart-status" role="status">${escape(restartHint)}</div></div>
@@ -82,13 +82,14 @@ export function renderOverview(value: unknown, runtimeState: string, now = perfo
       return `<div class="auth-stage-row"><div class="label">${scopeLabel(scope)}</div>
         <span class="pill ${tone}" title="${escape(hint)}">${label}</span>
         <button id="${scope}AuthButton" class="secondary-button" aria-label="${scopeLabel(scope)}认证" title="在 PC1 主动认证${scopeLabel(scope)}，无需等待挑战报告">认证</button>
-        ${note ? `<div class="label">${escape(note)}</div>` : ""}</div>`;
+        ${note ? `<div class="auth-note status-line">${escape(note)}</div>` : ""}</div>`;
     }).join("")}</div>
     ${["商品链接", "商品详情", "商品分析"].map((label, index) => {
-      const delta = growth[index];
-      const text = statistics.stale === true ? "统计暂未更新" : delta === null ? "—" : delta >= 0 ? `+${delta}` : `${delta}（数量回退）`;
-      return `<div class="card metric-card"><div class="label">${label}</div><div class="value">${Number.isFinite(counts[index]) ? counts[index] : "—"}</div>
-      <div class="growth-line ${delta === null ? "pending-growth" : delta < 0 ? "negative-growth" : ""}" title="${escape(growthHint)}：唯一商品数量变化；不把短间隔刷新折算成分钟增量">${text}</div>
-      <div class="label">${escape(growthHint)} · 去重净增量${index === 0 ? "；重复扫描不计新增" : ""}</div></div>`;
-    }).join("")}`;
+      const delta = statistics.stale === true ? null : growth[index];
+      const text = delta === null ? "—" : delta >= 0 ? `+${delta}` : `${delta}（数量回退）`;
+      return `<div class="card metric-card"><div class="metric-header"><span class="label">${label}</span>
+      <span class="growth-line ${delta === null ? "pending-growth" : delta < 0 ? "negative-growth" : ""}" aria-describedby="growthCaption">${text}</span></div>
+      <div class="value">${Number.isFinite(counts[index]) ? counts[index] : "—"}</div></div>`;
+    }).join("")}
+    <div class="metrics-caption" id="growthCaption"><div class="label">${escape(growthHint)} · 去重净增量；重复扫描不计新增</div></div>`;
 }

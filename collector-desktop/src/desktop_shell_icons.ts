@@ -7,15 +7,21 @@ const paths = {
   operations: '<path d="M3 4h18v16H3zM6 13h3l2-5 3 9 2-4h2"/>',
   back: '<path d="m10 5-7 7 7 7M3 12h18"/>',
   refresh: '<path d="M20 7a8 8 0 1 0 0 10M20 3v5h-5"/>',
+  filter: '<path d="M3 5h18l-7 8v5l-4 2v-7z"/>',
+  external: '<path d="M14 4h6v6M20 4 10 14M10 5H5v14h14v-5"/>',
   minimize: '<path d="M5 12h14"/>',
   maximize: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
 } as const;
 
+export function shellIcon(name: keyof typeof paths): string {
+  return `<svg class="shell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+}
+
 export function mountShellIcons(): void {
   document.querySelectorAll<HTMLElement>("[data-icon]").forEach((element) => {
     const name = element.dataset.icon;
     if (!name || !Object.hasOwn(paths, name)) return;
-    element.innerHTML = `<svg class="shell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name as keyof typeof paths]}</svg>`;
+    element.innerHTML = shellIcon(name as keyof typeof paths);
   });
 }

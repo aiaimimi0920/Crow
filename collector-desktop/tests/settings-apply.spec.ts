@@ -40,9 +40,39 @@ async function setup(page: Page, baseURL: string, stale = false) {
   }, { baseURL, live, stale });
   await page.goto(baseURL);
   await page.locator("#openSettings").click();
-  await page.locator("#runtimeSettings summary").click();
+  await expect(page.locator("#runtimeSettingsForm")).toBeVisible();
   await expect(page.locator("#settingsStatus")).toContainText("当前配置版本 7");
 }
+
+test("common settings stay compact, closed invalid controls and canceled dialogs restore focus", async ({ page, baseURL }, info) => {
+  await page.setViewportSize({ width: 1120, height: 760 });
+  await setup(page, baseURL!);
+  await expect(page.locator("#runtimeSettingsFields :is(input, select)")).toHaveCount(22);
+  await expect(page.locator("#runtimeSettingsFields :is(input, select):visible")).toHaveCount(6);
+  await expect(page.locator("#settingsAiKey")).toBeHidden();
+  await expect(page.locator("#settingsApply")).toBeInViewport();
+  await page.screenshot({ path: info.outputPath("settings-common.png") });
+  const interval = page.locator('[id="setting-intervals.links"]');
+  await page.locator("#collectionTuning summary").click();
+  await interval.fill("0");
+  await page.locator("#collectionTuning summary").click();
+  await page.locator("#settingsSaveDraft").click();
+  await expect(interval).toBeFocused();
+  await interval.fill("15");
+  await page.locator("#collectionTuning summary").click();
+  for (const [button, dialog] of [["#settingsLoad", "#settingsReloadDialog"], ["#settingsApply", "#settingsApplyDialog"]]) {
+    await page.locator(button).click();
+    await expect(page.locator(`${dialog} [value=cancel]`)).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(button)).toBeFocused();
+    await expect(interval).toHaveValue("15");
+  }
+  for (const width of [980, 720, 480, 360]) {
+    await page.setViewportSize({ width, height: 680 });
+    expect(await page.locator("main").evaluate((main) => main.scrollWidth <= main.clientWidth)).toBe(true);
+    await expect(page.locator("#settingsApply")).toBeInViewport();
+  }
+});
 
 test("initial inventory populates actual values and GPT can be switched off alone", async ({ page, baseURL }) => {
   await setup(page, baseURL!);

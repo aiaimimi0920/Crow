@@ -41,7 +41,8 @@ export default async function settingsSmoke(page, { origin, artifactDir }) {
   await page.reload();
   await page.locator("#items tr.item-row").first().waitFor();
   await page.locator("#openSettings").click();
-  await page.locator("#runtimeSettings summary").click();
+  check(await page.locator('#runtimeSettingsFields :is(input, select):visible').count() === 6, "only common settings shown by default");
+  await page.locator("#aiConnection > summary").click();
   check(await page.locator('[id="setting-workers.details"]').isEnabled(), "defaults are editable before live inventory");
   check(await page.locator('[id="setting-workers.details"]').inputValue() === "1", "default detail workers match deployment");
   check(await page.locator('[id="setting-workers.analysis"]').inputValue() === "3", "default analysis workers match deployment");
@@ -57,7 +58,7 @@ export default async function settingsSmoke(page, { origin, artifactDir }) {
   check(!await page.evaluate(() => JSON.stringify(localStorage).includes("synthetic-never-store-this")), "draft never persists API key");
   await page.reload();
   await page.locator("#openSettings").click();
-  await page.locator("#runtimeSettings summary").click();
+  await page.locator("#aiConnection > summary").click();
   check(await page.locator('[id="setting-workers.details"]').inputValue() === "2", "saved draft survives application reload");
   check(await page.locator("#settingsAiKey").inputValue() === "", "draft restores no secret");
   await page.locator("#settingsApply").click();
@@ -152,7 +153,7 @@ export default async function settingsSmoke(page, { origin, artifactDir }) {
   await page.locator("#settingsApplyRevision").filter({ hasText: "从 4 变为 5" }).waitFor();
   check(submissions.length === 1, "stale draft cannot overwrite a newer revision without explicit review");
   await page.locator('#settingsApplyDialog button[value="cancel"]').click();
-  check(await page.locator(".settings-control-address").evaluate((label) => getComputedStyle(label).display === "grid"), "settings labels override connection toolbar layout");
+  check(await page.locator("#connectionSettings label:has(#settingsControlBase)").evaluate((label) => getComputedStyle(label).display === "grid"), "control address is aligned with the connection fields");
   await page.locator("main").evaluate((main) => { main.scrollTop = 0; });
   await page.screenshot({ path: `${artifactDir}/settings-1120.png`, fullPage: true });
   await page.locator("#settingsApply").scrollIntoViewIfNeeded();

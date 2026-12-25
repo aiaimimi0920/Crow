@@ -24,7 +24,7 @@ import { initializeOperations, failOperations, resetOperations } from "./desktop
 
 mountTemplate();
 const resetRuntimeSettings = initializeSettings(() => state.apiBase, showManagedDialog);
-initializeShell(reloadAll, () => {
+initializeShell(() => {
   if (!isConfigurationBlocked() && (!state.lastItemsRefreshAt ||
     Date.now() - state.lastItemsRefreshAt.getTime() >= AUTO_REFRESH_INTERVAL_MS)) void refreshCollection(false);
 });
@@ -35,7 +35,7 @@ const regionsVisible = () => collectionVisible() && !$("regionFilters").classLis
 $("toggleRegions").addEventListener("click", () => {
   const collapsed = $("regionFilters").classList.toggle("hidden");
   $("toggleRegions").setAttribute("aria-expanded", String(!collapsed));
-  $("toggleRegions").textContent = collapsed ? "筛选地区" : "收起筛选";
+  $("regionToggleLabel").textContent = collapsed ? "筛选地区" : "收起筛选";
   if (!collapsed && !isConfigurationBlocked() && (!state.lastRegionRefreshAt ||
     Date.now() - state.lastRegionRefreshAt.getTime() >= REGION_REFRESH_INTERVAL_MS)) void refreshRegionPanel(false);
 });
@@ -52,17 +52,15 @@ export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
   const requestId = ++state.refreshRequestId;
   const apiBase = state.apiBase;
   const current = () => requestId === state.refreshRequestId && apiBase === state.apiBase;
-  $<HTMLButtonElement>("windowRefresh").disabled = true;
-  $("windowRefresh").setAttribute("aria-label", "正在刷新");
   $<HTMLButtonElement>("refresh").disabled = true;
-  $("refresh").textContent = "刷新中...";
+  $("refreshLabel").textContent = "刷新中…";
   $<HTMLButtonElement>("operationsRefresh").disabled = true;
   setAutoRefreshStatus(silent ? "自动刷新中..." : "刷新中...");
   if (collectionVisible()) void refreshCollection(!silent);
   try {
     if (await loadOverview() === false || !current()) return;
     state.lastRefreshAt = new Date();
-    setAutoRefreshStatus(`最后刷新 ${formatRefreshTime(state.lastRefreshAt)}；每 60 秒自动刷新`);
+    setAutoRefreshStatus(`最后刷新 ${formatRefreshTime(state.lastRefreshAt)} · 每 60 秒自动刷新`);
   } catch (error) {
     if (!current()) return;
     failOperations();
@@ -78,10 +76,8 @@ export async function reloadAll(options: RefreshOptions = {}): Promise<void> {
   } finally {
     if (current()) {
       state.refreshInFlight = false;
-      $<HTMLButtonElement>("windowRefresh").disabled = false;
-      $("windowRefresh").setAttribute("aria-label", "刷新");
       $<HTMLButtonElement>("refresh").disabled = false;
-      $("refresh").textContent = "刷新数据";
+      $("refreshLabel").textContent = "刷新数据";
       $<HTMLButtonElement>("operationsRefresh").disabled = false;
     }
   }
@@ -167,22 +163,19 @@ document.querySelectorAll<HTMLButtonElement>("button[data-stage]").forEach((butt
   }),
 );
 
-$("limit").addEventListener("change", async () => {
-  state.limit = Number($<HTMLSelectElement>("limit").value || 100);
-  state.offset = 0;
+async function goToPage(offset: number) {
+  if (state.selectedItemId && !state.editingAnalysis) hideDetailPanel();
+  state.offset = offset;
+  document.querySelector(".table-wrap")?.scrollTo(0, 0);
   await refreshList();
+}
+$("limit").addEventListener("change", () => {
+  state.limit = Number($<HTMLSelectElement>("limit").value);
+  void goToPage(0);
 });
 $("refresh").addEventListener("click", () => void reloadAll());
-$("prev").addEventListener("click", async () => {
-  state.offset = Math.max(0, state.offset - state.limit);
-  await refreshList();
-});
-$("next").addEventListener("click", async () => {
-  if (state.hasMore) {
-    state.offset += state.limit;
-  }
-  await refreshList();
-});
+$("prev").addEventListener("click", () => void goToPage(Math.max(0, state.offset - state.limit)));
+$("next").addEventListener("click", () => { if (state.hasMore) void goToPage(state.offset + state.limit); });
 $("applyApiBase").addEventListener("click", async () => {
   hideDetailPanel();
   setConfigurationBlocked(false);
@@ -204,9 +197,17 @@ $("applyApiBase").addEventListener("click", async () => {
   resetAuthChallenge();
   await reloadAll();
 });
-$("closeDetail").addEventListener("click", () => {
-  document.querySelector<HTMLElement>("tr.item-row.selected")?.focus();
+function closeDetail() {
+  const selected = document.querySelector<HTMLElement>("tr.item-row.selected");
   hideDetailPanel();
+  (selected ?? document.querySelector<HTMLElement>(".table-wrap"))?.focus();
+}
+$("closeDetail").addEventListener("click", closeDetail);
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented || !collectionVisible() || !state.selectedItemId
+    || state.editingAnalysis || document.querySelector("dialog[open], dialog.open")) return;
+  event.preventDefault();
+  closeDetail();
 });
 $("reanalysisButton").addEventListener("click", () => runDetailAction(requestReanalysis));
 $("editButton").addEventListener("click", () => runDetailAction(async () => {
@@ -227,7 +228,7 @@ const initialConfig = await startupApiBase(() => tryInvoke("default_api_base"), 
 state.apiBase = initialConfig.apiBase;
 $<HTMLInputElement>("apiBase").value = state.apiBase;
 setConfigurationBlocked(initialConfig.blocked);
-resetRuntimeSettings();
+resetRuntimeSettings(true);
 if (initialConfig.blocked) {
   $("connectionStatus").textContent = CONFIGURATION_ERROR;
   setAutoRefreshStatus("配置冲突，自动请求已暂停");

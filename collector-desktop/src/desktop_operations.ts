@@ -15,7 +15,6 @@ const render = () => {
 };
 
 export const operationsTemplate = `<section id="operationsPage" class="ops-page hidden" aria-labelledby="operationsTitle">
-  <div class="workspace-heading"><div><h1 id="operationsTitle" tabindex="-1">运维观察台</h1><p class="status-line">定位积压、认证阻塞与控制结果 · 刷新不触发 solver 或模型探测</p></div><button id="operationsRefresh" class="primary-button">刷新状态</button></div>
   <section class="ops-section"><h2>运行控制</h2><div class="ops-actions">
     <button id="operationsPause" disabled>等待运行状态</button><button id="operationsSeedAuth">链接认证</button><button id="operationsDetailAuth">详情认证</button>
     <button id="operationsRestart" class="danger-button" disabled>重启 PC2 采集</button></div><p id="operationsRestartStatus" class="status-line" role="status">尚未读取控制器状态</p>

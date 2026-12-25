@@ -3,7 +3,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { mountShellIcons } from "./desktop_shell_icons.ts";
 import { element } from "./desktop_dom.ts";
 
-export function initializeShell(refresh: () => Promise<void>, collectionOpened: () => void): void {
+export function initializeShell(collectionOpened: () => void): void {
   mountShellIcons();
   const shell = element("appShell");
   const railToggle = element<HTMLButtonElement>("toggleSidebar");
@@ -37,6 +37,7 @@ export function initializeShell(refresh: () => Promise<void>, collectionOpened: 
     currentPage = page;
     for (const [name, entry] of Object.entries(pages)) {
       element(entry.panel).classList.toggle("hidden", name !== page);
+      element(`${name}Heading`).classList.toggle("hidden", name !== page);
       element(entry.button).classList.toggle("active", name === page);
       element(entry.button).setAttribute("aria-pressed", String(name === page));
     }
@@ -58,13 +59,13 @@ export function initializeShell(refresh: () => Promise<void>, collectionOpened: 
   document.querySelectorAll<HTMLButtonElement>("[data-settings-target]").forEach((button) => {
     button.addEventListener("click", () => {
       showPage("settings");
-      element<HTMLDetailsElement>("runtimeSettings").open = true;
       const target = document.getElementById(button.dataset.settingsTarget || "");
+      const section = target?.closest("details");
+      if (section) section.open = true;
       target?.focus(); target?.scrollIntoView({ block: "center" });
     });
   });
 
-  element("windowRefresh").addEventListener("click", () => void refresh());
   if (!isTauri()) return;
   document.querySelectorAll<HTMLElement>("[data-window-command]").forEach((button) => button.classList.remove("hidden"));
   const appWindow = getCurrentWindow();

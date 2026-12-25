@@ -16,7 +16,8 @@ test("zero unique growth and node failures remain truthful in both views", async
   await page.goto(baseURL!);
   await expect(page.locator("#cards")).toContainText("求解连续失败");
   await expect(page.locator(".metric-card .growth-line")).toHaveText(["+0", "+0", "+0"]);
-  await expect(page.locator(".metric-card").first()).toContainText("近 69 秒采样 · 去重净增量；重复扫描不计新增");
+  await expect(page.locator("#growthCaption")).toHaveText("近 69 秒采样 · 去重净增量；重复扫描不计新增");
+  await expect(page.getByText(/重复扫描不计新增/)).toHaveCount(1);
   await expect(page.locator("#detailAuthButton")).toBeEnabled();
   await expect(page.locator(".auth-stage-row").first()).toContainText("未报告挑战");
   for (const width of [1120, 980, 720]) {

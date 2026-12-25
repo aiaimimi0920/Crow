@@ -143,7 +143,7 @@ export function renderProvinceTabs(regionTree: RegionProvince[]): void {
 
 export function renderCityTabs(province: RegionProvince | null): void {
   if (!state.selectedProvince || !province) {
-    $("cityTabs").innerHTML = '<span class="status-line">请先选择省份</span>';
+    $("cityTabs").textContent = "";
     return;
   }
   const allActive = state.selectedCity ? "" : "active";
@@ -173,12 +173,8 @@ export function renderCityTabs(province: RegionProvince | null): void {
 }
 
 export function renderDistrictTabs(city: RegionCity | null): void {
-  if (!state.selectedProvince) {
-    $("districtTabs").innerHTML = '<span class="status-line">请先选择省份</span>';
-    return;
-  }
-  if (!state.selectedCity || !city) {
-    $("districtTabs").innerHTML = '<span class="status-line">请先选择城市</span>';
+  if (!state.selectedProvince || !state.selectedCity || !city) {
+    $("districtTabs").textContent = "";
     return;
   }
   const allActive = state.selectedLocationCode ? "" : "active";
@@ -222,7 +218,7 @@ export function renderRegionSelectors() {
   $("regionSelection").textContent = [state.selectedProvince, state.selectedCity, district?.district || district?.label]
     .filter(Boolean).join(" / ") || "全部地区";
   if (state.selectedProvince && !state.selectedLocationCode) {
-    $("regionSelection").textContent += "（选定区县后筛选商品）";
+    $("regionSelection").textContent += " · 选定区县后筛选商品";
   }
   renderProvinceTabs(regionTree);
   renderCityTabs(province);
@@ -274,7 +270,7 @@ async function fetchRegions(options: RefreshOptions, background = false): Promis
   if (!silent) {
     setRegionRefreshStatus("所在地刷新中...");
   }
-  if (!silent || !(state.regions || []).length) {
+  if (!state.regions.length) {
     $("provinceTabs").innerHTML = '<span class="status-line">所在地加载中...</span>';
     $("cityTabs").innerHTML = "";
     $("districtTabs").innerHTML = "";
@@ -306,14 +302,14 @@ async function fetchRegions(options: RefreshOptions, background = false): Promis
       return true;
     }
     state.lastRegionRefreshAt = new Date();
-    setRegionRefreshStatus(`最后刷新所在地 ${formatRefreshTime(state.lastRegionRefreshAt)}；每 10 分钟自动刷新所在地状态`);
+    setRegionRefreshStatus(`最后刷新所在地 ${formatRefreshTime(state.lastRegionRefreshAt)} · 每 10 分钟自动刷新`);
     return true;
   } catch (error) {
     if (!current()) return false;
-    $("regionSelection").textContent = state.regions.length ? "地区状态已过期，请展开筛选重试" : "地区读取失败，请展开筛选重试";
+    $("regionSelection").textContent = state.regions.length ? "地区状态已过期，请刷新地区" : "地区读取失败，请刷新地区";
     setRegionRefreshStatus(`所在地刷新失败；每 10 分钟自动重试：${errorMessage(error)}`);
     if (!(state.regions || []).length) {
-      $("provinceTabs").innerHTML = `<span class="error">所在地加载失败：${esc(errorMessage(error))}</span>`;
+      $("provinceTabs").textContent = "";
     }
     return false;
   }

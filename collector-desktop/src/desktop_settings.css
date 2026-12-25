@@ -1,11 +1,111 @@
-.runtime-settings-group { margin: 16px 0; }
-.runtime-settings-group h2 { font-size: 14px; margin: 0 0 10px; }
-.runtime-settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-#runtimeSettings label { display: grid; gap: 6px; min-width: 0; }
-.runtime-settings-grid input, .settings-secret input, .settings-control-address input { width: 100%; min-width: 0; box-sizing: border-box; }
+.settings-page {
+  --settings-inset: 18px;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.settings-heading, .settings-heading h2, .settings-actions, .settings-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.settings-heading { padding: 12px var(--settings-inset); border-bottom: 1px solid var(--line); }
+.settings-heading h2 { margin: 0; font-size: 15px; gap: 8px; }
+.settings-heading .shell-icon { width: 18px; height: 18px; color: var(--primary); }
+.settings-actions, #connectionStatus { margin-left: auto; }
+.settings-actions { gap: 8px; }
+.settings-heading button { min-height: 30px; padding: 5px 10px; }
+#settingsConfigSource { font-size: 12px; color: var(--info-text); }
+
+.connection-grid, .runtime-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: end;
+}
+
+.connection-grid { padding: 14px var(--settings-inset) 16px; grid-template-columns: 1.6fr 1.2fr 1fr; }
+.api-endpoint { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; min-width: 0; }
+#connectionSettings label, #runtimeSettings label { display: grid; gap: 6px; min-width: 0; }
+.settings-page :is(input, select) { width: 100%; min-width: 0; font-size: 13px; scroll-margin-block: 56px 112px; }
+.settings-page :is(input[type="number"], select) { font-family: var(--font-mono); }
+
 #runtimeSettingsFields { border: 0; padding: 0; margin: 0; min-width: 0; }
-#runtimeSettingsFields:disabled { opacity: 0.6; }
-.settings-secret, .settings-control-address { margin: 12px 0; }
-#runtimeSettings .settings-toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-.settings-toggle input { width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; flex: 0 0 16px; }
-@media (max-width: 800px) { .runtime-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.settings-group { margin: 14px var(--settings-inset) 16px; }
+.settings-group h3 { margin: 0 0 8px; font-size: 13px; }
+.settings-group small { margin-left: 6px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.settings-group p { margin: 8px 0 0; }
+#runtimeSettings .settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.settings-toggle input { width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; flex: 0 0 16px; accent-color: var(--primary); }
+#runtimeSettings details { border-top: 1px solid var(--line); }
+#runtimeSettings summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px var(--settings-inset);
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#runtimeSettings summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+#runtimeSettings details[open] summary::before { transform: rotate(45deg); }
+#runtimeSettings summary:hover, #runtimeSettings details[open] summary { background: var(--surface); }
+#runtimeSettings summary:focus-visible { outline-offset: -3px; }
+.ai-connection-grid { margin: 14px var(--settings-inset) 16px; grid-template-columns: 1.6fr 0.8fr 1.5fr; }
+.tuning-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#collectionTuning p { margin: 0 var(--settings-inset) 14px; }
+
+.settings-footer {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  padding: 12px var(--settings-inset);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: var(--surface);
+}
+
+#settingsStatus { flex: 1 1 300px; }
+.settings-dialog { border-top-color: var(--primary); width: min(540px, calc(100vw - 32px)); }
+#settingsApplyChanges { max-height: 38vh; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+  .connection-grid, .ai-connection-grid, .tuning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .api-endpoint, .ai-connection-grid label:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .settings-page { --settings-inset: 12px; }
+  .settings-heading .settings-actions, #connectionStatus { margin-left: 0; }
+  .connection-grid, .ai-model-grid, .ai-connection-grid { grid-template-columns: minmax(0, 1fr); }
+  .runtime-settings-grid { column-gap: 8px; }
+  .settings-footer { gap: 6px; }
+  .settings-footer .status-line { max-height: 76px; overflow: auto; }
+}
+
+@media (max-width: 390px) {
+  .runtime-settings-grid { grid-template-columns: minmax(0, 1fr); }
+}

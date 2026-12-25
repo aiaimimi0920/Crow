@@ -1,6 +1,4 @@
 .ops-page { max-width: 1500px; margin: 0 auto; }
-.ops-page .workspace-heading { align-items: flex-start; gap: 16px; }
-.ops-page h1 { margin-bottom: 6px; }
 .ops-section { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .ops-section h2 { font-size: 16px; margin: 0 0 14px; }
 .ops-section h3 { font-size: 14px; margin: 12px 0; }
@@ -24,6 +22,5 @@
 @media (max-width: 1000px) { .ops-facts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 740px) {
   .ops-scopes { grid-template-columns: 1fr; gap: 6px; }
-  .ops-page .workspace-heading { flex-wrap: wrap; }
   .ops-actions button { flex: 1 1 auto; }
 }

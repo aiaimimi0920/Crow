@@ -2,6 +2,7 @@ import { callAction } from "./desktop_actions.ts";
 import { state } from "./desktop_state.ts";
 import { parseEditableValue } from "./desktop_edit_value.ts";
 import { escapeHtml as esc } from "./desktop_dom.ts";
+import { shellIcon } from "./desktop_shell_icons.ts";
 import {
   $,
   fmt,
@@ -30,7 +31,7 @@ export function hideDetailPanel() {
   $("detailPanel").classList.add("hidden");
   $("contentLayout").classList.add("detail-hidden");
   $("detailTitle").textContent = "已采集 HTML 文本";
-  $("detailHint").textContent = "商品详情页采集完成后保存的 HTML/文本内容，用于后续 AI 分析。";
+  $("detailHint").textContent = "";
   $("analysisActions").classList.add("hidden");
   $("editButton").textContent = "手动编辑";
   $("manualUpdateButton").classList.add("hidden");
@@ -48,6 +49,9 @@ export function hideDetailPanel() {
 export function showDetailPanel() {
   $("detailPanel").classList.remove("hidden");
   $("contentLayout").classList.remove("detail-hidden");
+  $("detailPanel").scrollTop = 0;
+  $("detailTitle").focus({ preventScroll: true });
+  $("detailTitle").scrollIntoView({ block: "nearest" });
 }
 
 export const STANDARDIZED_FIELD_LABELS = standardizedFields as [string, string[]][];
@@ -120,7 +124,7 @@ export function renderStandardizedEntries(record: CollectionRecord | null, edita
       .map(([label, key, value]) => {
         const renderedValue = displayValue(value);
         const valueControl = editable
-          ? `<textarea class="editable-field" data-field="${esc(key)}" data-value-type="${typeof value}">${esc(renderedValue)}</textarea>`
+          ? `<textarea class="editable-field" aria-label="${esc(label)}" data-field="${esc(key)}" data-value-type="${typeof value}">${esc(renderedValue)}</textarea>`
           : `<pre class="value-cell">${esc(renderedValue)}</pre>`;
         return `<tr><td>${fmt(label)}</td><td>${valueControl}</td></tr>`;
       })
@@ -209,7 +213,8 @@ export function renderItems(data: CollectionRecord): void {
   $("listStatus").textContent = total === null ? range : `共 ${total} 项 · ${range}`;
   $<HTMLButtonElement>("prev").disabled = state.offset === 0;
   $<HTMLButtonElement>("next").disabled = !state.hasMore;
-  if (state.stage !== "details" && state.stage !== "analysis") {
+  const canOpen = state.stage === "details" || state.stage === "analysis";
+  if (!canOpen) {
     $("detailPanel").classList.add("hidden");
     $("contentLayout").classList.add("detail-hidden");
   }
@@ -217,15 +222,20 @@ export function renderItems(data: CollectionRecord): void {
     .map((item) => {
       const currentStatus = collectionStatusLabel(item);
       const selected = String(item.item_id) === state.selectedItemId ? " selected" : "";
-      return `<tr class="item-row${selected}" data-id="${esc(item.item_id)}" tabindex="0" aria-label="商品 ${esc(item.item_id)}">
+      const href = safeExternalUrl(item.source_url);
+      const link = href === "#" ? "—" : `<a class="item-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer"
+        title="${esc(href)}" aria-label="打开商品 ${esc(item.item_id)} 的原始链接：${esc(href)}">
+        <span>${esc(href.replace(/^https?:\/\//, ""))}</span>${shellIcon("external")}</a>`;
+      const action = canOpen && item.item_id ? 'tabindex="0" aria-controls="detailPanel"' : "";
+      return `<tr class="item-row${selected}" data-id="${esc(item.item_id)}" ${action} aria-label="商品 ${esc(item.item_id)}">
         <td><strong>${fmt(item.item_id)}</strong></td>
-        <td><a href="${esc(safeExternalUrl(item.source_url))}" target="_blank" rel="noopener noreferrer">${fmt(item.source_url)}</a></td>
+        <td>${link}</td>
         <td>${fmt(itemRegion(item))}</td>
         <td><span class="pill ${statusClass(currentStatus)}">${fmt(currentStatus)}</span></td>
       </tr>`;
     })
     .join("") || '<tr><td colspan="4" class="empty-state">当前阶段和地区没有商品。<br>可调整地区筛选或刷新数据。</td></tr>';
-  document.querySelectorAll<HTMLTableRowElement>("tr.item-row").forEach((row) => {
+  document.querySelectorAll<HTMLTableRowElement>("tr.item-row[tabindex]").forEach((row) => {
     const open = () => {
       if (!row.dataset.id) return;
       if (state.stage === "details") {
@@ -292,14 +302,14 @@ export async function loadDetailHtml(itemId: string): Promise<void> {
     return;
   }
   const requestId = selectItemRow(itemId);
-  showDetailPanel();
-  $("detailTitle").textContent = `已采集 HTML 文本 - ${itemId}`;
-  $("detailHint").textContent = "商品详情页采集完成后保存的 HTML/文本内容，用于后续 AI 分析。";
+  $("detailTitle").textContent = `已采集 HTML 文本 · ${itemId}`;
+  $("detailHint").textContent = "详情原文，用于后续 AI 分析。";
   $("analysisActions").classList.add("hidden");
   $("detailPath").textContent = "加载中...";
   $("standardizedRows").classList.add("hidden");
   $("detailHtmlText").classList.remove("hidden");
   $("detailHtmlText").textContent = "正在读取已采集的详情页 HTML/文本...";
+  showDetailPanel();
 
   try {
     const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}&view=details`);
@@ -321,12 +331,11 @@ export async function loadAnalysisData(itemId: string): Promise<void> {
   }
   const requestId = selectItemRow(itemId);
   setDetailBusy(true);
-  showDetailPanel();
   state.selectedAnalysisItemId = itemId;
   state.selectedAnalysisRecord = null;
   state.editingAnalysis = false;
-  $("detailTitle").textContent = `AI 标准化数据 - ${itemId}`;
-  $("detailHint").textContent = "经过 AI 分析调整后的标准化数据；每一行是一个条目名称和对应的数值内容。";
+  $("detailTitle").textContent = `AI 标准化数据 · ${itemId}`;
+  $("detailHint").textContent = "";
   $("detailPath").textContent = "加载中...";
   $("analysisActions").classList.remove("hidden");
   $("editButton").textContent = "手动编辑";
@@ -334,6 +343,7 @@ export async function loadAnalysisData(itemId: string): Promise<void> {
   $("detailHtmlText").classList.add("hidden");
   $("standardizedRows").classList.remove("hidden");
   $("standardizedRows").innerHTML = '<p class="status-line">正在读取 AI 标准化数据...</p>';
+  showDetailPanel();
 
   try {
     const data = await getJson(`/api/collection/item?item_id=${encodeURIComponent(itemId)}&max_chars=${DETAIL_PREVIEW_MAX_CHARS}&view=analysis`);

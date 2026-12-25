@@ -3,14 +3,13 @@ import { element } from "./desktop_dom.ts";
 import { controlOrigin, groups, readConfig, type Config } from "./desktop_settings_contract.ts";
 import { localCollectionDefaults } from "./collection_defaults.ts";
 import { draftKey, loadDraft, saveDraft, type Baseline } from "./desktop_settings_draft.ts";
-import { settingsTemplate } from "./desktop_settings_template.ts";
 import { installedControlOrigin, settingsRequest } from "./desktop_settings_transport.ts";
 import { settingsWaitExpired } from "./desktop_settings_wait.ts";
 import { renderOperationsConfig } from "./desktop_operations_config.ts";
 import { settingsChanges, settingsStateSummary } from "./desktop_settings_review.ts";
 
-export function initializeSettings(apiBase: () => string, showDialog: (dialog: HTMLDialogElement) => void): () => void {
-  element("runtimeSettings").innerHTML = settingsTemplate;
+export function initializeSettings(apiBase: () => string, showDialog: (dialog: HTMLDialogElement) => void) {
+  const form = element<HTMLFormElement>("runtimeSettingsForm");
   let baseline: Baseline | null = null;
   let generation = 0;
   let edits = 0;
@@ -47,7 +46,7 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
   };
   const restore = () => {
     baseline = null; dirty = false; fill(localCollectionDefaults);
-    source("本地默认值 · 当前部署配置快照");
+    source("本地默认值");
     try {
       activeKey = draftKey(apiBase());
       const draft = loadDraft(localStorage, activeKey);
@@ -60,7 +59,7 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
     dirty = true; source("本机草稿 · 尚未应用");
     return value;
   };
-  const reset = () => {
+  const reset = (initial = false) => {
     for (const name of ["settingsApplyDialog", "settingsReloadDialog"]) {
       const dialog = element<HTMLDialogElement>(name);
       if (dialog.open) dialog.close("cancel");
@@ -69,20 +68,27 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
     operationId = ""; operationStartedAt = null;
     clearTimeout(pollTimer);
     element("settingsKeyStatus").textContent = "";
-    element("operationsConfig").textContent = "连接或授权已变化；请重新读取生效配置。";
-    status("连接或授权已变化；草稿可继续编辑，应用前将重新校验线上配置。");
+    if (!initial) {
+      element("operationsConfig").textContent = "连接或授权已变化；请重新读取生效配置。";
+      status("连接或授权已变化；草稿可继续编辑，应用前将重新校验线上配置。");
+    }
     try { if (draftKey(apiBase()) !== activeKey) restore(); }
     catch { status("API 地址无效；未发送配置或凭据。"); }
     buttons();
   };
   const endpoint = () => controlOrigin(element<HTMLInputElement>("settingsControlBase").value.trim() || apiBase());
   const token = () => element<HTMLInputElement>("restartToken").value.trim();
-  async function confirm(name: string): Promise<boolean> {
+  async function confirm(name: string, trigger: string): Promise<boolean> {
     const dialog = element<HTMLDialogElement>(name);
     dialog.returnValue = "cancel";
     const decision = new Promise<string>((resolve) => dialog.addEventListener("close", () => resolve(dialog.returnValue), { once: true }));
     showDialog(dialog);
-    return await decision === "confirm";
+    if (await decision === "confirm") return true;
+    // Busy buttons lose focus before showModal; restore it after the caller unlocks them.
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) element(trigger).focus();
+    });
+    return false;
   }
   async function request(path: string, body?: unknown): Promise<Record<string, unknown>> {
     const origin = endpoint();
@@ -124,7 +130,7 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
     let pollFailureEligible = !populate;
     busy = true; buttons();
     try {
-      if (populate && dirty && !await confirm("settingsReloadDialog")) return;
+      if (populate && dirty && !await confirm("settingsReloadDialog", "settingsLoad")) return;
       if (id !== generation) return;
       const origin = endpoint();
       const value = await request("");
@@ -149,7 +155,8 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
           source("编辑内容与线上生效配置一致");
         }
       }
-      element("settingsKeyStatus").textContent = value.api_key_configured ? "当前 AI 密钥已配置" : "当前未配置 AI 密钥";
+      element("settingsKeyStatus").textContent = typeof value.api_key_configured === "boolean"
+        ? value.api_key_configured ? "密钥已配置" : "密钥未配置" : "";
     } catch (error) {
       if (id === generation) {
         if (pollFailureEligible && ++pollFailures >= 5) polling = false;
@@ -158,17 +165,22 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
     }
     finally { if (id === generation) { busy = false; buttons(); schedulePoll(); } }
   }
-  element("runtimeSettingsForm").addEventListener("input", () => { edits += 1; dirty = true; source("编辑中 · 尚未保存或应用"); });
+  form.addEventListener("invalid", (event) => {
+    const section = event.target instanceof Element && event.target.closest("details");
+    if (section) section.open = true;
+  }, true);
+  form.addEventListener("input", () => { edits += 1; dirty = true; source("编辑中 · 尚未保存或应用"); });
   element("settingsLoad").addEventListener("click", () => void load(true));
   element("settingsStatusRefresh").addEventListener("click", () => void load(false));
   element("operationsConfigRefresh").addEventListener("click", () => void load(false));
-  element("settingsControlBase").addEventListener("change", reset);
-  element("restartToken").addEventListener("change", reset);
+  element("settingsControlBase").addEventListener("change", () => reset());
+  element("restartToken").addEventListener("change", () => reset());
   element("settingsSaveDraft").addEventListener("click", () => {
+    if (!form.reportValidity()) return;
     try { save(); status("草稿已保存到本机，尚未应用到 PC2；AI 密钥不会写入草稿。"); }
     catch (error) { status(error instanceof Error ? error.message : "草稿保存失败"); }
   });
-  element("runtimeSettingsForm").addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (busy || pending || activeRequests > 0) return;
     const id = generation;
@@ -192,7 +204,7 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
         : `将应用到线上版本 ${value.revision}。`;
       element("settingsApplyChanges").textContent = settingsChanges(effective, edited) || "非密钥配置无变化。";
       if (secret().value) element("settingsApplyChanges").textContent += "\nAI API Key：更换（不显示密钥）";
-      if (!await confirm("settingsApplyDialog") || id !== generation) return;
+      if (!await confirm("settingsApplyDialog", "settingsApply") || id !== generation) return;
       if (editVersion !== edits) throw new Error("确认期间编辑内容已变化，请重新保存并应用");
       const body = { request_id: crypto.randomUUID(), expected_revision: value.revision, config: edited, api_key: secret().value || null };
       secret().value = ""; submitted = true; pending = true; polling = true; pollFailures = 0;
@@ -204,7 +216,7 @@ export function initializeSettings(apiBase: () => string, showDialog: (dialog: H
         baseline = { origin, revision: requestedRevision };
         if (edits === editVersion) saveDraft(localStorage, draftKey(apiBase()), { config: edited, baseline });
         showState({ ...result, revision: requestedRevision, available: true });
-        source(edits === editVersion ? "本机草稿 · 已提交，等待 PC2 确认" : "编辑中 · 上一版已提交，当前修改未提交");
+        source(edits === editVersion ? "本机草稿 · 已提交" : "编辑中 · 上一版已提交，当前修改未提交");
       }
     } catch (error) {
       if (id === generation) status(`${submitted ? "提交结果需刷新确认" : saved ? "草稿已保存，未应用" : "未保存、未应用"} · ${error instanceof Error ? error.message : "请求失败"}`);

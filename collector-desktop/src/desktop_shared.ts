@@ -106,6 +106,7 @@ export function formatRefreshTime(date: Date): string {
 
 export function setAutoRefreshStatus(text: string): void {
   $("autoRefreshStatus").textContent = text;
+  $("autoRefreshStatus").title = text;
 }
 
 export function setRegionRefreshStatus(text: string): void {

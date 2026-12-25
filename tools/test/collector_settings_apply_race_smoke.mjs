@@ -31,7 +31,7 @@ export default async function applyRaceSmoke(page, { origin }) {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#openSettings").click();
-  await page.locator("#runtimeSettings summary").click();
+  await page.locator("#runtimeSettingsForm").waitFor();
   await page.locator("#settingsControlBase").fill(origin);
   await page.locator("#restartToken").fill("synthetic-token-00001");
   await page.locator("#settingsApply").click();

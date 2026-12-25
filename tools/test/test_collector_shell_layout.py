@@ -32,17 +32,26 @@ def test_shell_uses_loom_window_and_navigation_dimensions():
 def test_settings_is_a_separate_page_and_keeps_api_controls():
     template = read("desktop_template.ts")
     settings = template[template.index('<section class="settings-page'):]
-    for control in ("settingsTitle", "connectionSettings", "apiBase", "applyApiBase", "connectionStatus"):
+    for control in ("connectionSettings", "apiBase", "applyApiBase", "connectionStatus", "settingsControlBase", "restartToken", "runtimeSettings"):
         assert f'id="{control}"' in settings
+    assert 'aria-labelledby="settingsTitle"' in settings
+    assert 'id="settingsTitle" tabindex="-1"' in template
+    assert 'id="windowRefresh"' not in template
+    assert 'id="refresh"' in template and 'id="operationsRefresh"' in template
+    assert template.index("${settingsDialogs}") > template.index("</main>")
     shell = read("desktop_shell.ts")
-    assert 'collection.classList.toggle("hidden", show)' in shell
-    assert 'settings.classList.toggle("hidden", !show)' in shell
-    assert 'event.key === "Escape"' in shell
-    assert 'element("settingsTitle").focus()' in shell
-    assert "settingsButton.focus()" in shell
-    assert "collectionScroll" in shell
+    for name in ("collection", "operations", "settings"):
+        assert f'{name}: {{ panel: "{name}Page"' in shell
+        assert f'id="{name}Heading"' in template
+    assert 'element(entry.panel).classList.toggle("hidden", name !== page)' in shell
+    assert 'element(`${name}Heading`).classList.toggle("hidden", name !== page)' in shell
+    assert 'event.key !== "Escape"' in shell
+    assert 'element(pages[page].title).focus()' in shell
+    assert 'element(pages[previous].button).focus()' in shell
+    assert "scrolls[currentPage] = scrollArea?.scrollTop" in shell
+    assert "scrollArea.scrollTop = scrolls[page]" in shell
     main = read("main.ts")
-    assert main.index("initializeShell(reloadAll)") < main.index('document.querySelectorAll<HTMLButtonElement>("button[data-stage]")')
+    assert main.index("initializeShell(() =>") < main.index('document.querySelectorAll<HTMLButtonElement>("button[data-stage]")')
 
 
 def test_shell_removes_redundant_labels_not_business_controls():

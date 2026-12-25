@@ -47,8 +47,8 @@ def test_runtime_palette_uses_canonical_roles():
 
 def test_styles_are_scoped_and_all_variables_resolve():
     imports = re.findall(r'@import "\./([^"]+)"', read(SOURCE / "styles.css"))
-    assert len(imports) == 7
-    assert "desktop_settings.css" in imports
+    assert imports == ["styles/theme.css", "styles/controls.css", "styles/shell.css", "styles/overview.css",
+                       "styles/collection.css", "styles/dialogs.css", "desktop_settings.css", "styles/operations.css"]
     css = "\n".join(read(SOURCE / name) for name in imports)
     definitions = set(re.findall(r"--([\w-]+)\s*:", css))
     references = set(re.findall(r"var\(--([\w-]+)", css))
@@ -96,7 +96,10 @@ def test_initial_connection_failure_does_not_keep_loading_placeholders():
     main = read(SOURCE / "main.ts")
     assert "if (!state.lastOverview)" in main
     assert "运行指标读取失败，等待重新连接。" in main
-    assert "尚未读取商品列表，请恢复连接后刷新。" in main
+    views = read(SOURCE / "desktop_collection_views.ts")
+    assert "尚未读取到运行状态。请检查 API 地址，恢复连接后刷新。" in main
+    assert "无法读取商品列表，请检查 API 连接后重试。" in views
+    assert '$("items").setAttribute("aria-busy", "false")' in views
     assert "运行指标保留上次快照，不代表当前实时状态。" in main
 
 
